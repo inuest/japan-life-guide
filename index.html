@@ -2552,6 +2552,7 @@
   };
   /* 별표(찜) 저장 키: med.star.v1.<medId> = '1', 세제는 care.<key>.<prodId> = '1' */
   var MED_STAR = 'med.star.v1.';
+  var STAR_SVG = '<svg class="star-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.6l5.9-.8Z"/></svg>';
   function esc(s){
     return String(s == null ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -4389,8 +4390,6 @@
 
   function isMedStar(id){ return LS.get(MED_STAR + id) === '1'; }
   function isCareStar(mk){ return LS.get('care.' + mk) === '1'; }
-
-  var STAR_SVG = '<svg class="star-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.6l5.9-.8Z"/></svg>';
 
   function starBtnHTML(on, attrName, attrVal, withLabel, extraClass){
     var cls = 'star-btn' + (extraClass ? ' ' + extraClass : '');
