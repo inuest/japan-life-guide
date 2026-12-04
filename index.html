@@ -661,9 +661,10 @@
   .cta-btn:active{transform:scale(.99)}
   .cta-btn span{font-size:16px;line-height:1}
 
-  /* ===== 🐛 오류·정보 수정 제보 ===== */
+  /* ===== 오류·정보 수정 제보 ===== */
   .bug-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;margin:10px 0 0;-webkit-appearance:none;appearance:none}
   .bug-btn:active{transform:scale(.99)}
+  .bug-btn svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .bug-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
   @media (min-width:720px){.bug-wrap{align-items:center}}
   .bug-scrim{position:absolute;inset:0;background:rgba(10,14,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -1131,11 +1132,11 @@
   #myPage{
     position:relative;overflow:hidden;
     --p-ink:#2a3350;--p-sub:#5d6a8a;--p-line:rgba(219,230,248,.95);
-    --p-tile:rgba(255,255,255,.9);--p-blue:#e4f0ff;--p-pink:#ffe8f2;
+    --p-tile:rgba(255,255,255,.9);--p-blue:#e4f0ff;--p-pink:#ffe8f2;--p-pencil:#cf4a80;
     --p-shadow:0 8px 22px rgba(96,122,175,.12);
   }
   @media (prefers-color-scheme: dark){
-    #myPage{--p-ink:#edf1ff;--p-sub:#a3aecb;--p-line:rgba(255,255,255,.08);--p-tile:rgba(255,255,255,.055);--p-blue:rgba(122,170,255,.18);--p-pink:rgba(255,150,200,.16);--p-shadow:0 8px 22px rgba(0,0,0,.32)}
+    #myPage{--p-ink:#edf1ff;--p-sub:#a3aecb;--p-line:rgba(255,255,255,.08);--p-tile:rgba(255,255,255,.055);--p-blue:rgba(122,170,255,.18);--p-pink:rgba(255,150,200,.16);--p-pencil:#ff9fc9;--p-shadow:0 8px 22px rgba(0,0,0,.32)}
   }
   #myPage::before{
     content:"";position:absolute;left:-40px;right:-40px;top:-16px;height:380px;z-index:0;pointer-events:none;
@@ -1274,6 +1275,7 @@
   }
   .mp-bug:active{transform:scale(.99)}
   .mp-bug .b-ico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:var(--p-pink)}
+  .mp-bug .b-ico svg{width:15.5px;height:15.5px;fill:none;stroke:var(--p-pencil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .mp-bug .b-tx{flex:1;min-width:0}
   .mp-bug b{display:block;font-size:12.5px;font-weight:800;color:var(--p-ink);letter-spacing:-0.01em}
   .mp-bug small{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:var(--p-sub);line-height:1.45;word-break:keep-all}
@@ -1358,7 +1360,7 @@
       <button class="hg-tile" type="button" data-go="p1" aria-label="입국·정착 가이드 열기">
         <span class="ti" aria-hidden="true">✈️</span>
         <span class="tl">입국·정착</span>
-        <span class="ts">공항 알바 허가</span>
+        <span class="ts">출국→정착 흐름</span>
       </button>
       <button class="hg-tile" type="button" data-go="p2" aria-label="일본 약 가이드 열기">
         <span class="ti" aria-hidden="true">💊</span>
@@ -1429,7 +1431,7 @@
     </div>
 
     <footer class="end">
-      <button class="bug-btn" type="button" data-bug-open>🐛 오류·정보 수정 제보</button>
+      <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
       <p class="credit">니혼메이트 · 일본 생활 가이드<br>아래 탭으로 바로 넘어가도 되고, 언제든 위쪽 로고나 홈 버튼을 누르면 이 화면으로 돌아와요.</p>
     </footer>
   </section>
@@ -2123,7 +2125,7 @@
     <div class="post-list" id="postList"></div>
 
     <footer class="end">
-      <button class="bug-btn" type="button" data-bug-open>🐛 오류·정보 수정 제보</button>
+      <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
       <p class="credit">글은 이 미니앱에 저장되고, 앱을 같이 쓰는 사람에게 보여요.<br>약·병원 글은 경험이지 진단이 아니에요. 서로 존중하는 말로 남겨주세요.</p>
     </footer>
   </section>
@@ -2476,12 +2478,12 @@
   </div>
 </nav>
 
-<!-- ============ 🐛 오류·정보 수정 제보 ============ -->
+<!-- ============ 오류·정보 수정 제보 ============ -->
 <div class="bug-wrap" id="bugModal" hidden>
   <div class="bug-scrim" data-bug-close aria-hidden="true"></div>
   <div class="bug-sheet" role="dialog" aria-modal="true" aria-labelledby="bugTitle">
     <div class="bug-top">
-      <h2 id="bugTitle">🐛 오류·정보 수정 제보</h2>
+      <h2 id="bugTitle">오류·정보 수정 제보</h2>
       <button class="bug-x" type="button" data-bug-close aria-label="닫기">✕</button>
     </div>
     <p class="bug-lead">틀린 정보나 안 되는 버튼을 알려주세요. 다음 업데이트에 반영할게요.</p>
@@ -4617,7 +4619,7 @@
     '</div>';
 
     h += '<button class="mp-bug" type="button" data-bug-open>' +
-      '<span class="b-ico" aria-hidden="true">🐛</span>' +
+      '<span class="b-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg></span>' +
       '<span class="b-tx"><b>정보가 달라졌나요?</b><small>틀린 정보나 안 되는 버튼을 알려주세요</small></span>' +
       '<span class="b-go" aria-hidden="true">›</span>' +
     '</button>' +
@@ -4809,7 +4811,7 @@
   }
   if(p1BackBtn){ p1BackBtn.addEventListener('click', p1GoBack); }
 
-  /* ---------- 🐛 오류·정보 수정 제보 ---------- */
+  /* ---------- 오류·정보 수정 제보 ---------- */
   var BUG_PREFIX = 'bug.report.v1.';
   var BUG_CATS = { info: '틀린 정보', ui: '화면·버튼 오류', more: '추가 요청' };
   var bugModal = document.getElementById('bugModal');
