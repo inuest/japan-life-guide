@@ -940,7 +940,8 @@
     display:flex;flex-direction:column;align-items:center;gap:3px;
     padding:6px 1px 4px;border-radius:12px;color:var(--muted);transition:.15s;
   }
-  .tab .ti{font-size:19px;line-height:1.1;filter:grayscale(.55);opacity:.75;transition:.15s}
+  .tab .ti{display:flex;align-items:center;justify-content:center;line-height:1.1;opacity:.75;transition:.15s}
+  .tab .ti svg{display:block;width:20px;height:20px}
   .tab .tl{font-size:10.5px;font-weight:700;letter-spacing:-0.03em;text-align:center;line-height:1.2;white-space:nowrap}
   .tab[aria-selected="true"]{color:var(--accent-2);background:var(--accent-soft)}
   .tab[aria-selected="true"] .ti{filter:none;opacity:1}
@@ -1738,13 +1739,6 @@
   <!-- ============ TAB 1 ============ -->
   <section class="panel" id="p1" aria-label="입국·정착 가이드">
     <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
-    <div class="hero">
-      <div class="hero-txt">
-        <p class="kicker">✈️ 공항에서 5분이면 끝나는 일</p>
-        <h2>입국심사 때 같이 내면,<br>그 자리에서 알바 허가가 끝나요</h2>
-        <p>「資格外活動許可申請書」를 여권과 함께 내면 재류카드 뒷면에 바로 기재됩니다. 이걸 모르면 나중에 입국재류관리청에 따로 가서 몇 시간을 기다려야 해요.</p>
-      </div>
-    </div>
 
     <!-- ===== ✈️ 입국 3단계 스테이지 선택 ===== -->
     <div class="stage-box" id="stageBox">
@@ -2845,19 +2839,19 @@
 <nav class="tabs" aria-label="주요 메뉴">
   <div class="tabs-inner">
     <button class="tab on" type="button" data-nav="home" aria-current="page">
-      <span class="ti" aria-hidden="true">🏠</span><span class="tl">홈</span>
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10.6 12 4l8 6.6"/><path d="M5.8 9.7V20h12.4V9.7"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="tl">홈</span>
     </button>
     <button class="tab" type="button" data-nav="search">
-      <span class="ti" aria-hidden="true">🔍</span><span class="tl">검색</span>
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 3.9 3.9"/></svg></span><span class="tl">검색</span>
     </button>
     <button class="tab tab-write" type="button" data-nav="write">
-      <span class="ti" aria-hidden="true">➕</span><span class="tl">글쓰기</span>
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></svg></span><span class="tl">글쓰기</span>
     </button>
     <button class="tab" type="button" data-nav="tips">
-      <span class="ti" aria-hidden="true">💬</span><span class="tl">꿀팁</span>
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/></svg></span><span class="tl">꿀팁</span>
     </button>
     <button class="tab" type="button" data-nav="my">
-      <span class="ti" aria-hidden="true">👤</span><span class="tl">마이</span>
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.5-3.5 3.6-5.8 7.2-5.8s6.7 2.3 7.2 5.8"/></svg></span><span class="tl">마이</span>
     </button>
   </div>
 </nav>
