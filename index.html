@@ -1509,8 +1509,20 @@
   @media (min-width:720px){
     #myPage .mp-grid{grid-template-columns:1fr 1fr}
   }
+  /* ===== 패널 상단 이전으로 ===== */
+  .panel-back{
+    display:inline-flex;align-items:center;gap:5px;font-family:inherit;
+    font-size:13px;font-weight:800;letter-spacing:-0.01em;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px 7px 11px;margin:0 0 11px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);-webkit-appearance:none;appearance:none;
+  }
+  .panel-back:active{transform:scale(.97);background:var(--surface-2)}
+  .panel-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-color-scheme: dark){.panel-back{background:var(--surface-2)}}
+
   /* ===== 좁은 화면(320px)에서 카드가 화면보다 넓어지지 않게 ===== */
-  .med,.med-top,.med-foot,.b-field{min-width:0}
+  .med,.med-top,.med-foot,.b-field,.d-cols,.d-sec{min-width:0}
   @media (max-width:359px){
     .b-inc-grid{grid-template-columns:1fr}
   }
@@ -1725,6 +1737,7 @@
 
   <!-- ============ TAB 1 ============ -->
   <section class="panel" id="p1" aria-label="입국·정착 가이드">
+    <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
     <div class="hero">
       <div class="hero-txt">
         <p class="kicker">✈️ 공항에서 5분이면 끝나는 일</p>
@@ -2025,6 +2038,7 @@
 
   <!-- ============ TAB 2 ============ -->
   <section class="panel" id="p2" aria-label="일본 약 가이드">
+    <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
     <p class="lede"><b>아플 때 네이버를 하나하나 뒤지지 않게.</b> 증상을 고르면 일본 드럭스토어에서 바로 보이는 제품만 모았어요. 등급·제형·졸음 성분·복용법은 제조사 공식 표기 기준이에요. <b>카드를 누르면 그 약만 따로</b> 보여드려요.</p>
 
     <div class="kr-banner">
@@ -2147,6 +2161,7 @@
 
   <!-- ============ TAB 3 : 생활 ============ -->
   <section class="panel" id="p3" aria-label="생활 정보">
+    <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
 
     <div class="subbar" role="tablist" aria-label="생활 하위 탭">
       <button class="subtab" role="tab" type="button" data-sub="fix" aria-selected="true" aria-controls="p3fix">🔍 문제 해결</button>
@@ -2365,6 +2380,7 @@
 
   <!-- ============ TAB 5 : 생활비 계산기 ============ -->
   <section class="panel" id="p5" aria-label="생활비">
+    <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
     <p class="lede"><b>슬라이더로 한 달 생활비를 맞춰보세요.</b> 아래 <b>도쿄 · 오사카 · 후쿠오카</b> 중 하나를 누르면 그 도시 평균으로 한 번에 맞춰져요. 카테고리별로 조금씩 움직이면 합계·비중·환산이 바로 바뀌고, 바꾼 값은 이 화면에 저장돼요.</p>
 
     <div class="b-layout">
@@ -2956,7 +2972,14 @@
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('nav.tabs .tab'));
   var navTab = 'p0';
 
+  var tabStack = [];
+  var tabNoPush = false;
   function showTab(id, keep){
+    if(!tabNoPush && navTab && id !== navTab && id !== 'p0'){
+      if(tabStack[tabStack.length - 1] !== navTab){ tabStack.push(navTab); }
+      if(tabStack.length > 12){ tabStack.shift(); }
+    }
+    if(id === 'p0'){ tabStack = []; }
     panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
     navTab = id;
     syncHomeBtn(id);
@@ -2983,6 +3006,28 @@
       if(on){ b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
     });
   }
+
+  function goBackPanel(){
+    if(document.body.classList.contains('p1-open')){ closeP1Detail(); return; }
+    if(document.body.classList.contains('detail-open')){ closeDetail(); return; }
+    if(document.body.classList.contains('mypage-open')){ closeMyPage(); return; }
+    var prev = null;
+    while(tabStack.length){
+      var t = tabStack.pop();
+      if(t && t !== navTab){ prev = t; break; }
+    }
+    if(!prev){ goHome(); return; }
+    if(prev === 'mypage'){ openMyPage(); return; }
+    tabNoPush = true;
+    showTab(prev);
+    tabNoPush = false;
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-back]')){ e.preventDefault(); goBackPanel(); }
+  });
 
   function openSearch(){
     document.body.classList.remove('mypage-open');
@@ -5159,7 +5204,7 @@
       var gc = t.closest('[data-goto-care]');
       if(gc){ closeMyPage(); showTab('p3'); goToCareCard(gc.getAttribute('data-goto-care')); return; }
       var jp = t.closest('[data-jump]');
-      if(jp){ var tab = jp.getAttribute('data-jump'); closeMyPage(); showTab(tab); jumpToTab(tab); return; }
+      if(jp){ var tab = jp.getAttribute('data-jump'); closeMyPage(); showTab(tab); tabStack.push('mypage'); jumpToTab(tab); return; }
       var clr = t.closest('#mpClear');
       if(clr){ clearAllStars(clr); return; }
     });
