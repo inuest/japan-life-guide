@@ -541,9 +541,152 @@
   table.ptbl td small{display:block;color:var(--muted);font-size:11px;margin-top:2px;line-height:1.45}
   table.ptbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:750}
 
+  /* ===== 입국 탭: 출국 전 할 일 · 일본 3대장 ===== */
+  .p1sec{margin:0 0 16px}
+  .p1sec-head{display:flex;align-items:center;gap:8px;margin:0 2px 6px}
+  .p1sec-head h2{font-size:16px;font-weight:800;letter-spacing:-0.02em;margin:0;line-height:1.35;word-break:keep-all}
+  .p1sec-head .cnt{margin-left:auto;flex:none;font-size:11px;font-weight:750;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .p1sec-sub{font-size:12.5px;color:var(--muted);margin:0 2px 10px;line-height:1.55}
+
+  .prep-list{display:grid;gap:9px}
+  .prep-card{display:block;width:100%;text-align:left;font-family:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:0;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none;transition:transform .12s, border-color .15s}
+  .prep-card:active{transform:scale(.995)}
+  .prep-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .prep-head{display:flex;align-items:center;gap:11px;width:100%;padding:13px;background:none;border:0;font-family:inherit;color:inherit;text-align:left;cursor:pointer}
+  .prep-link{padding:13px;display:flex;align-items:center;gap:11px;border:1px solid var(--line)}
+  .prep-ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 16%, transparent)}
+  .prep-tb{flex:1;min-width:0}
+  .prep-t{display:block;font-size:14px;font-weight:750;letter-spacing:-0.01em;line-height:1.4;word-break:keep-all}
+  .prep-s{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all}
+  .prep-go{flex:none;font-size:18px;color:var(--muted);line-height:1;transition:transform .2s}
+  .prep-card.open .prep-go{transform:rotate(90deg)}
+  .prep-body{display:none;padding:0 13px 14px;border-top:1px solid var(--line)}
+  .prep-card.open .prep-body{display:block;animation:fade .18s ease}
+  .pb-lead{font-size:12.5px;line-height:1.6;color:var(--muted);margin:11px 0 10px}
+  .pb-lead b{color:var(--text);font-weight:750}
+
+  .trip-flow{display:flex;align-items:center;gap:6px;margin:0 0 9px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 1px}
+  .tf{flex:none;font-size:11.5px;font-weight:750;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+  .tf.on{color:var(--accent-2);background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 32%, transparent)}
+  @media (prefers-color-scheme: dark){.tf.on{color:var(--accent)}}
+  .tf-ar{flex:none;font-size:12px;color:var(--muted);opacity:.6}
+  .p1sec .flow-rule{margin:0 0 11px}
+
+  .triple{display:grid;gap:9px}
+  .three-card{display:flex;align-items:center;gap:11px;width:100%;text-align:left;font-family:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s, border-color .15s}
+  .three-card:active{transform:scale(.995)}
+  .three-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tc-num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 3px 10px rgba(47,107,255,.24)}
+  .tc-tb{flex:1;min-width:0}
+  .tc-tb b{display:block;font-size:14px;font-weight:750;letter-spacing:-0.01em}
+  .tc-tb small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;word-break:keep-all}
+  .tc-go{flex:none;font-size:18px;color:var(--muted)}
+
+  /* ===== 입국 상세 페이지 ===== */
+  #p1Detail{display:none}
+  body.p1-open #p1Detail{display:block}
+  body.p1-open main > .panel{display:none !important}
+  body.p1-open header.top{display:none}
+  body.p1-open nav.tabs{display:none}
+  body.p1-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .p1view{animation:fade .18s ease}
+  .dv-h{font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;margin:2px 0 0;word-break:keep-all}
+  .dv-lead{font-size:13px;line-height:1.65;color:var(--muted);margin:7px 0 14px}
+  .dv-lead b{color:var(--text);font-weight:750}
+
+  .pick-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin:0 0 10px}
+  .pc-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pc-name{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.35}
+  .pc-ja{font-size:10.5px;font-weight:650;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .pc-badge{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .pc-badge.warn{color:var(--warn-text);background:var(--warn-bg);border-color:var(--warn-line)}
+  .pc-sub{font-size:12px;line-height:1.55;color:var(--muted);margin:6px 0 0}
+  .pc-sub b{color:var(--text);font-weight:700}
+  .pc-price{font-size:13px;font-weight:750;margin:8px 0 0;line-height:1.45;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .pc-price small{font-size:11px;font-weight:600;color:var(--muted)}
+  .pc-block{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+  .pc-block:first-of-type{border-top:0;padding-top:0;margin-top:9px}
+  .pc-block h4{font-size:12.5px;font-weight:800;margin:0 0 5px;letter-spacing:-0.01em;line-height:1.4;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .pc-block p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+  .pc-block p b{color:var(--text);font-weight:700}
+  .pc-ul{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:5px}
+  .pc-ul li{font-size:11.5px;line-height:1.55;color:var(--muted);padding-left:12px;position:relative;word-break:keep-all}
+  .pc-ul li::before{content:"·";position:absolute;left:3px;top:0;font-weight:900;color:var(--accent)}
+  .pc-ul li b{color:var(--text);font-weight:700}
+  .pg{display:inline-block;font-size:10px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:6px;padding:1px 5px;white-space:nowrap}
+  .pg.dim{color:var(--muted);background:var(--surface);border-color:var(--line)}
+
+  .dv-steps{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:11px;counter-reset:dvs}
+  .dv-steps > li{position:relative;padding-left:31px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .dv-steps > li::before{counter-increment:dvs;content:counter(dvs);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%, transparent)}
+  @media (prefers-color-scheme: dark){.dv-steps > li::before{color:var(--accent)}}
+  .dv-steps > li b{color:var(--text);font-weight:750}
+
+  .dv-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .dv-checks li{font-size:12.5px;line-height:1.55;color:var(--text);padding-left:18px;position:relative;word-break:keep-all}
+  .dv-checks li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:900;color:var(--ok)}
+  .dv-checks li b{font-weight:750}
+
+  .prep-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .prep-chips span{font-size:11.5px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+  .prep-chips.big span{font-size:12px;padding:6px 10px;background:var(--surface-2)}
+
+  .jp-say{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);border-radius:14px;padding:12px 13px;margin:14px 0}
+  .jp-t{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--accent-2);margin:0 0 7px}
+  @media (prefers-color-scheme: dark){.jp-t{color:var(--accent)}}
+  .jp-line{font-size:13px;font-weight:650;line-height:1.6;color:var(--text);margin:0 0 4px;word-break:keep-all}
+  .jp-line:last-child{margin-bottom:0}
+
+  .cta-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(47,107,255,.24);margin:16px 0 2px;letter-spacing:-0.01em}
+  .cta-btn:active{transform:scale(.99)}
+  .cta-btn span{font-size:16px;line-height:1}
+
+  /* ===== 🐛 오류·정보 수정 제보 ===== */
+  .bug-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;margin:10px 0 0;-webkit-appearance:none;appearance:none}
+  .bug-btn:active{transform:scale(.99)}
+  .bug-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  @media (min-width:720px){.bug-wrap{align-items:center}}
+  .bug-scrim{position:absolute;inset:0;background:rgba(10,14,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .bug-sheet{position:relative;width:100%;max-width:520px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:15px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(10,16,30,.28);animation:bugUp .22s ease}
+  @media (min-width:720px){.bug-sheet{border-radius:22px;padding-bottom:18px;max-height:84vh}}
+  @keyframes bugUp{from{transform:translateY(20px);opacity:.4}to{transform:none;opacity:1}}
+  .bug-top{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .bug-top h2{flex:1;font-size:15.5px;font-weight:800;margin:0;letter-spacing:-0.02em}
+  .bug-x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit;line-height:1}
+  .bug-lead{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 6px}
+  .bug-lbl{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:14px 0 7px}
+  .bug-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .bug-chip{font-family:inherit;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;line-height:1.3;white-space:nowrap}
+  .bug-chip[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%, transparent);color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.bug-chip[aria-pressed="true"]{color:var(--accent)}}
+  .bug-sel{width:100%;font-family:inherit;font-size:13.5px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;outline:none}
+  .bug-sel:focus{border-color:var(--accent);background:var(--surface)}
+  #bugText{min-height:86px;font-size:13.5px}
+  .bug-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .bug-send{flex:none;font-family:inherit;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;border-radius:12px;padding:11px 16px;cursor:pointer;box-shadow:0 5px 14px rgba(47,107,255,.24)}
+  .bug-send:active{transform:scale(.985)}
+  .bug-st{font-size:11.5px;font-weight:750;color:var(--ok);opacity:0;transition:opacity .2s;line-height:1.4}
+  .bug-st.on{opacity:1}
+  .bug-gh{margin:12px 0 0;padding:11px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2);font-size:12px;line-height:1.5;color:var(--muted)}
+  .bug-gh a{color:var(--accent);font-weight:750;text-decoration:none}
+  .bug-gh span{display:block;margin-top:3px;font-size:11px}
+  .bug-n{font-weight:800;color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.bug-n{color:var(--accent)}}
+  .bug-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .bug-item{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+  .bug-item-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;font-weight:800;color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.bug-item-top{color:var(--accent)}}
+  .bug-item-top .bug-at{margin-left:auto;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bug-item-txt{font-size:12px;line-height:1.55;color:var(--text);margin:5px 0 0;white-space:pre-wrap;word-break:break-word}
+  .bug-item-foot{display:flex;justify-content:flex-end;margin-top:6px}
+  .bug-del{font-family:inherit;font-size:11px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+  .bug-del.armed{background:var(--danger-text);border-color:var(--danger-text);color:#fff}
+  .bug-empty{font-size:12px;color:var(--muted);text-align:center;padding:14px;border:1px dashed var(--line);border-radius:11px;list-style:none}
+  body.bug-open{overflow:hidden}
+
   /* footer */
   footer.end{padding:22px 0 8px;text-align:center}
-  footer.end .credit{font-size:11px;color:var(--muted);margin-top:0;line-height:1.6}
+  footer.end .credit{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
 
   /* bottom tabs */
   nav.tabs{
@@ -776,75 +919,149 @@
   .home-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
   @media (prefers-color-scheme: dark){.home-btn.on{color:#0d1220}}
 
-  .home-hero{
+  /* 홈 전용 파스텔 팔레트 */
+  #p0{
     position:relative;overflow:hidden;
-    background:linear-gradient(168deg,var(--accent-soft),var(--surface) 66%);
-    border:1px solid var(--line);border-radius:24px;
-    padding:22px 18px 16px;margin:0 0 14px;box-shadow:var(--shadow);
+    --h-ink:#2a3350;
+    --h-hero-ink:#232c47;
+    --h-sub:#5d6a8a;
+    --h-line:rgba(255,255,255,.9);
+    --h-shell:rgba(255,255,255,.72);
+    --h-tile:rgba(255,255,255,.9);
+    --h-tile-line:rgba(219,230,248,.95);
+    --h-shadow:0 8px 20px rgba(96,122,175,.12);
+    --h-blue:#e4f0ff;
+    --h-pink:#ffe8f2;
+    --h-bar:rgba(150,172,210,.28);
   }
-  .home-hero .sun{
-    position:absolute;top:-48px;right:-40px;width:152px;height:152px;border-radius:50%;
-    background:radial-gradient(circle at 40% 40%, #f0523a, #e2452f 62%, rgba(226,69,47,0) 72%);
-    opacity:.15;pointer-events:none;
+  @media (prefers-color-scheme: dark){
+    #p0{
+      --h-ink:#edf1ff;
+      --h-hero-ink:#232c47;
+      --h-sub:#a3aecb;
+      --h-line:rgba(255,255,255,.09);
+      --h-shell:rgba(255,255,255,.055);
+      --h-tile:rgba(255,255,255,.055);
+      --h-tile-line:rgba(255,255,255,.08);
+      --h-shadow:0 8px 20px rgba(0,0,0,.32);
+      --h-blue:rgba(122,170,255,.18);
+      --h-pink:rgba(255,150,200,.16);
+      --h-bar:rgba(255,255,255,.1);
+    }
   }
-  @media (prefers-color-scheme: dark){.home-hero .sun{opacity:.24}}
-  .home-hero .hk{
-    position:relative;margin:0 0 9px;font-size:11.5px;font-weight:800;
-    color:var(--accent);letter-spacing:.05em;
+  /* 홈 뒤로 번지는 하늘·벚꽃 워시 */
+  #p0::before{
+    content:"";position:absolute;left:-40px;right:-40px;top:-18px;height:440px;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(60% 72% at 10% 0%, #d7e9ff 0%, rgba(215,233,255,0) 72%),
+      radial-gradient(58% 70% at 94% -4%, #ffdbea 0%, rgba(255,219,234,0) 70%),
+      radial-gradient(52% 58% at 52% 6%, #f2f7ff 0%, rgba(242,247,255,0) 76%);
+    opacity:.95;
   }
+  @media (prefers-color-scheme: dark){
+    #p0::before{
+      background:
+        radial-gradient(60% 72% at 10% 0%, #16233c 0%, rgba(22,35,60,0) 72%),
+        radial-gradient(58% 70% at 94% -4%, #2a1a2b 0%, rgba(42,26,43,0) 70%),
+        radial-gradient(52% 58% at 52% 6%, #131b2b 0%, rgba(19,27,43,0) 76%);
+      opacity:.9;
+    }
+  }
+  #p0 > *{position:relative;z-index:1}
+
+  /* 히어로 배너 */
+  .home-hero{
+    position:relative;isolation:isolate;overflow:hidden;
+    display:flex;align-items:flex-start;
+    min-height:218px;padding:20px 18px 18px;margin:0 0 14px;
+    border-radius:26px;border:1px solid var(--h-line);
+    background:linear-gradient(158deg,#e9f3ff,#ffeef6 78%);
+    box-shadow:0 12px 28px rgba(112,138,190,.17);
+  }
+  .home-hero .h-art{
+    position:absolute;inset:0;z-index:-1;
+    width:100%;height:100%;object-fit:cover;object-position:70% 60%;display:block;
+  }
+  .home-hero .h-veil{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(96deg, rgba(255,255,255,.76) 0%, rgba(255,255,255,.44) 30%, rgba(255,255,255,.08) 55%, rgba(255,255,255,0) 68%);
+  }
+  .home-hero .h-copy{position:relative;min-width:0;max-width:84%}
+  .home-hero .hk{margin:0 0 6px;font-size:11px;font-weight:800;color:#5b6ea8;letter-spacing:.01em}
   .home-hero .hh{
-    position:relative;margin:0;font-family:Jua, Pretendard, "Apple SD Gothic Neo", sans-serif;
-    font-size:31px;line-height:1.18;letter-spacing:-0.01em;font-weight:400;
-    color:var(--text);word-break:keep-all;
+    margin:0;font-family:Jua, Pretendard, "Apple SD Gothic Neo", sans-serif;
+    font-size:clamp(21px,6.8vw,26px);line-height:1.24;font-weight:400;letter-spacing:-0.005em;
+    color:var(--h-hero-ink);word-break:keep-all;
+    text-shadow:0 1px 3px rgba(255,255,255,.9), 0 0 14px rgba(255,255,255,.65);
   }
   .home-hero .hd{
-    position:relative;margin:11px 0 0;font-size:13.5px;line-height:1.6;
-    color:var(--muted);word-break:keep-all;
+    margin:8px 0 0;font-size:12.5px;line-height:1.5;font-weight:650;
+    color:#4a5779;word-break:keep-all;
+    text-shadow:0 1px 3px rgba(255,255,255,.95), 0 0 10px rgba(255,255,255,.75);
   }
-  .hstats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0 0}
-  .hstat{
-    font-family:inherit;text-align:left;cursor:pointer;min-width:0;
-    background:color-mix(in srgb,var(--surface) 84%, transparent);
-    border:1px solid var(--line);border-radius:14px;padding:9px 9px 8px;
-    display:flex;flex-direction:column;gap:2px;transition:.15s;
-  }
-  .hstat:active{transform:scale(.98)}
-  .hstat b{font-size:15px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1.2}
-  .hstat span{font-size:10px;font-weight:650;color:var(--muted);line-height:1.3;word-break:keep-all}
 
-  .home-sec{display:flex;align-items:baseline;gap:8px;margin:20px 2px 10px}
-  .home-sec h2{font-size:14.5px;margin:0;font-weight:800;letter-spacing:-0.02em}
-  .home-sec .cnt{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted)}
-  .menu-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 4px}
-  .menu-card{
-    display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-width:0;
-    font-family:inherit;cursor:pointer;
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;
-    padding:13px;box-shadow:var(--shadow);transition:.15s;
+  .home-sec{display:flex;align-items:baseline;gap:7px;margin:18px 2px 10px}
+  .home-sec h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-0.02em;color:var(--h-ink)}
+  .home-sec .cnt{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--h-sub)}
+
+  /* 파스텔 아이콘 그리드 */
+  .hg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 4px}
+  .hg-tile{
+    font-family:inherit;cursor:pointer;min-width:0;text-align:center;color:var(--h-ink);
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    background:var(--h-tile);border:1px solid var(--h-tile-line);border-radius:18px;
+    padding:14px 8px 12px;box-shadow:var(--h-shadow);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    transition:transform .15s, box-shadow .15s;
   }
-  .menu-card:active{transform:scale(.99);background:var(--surface-2)}
-  .menu-card .mi{
-    flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
-    font-size:21px;background:var(--surface-2);border:1px solid var(--line);
+  .hg-tile:active{transform:scale(.975);box-shadow:0 4px 12px rgba(96,122,175,.14)}
+  .hg-tile .ti{
+    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+    font-size:22px;line-height:1;background:var(--h-blue);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
   }
-  .menu-card .mb{flex:1;min-width:0}
-  .menu-card .mt{display:block;font-size:14.5px;font-weight:750;letter-spacing:-0.02em;line-height:1.32;word-break:keep-all}
-  .menu-card .md{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;margin-top:3px;word-break:keep-all}
-  .menu-card .ma{flex:none;font-size:18px;color:var(--muted);line-height:1}
+  .hg-tile:nth-child(even) .ti{background:var(--h-pink)}
+  .hg-tile .tl{display:block;font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;word-break:keep-all}
+  .hg-tile .ts{display:block;font-size:10.5px;font-weight:600;color:var(--h-sub);line-height:1.35;margin-top:-2px;word-break:keep-all}
+
+  /* 지금 많이 보는 가이드 */
+  .hg-trend{display:grid;gap:9px;margin:0 0 4px}
+  .hg-trend-card{
+    display:flex;align-items:center;gap:11px;width:100%;min-width:0;text-align:left;
+    font-family:inherit;cursor:pointer;color:var(--h-ink);
+    background:var(--h-tile);border:1px solid var(--h-tile-line);border-radius:16px;
+    padding:11px 12px;box-shadow:var(--h-shadow);transition:.15s;
+  }
+  .hg-trend-card:active{transform:scale(.99)}
+  .hg-trend-card .ti2{
+    flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+    font-size:19px;line-height:1;background:linear-gradient(150deg,#dcebff,#ffdcec);
+  }
+  .hg-trend-card .tb{flex:1;min-width:0}
+  .hg-trend-card .tt{display:block;font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;word-break:keep-all}
+  .hg-trend-card .tsub{display:block;font-size:11px;font-weight:600;color:var(--h-sub);line-height:1.4;margin-top:2px;word-break:keep-all}
+  .hg-trend-card .ta{flex:none;color:var(--h-sub);font-size:16px;line-height:1}
+
   @media (max-width:470px){
     .hb-lbl{display:none}
     .home-btn{padding:8px 10px}
   }
   @media (min-width:560px){
-    .menu-grid{grid-template-columns:1fr 1fr;gap:11px}
-    .home-hero .hh{font-size:38px}
+    .home-hero{min-height:252px;padding:24px 24px 22px}
+    .home-hero .hh{font-size:31px}
+    .home-hero .h-copy{max-width:62%}
+    .hg-grid{gap:12px}
+    .hg-tile{padding:16px 10px 14px}
+    .hg-tile .tl{font-size:14px}
+    .hg-tile .ts{font-size:11px}
   }
   @media (min-width:720px){
-    .home-hero{padding:28px 26px 20px;border-radius:26px}
-    .home-hero .hh{font-size:44px}
-    .home-hero .hd{font-size:14.5px;max-width:600px}
-    .menu-card{padding:15px}
-    .menu-card .mt{font-size:15px}
+    .home-hero{min-height:300px;padding:30px 30px 26px;border-radius:28px}
+    .home-hero .hh{font-size:36px}
+    .home-hero .h-copy{max-width:58%}
+    .home-hero .hd{font-size:14px}
+    .hg-grid{grid-template-columns:repeat(4,1fr)}
+    .hg-trend{grid-template-columns:repeat(3,1fr);gap:12px}
   }
 
   /* ===== ⭐ 별표 찜하기 · 마이페이지 ===== */
@@ -928,6 +1145,8 @@
   .mp-jump{font-family:inherit;font-size:12.5px;font-weight:750;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 8px;cursor:pointer}
   .mp-jump:active{transform:scale(.98)}
 
+  @media (max-width:440px){
+  }
   @media (max-width:400px){
     .top-inner{gap:7px;padding-left:12px;padding-right:12px}
     .brand h1{font-size:15.5px}
@@ -950,7 +1169,7 @@
     </button>
     <div class="brand">
       <h1>일본 유학 첫걸음 가이드</h1>
-      <p>수현님이 직접 겪은 3가지 · 프로토타입 v0.5</p>
+      <p>수현님이 직접 겪은 3가지 · 프로토타입 v0.7</p>
     </div>
     <button class="my-pill" type="button" id="myPill" aria-label="마이페이지 열기">
       <span aria-hidden="true">⭐</span><span>마이</span><span class="my-n" id="myPillN" hidden>0</span>
@@ -963,97 +1182,98 @@
   <!-- ============ 🏠 홈 (랜딩 화면) ============ -->
   <section class="panel on" id="p0" aria-label="홈">
     <div class="home-hero">
-      <span class="sun" aria-hidden="true"></span>
-      <p class="hk">🇯🇵 유학생 첫 달에 필요한 것만</p>
-      <h2 class="hh">일본 유학<br>첫걸음 가이드</h2>
-      <p class="hd">일본 입국부터 약·생활 문제·가게 포인트·생활비 계산·유학생 꿀팁까지 한눈에</p>
-      <div class="hstats">
-        <button class="hstat" type="button" data-go="p1">
-          <b id="hsCheck">0 / 0</b><span>입국 체크리스트</span>
-        </button>
-        <button class="hstat" type="button" data-go="mypage">
-          <b id="hsStar">★ 0</b><span>찜한 약·세제</span>
-        </button>
-        <button class="hstat" type="button" data-go="p5">
-          <b id="hsBudget">¥0</b><span>한 달 생활비</span>
-        </button>
+      <img class="h-art" src="hero-sakura.png" alt="" aria-hidden="true" decoding="async">
+      <span class="h-veil" aria-hidden="true"></span>
+      <div class="h-copy">
+        <p class="hk">🌸 유학생 첫 달에 필요한 것만</p>
+        <h2 class="hh">일본 생활,<br>더 이상 어렵지 않아요!</h2>
+        <p class="hd">유학생을 위한 모든 정보가 여기에 ✨</p>
       </div>
     </div>
+
 
     <div class="home-sec">
       <h2>어디부터 볼까요?</h2>
       <span class="cnt">8개 메뉴</span>
     </div>
 
-    <div class="menu-grid">
-      <button class="menu-card" type="button" data-go="p1">
-        <span class="mi" aria-hidden="true">✈️</span>
-        <span class="mb">
-          <span class="mt">입국 · 정착 &amp; 핸드폰</span>
-          <span class="md">공항 알바 허가 체크리스트 · 입국 후 흐름 · 통신사 개통 비교</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+    <div class="hg-grid">
+      <button class="hg-tile" type="button" data-go="p1" aria-label="입국·정착 가이드 열기">
+        <span class="ti" aria-hidden="true">✈️</span>
+        <span class="tl">입국·정착</span>
+        <span class="ts">공항 알바 허가</span>
       </button>
-      <button class="menu-card" type="button" data-go="p2">
-        <span class="mi" aria-hidden="true">💊</span>
-        <span class="mb">
-          <span class="mt">일본 약 가이드 &amp; 후기</span>
-          <span class="md">증상별 약 찾기 · 성분·복용량·사진 · 한국 반입금지 약 · 먹어본 후기</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p2" aria-label="일본 약 가이드 열기">
+        <span class="ti" aria-hidden="true">💊</span>
+        <span class="tl">일본 약</span>
+        <span class="ts">성분 · 후기</span>
       </button>
-      <button class="menu-card" type="button" data-go="p3" data-sub="fix">
-        <span class="mi" aria-hidden="true">🏠</span>
-        <span class="mb">
-          <span class="mt">생활 문제 해결</span>
-          <span class="md">쓰레기 · 고장 · 해지 · 부재표 · 우편물 서류 검색</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p3" data-sub="fix" aria-label="생활 문제 해결 열기">
+        <span class="ti" aria-hidden="true">🏠</span>
+        <span class="tl">생활 해결</span>
+        <span class="ts">쓰레기 · 고장 · 해지</span>
       </button>
-      <button class="menu-card" type="button" data-go="p3" data-sub="care">
-        <span class="mi" aria-hidden="true">🧴</span>
-        <span class="mb">
-          <span class="mt">세제 · 생활용품 구별표</span>
-          <span class="md">마트 세제 / 섬유유연제 한자 구별</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p3" data-sub="care" aria-label="세제·생활용품 구별표 열기">
+        <span class="ti" aria-hidden="true">🧴</span>
+        <span class="tl">세제 구별</span>
+        <span class="ts">세제 · 유연제 한자</span>
       </button>
-      <button class="menu-card" type="button" data-go="p3" data-sub="shop">
-        <span class="mi" aria-hidden="true">🛒</span>
-        <span class="mb">
-          <span class="mt">가게 · 포인트 절약팁</span>
-          <span class="md">다이소 · 빅카메라 · 마트별 포인트 조합</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p3" data-sub="shop" aria-label="가게·포인트 절약팁 열기">
+        <span class="ti" aria-hidden="true">🛒</span>
+        <span class="tl">가게·포인트</span>
+        <span class="ts">다이소 · 빅카메라</span>
       </button>
-      <button class="menu-card" type="button" data-go="p5">
-        <span class="mi" aria-hidden="true">💴</span>
-        <span class="mb">
-          <span class="mt">생활비 슬라이더 계산기</span>
-          <span class="md">도쿄 · 오사카 · 후쿠오카 비교 &amp; 알바 수입 계산</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p5" aria-label="생활비 계산기 열기">
+        <span class="ti" aria-hidden="true">💴</span>
+        <span class="tl">생활비</span>
+        <span class="ts">도쿄 · 오사카 비교</span>
       </button>
-      <button class="menu-card" type="button" data-go="p4">
-        <span class="mi" aria-hidden="true">💬</span>
-        <span class="mb">
-          <span class="mt">유학생 꿀팁 커뮤니티</span>
-          <span class="md">선배 · 동료 유학생 팁 공유</span>
-        </span>
-        <span class="ma" aria-hidden="true">›</span>
+      <button class="hg-tile" type="button" data-go="p4" aria-label="유학생 꿀팁 커뮤니티 열기">
+        <span class="ti" aria-hidden="true">💬</span>
+        <span class="tl">꿀팁</span>
+        <span class="ts">선배 유학생 글</span>
       </button>
-      <button class="menu-card" type="button" data-go="mypage">
-        <span class="mi" aria-hidden="true">⭐</span>
-        <span class="mb">
-          <span class="mt">마이페이지 (찜한 약·세제)</span>
-          <span class="md">내가 별표해 둔 약 · 세제 모아보기</span>
+      <button class="hg-tile" type="button" data-go="mypage" aria-label="마이페이지 열기">
+        <span class="ti" aria-hidden="true">⭐</span>
+        <span class="tl">마이</span>
+        <span class="ts">찜한 약 · 세제</span>
+      </button>
+    </div>
+
+    <div class="home-sec">
+      <h2>🔥 지금 많이 보는 가이드</h2>
+    </div>
+
+    <div class="hg-trend">
+      <button class="hg-trend-card" type="button" data-go="p2" data-open="kr" aria-label="한국 반입금지 약 TOP 체크 열기">
+        <span class="ti2" aria-hidden="true">🚫</span>
+        <span class="tb">
+          <span class="tt">한국 반입금지 약 TOP 체크</span>
+          <span class="tsub">이브A · 파브론 골드A 성분 확인</span>
         </span>
-        <span class="ma" aria-hidden="true">›</span>
+        <span class="ta" aria-hidden="true">›</span>
+      </button>
+      <button class="hg-trend-card" type="button" data-go="p1" aria-label="입국 공항 알바 허가 가이드 열기">
+        <span class="ti2" aria-hidden="true">🛬</span>
+        <span class="tb">
+          <span class="tt">입국 공항 알바 허가 가이드</span>
+          <span class="tsub">입국심사 때 5분이면 끝나요</span>
+        </span>
+        <span class="ta" aria-hidden="true">›</span>
+      </button>
+      <button class="hg-trend-card" type="button" data-go="p5" aria-label="도쿄·오사카·후쿠오카 생활비 비교 열기">
+        <span class="ti2" aria-hidden="true">💴</span>
+        <span class="tb">
+          <span class="tt">도쿄·오사카·후쿠오카 생활비 비교</span>
+          <span class="tsub">한 달에 얼마면 될까요?</span>
+        </span>
+        <span class="ta" aria-hidden="true">›</span>
       </button>
     </div>
 
     <footer class="end">
-      <p class="credit">일본 유학 첫걸음 가이드 · 프로토타입 v0.5<br>아래 탭으로 바로 넘어가도 되고, 언제든 왼쪽 위 🏠를 누르면 이 화면으로 돌아와요.</p>
+      <button class="bug-btn" type="button" data-bug-open>🐛 오류·정보 수정 제보</button>
+      <p class="credit">일본 유학 첫걸음 가이드 · 프로토타입 v0.7<br>아래 탭으로 바로 넘어가도 되고, 언제든 왼쪽 위 🏠를 누르면 이 화면으로 돌아와요.</p>
     </footer>
   </section>
 
@@ -1067,10 +1287,158 @@
       </div>
     </div>
 
+    <!-- ===== A. 일본 출국 전 할 일 ===== -->
+    <div class="p1sec">
+      <div class="p1sec-head">
+        <h2>🛫 일본 출국 전 할 일!</h2>
+        <span class="cnt">3가지</span>
+      </div>
+      <p class="p1sec-sub">비행기 타기 전에 정해두면, 일본에 도착해서 막히지 않아요.</p>
+
+      <div class="prep-list">
+
+        <div class="prep-card" id="prepJob">
+          <button class="prep-head" type="button" id="prepJobHead" aria-expanded="false" aria-controls="prepJobBody">
+            <span class="prep-ico" aria-hidden="true">💼</span>
+            <span class="prep-tb">
+              <span class="prep-t">일본에서 알바할 예정이라면?</span>
+              <span class="prep-s">공항에서 資格外活動許可까지 받고 오면 끝</span>
+            </span>
+            <span class="prep-go" aria-hidden="true">›</span>
+          </button>
+          <div class="prep-body" id="prepJobBody">
+            <p class="pb-lead">입국심사 창구에서 <b>「資格外活動許可申請書」</b>를 여권에 끼워 같이 내면 재류카드 뒷면에 「許可：原則週28時間以内」가 찍혀요. <b>수수료 없음 · 그 자리에서 즉시.</b> 아래 체크리스트로 미리 챙겨두세요.</p>
+
+            <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="pcount">0 / 0</span></div>
+
+            <div class="checks-grid">
+              <div class="cgroup">
+              <p class="group-label">출국 전</p>
+              <div class="checks" data-group="pre">
+                <div class="check" data-key="airport.cert" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">재류자격인정증명서 원본 챙기기</span><span class="d">在留資格認定証明書 · 사본이 아니라 원본이에요</span></span>
+                </div>
+                <div class="check" data-key="airport.form" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t"><code>資格外活動許可申請書</code> 미리 출력해 두기</span><span class="d">출입국재류관리청 홈페이지 양식 · 공항에도 있지만 미리 준비하면 빨라요</span></span>
+                </div>
+                <div class="check" data-key="airport.docs" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">여권 · 학교 서류 사본 한 곳에 모으기</span><span class="d">입학허가서·숙소 주소를 휴대폰 메모에도 적어두면 좋아요</span></span>
+                </div>
+                <div class="check" data-key="airport.address" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">일본 주소를 일본어로 적어두기</span><span class="d">입국 기록 · 전입신고 때 바로 써요</span></span>
+                </div>
+              </div>
+              </div>
+
+              <div class="cgroup">
+              <p class="group-label">공항 · 입국심사 창구</p>
+              <div class="checks" data-group="airport">
+                <div class="check" data-key="airport.ask" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">심사관에게 한마디: 「資格外活動許可も 一緒に お願いします」</span><span class="d">신청서를 여권에 끼워 같이 제출하면 돼요</span></span>
+                </div>
+                <div class="check" data-key="airport.card" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">재류카드 뒷면에 허가 기재 확인하고 사진 찍어두기</span><span class="d">「資格外活動許可」 도장 · 나중에 증빙으로 쓰여요</span></span>
+                </div>
+                <div class="check" data-key="airport.school" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">학교 오리엔테이션에 재류카드 사본 제출</span><span class="d">대부분 학교가 요구해요 · 허가 기재가 보이게</span></span>
+                </div>
+                <div class="check" data-key="airport.hours" role="checkbox" tabindex="0" aria-checked="false">
+                  <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                  <span class="txt"><span class="t">주 28시간 규칙은 따로 메모해두기</span><span class="d">알바 여러 개를 합쳐서 28시간이에요 · 방학 기준은 학교에 확인</span></span>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="slot">
+              <div class="slot-head">
+                <span class="tag">AD 자리</span>
+                <span class="lbl">예시 제휴 자리 · 허가 후 연결</span>
+              </div>
+              <div class="slot-grid">
+                <div class="slot-item">
+                  <div class="n">모인(MOIN) 첫 송금</div>
+                  <div class="b">짐 정리하고 생활비 옮길 때 · 한국 → 일본</div>
+                  <div class="s">준비 중 · 허가 후 오픈</div>
+                </div>
+                <div class="slot-item">
+                  <div class="n">유심 · eSIM</div>
+                  <div class="b">도착일 기준 요금제 비교</div>
+                  <div class="s">준비 중 · 허가 후 오픈</div>
+                </div>
+              </div>
+            </div>
+            <p class="fine">이 칸은 나중에 제휴 링크가 들어갈 자리예요. 지금은 자리만 표시하고, 실제 링크는 個別許可를 받은 뒤에 붙입니다.</p>
+          </div>
+        </div>
+
+        <button class="prep-card prep-link" type="button" data-p1="phone">
+          <span class="prep-ico" aria-hidden="true">📵</span>
+          <span class="prep-tb">
+            <span class="prep-t">현재 전화번호 처리 어떻게 할 것인지</span>
+            <span class="prep-s">한국 은행·카카오 인증문자를 계속 받으려면?</span>
+          </span>
+          <span class="prep-go" aria-hidden="true">›</span>
+        </button>
+
+        <button class="prep-card prep-link" type="button" data-p1="remit">
+          <span class="prep-ico" aria-hidden="true">💸</span>
+          <span class="prep-tb">
+            <span class="prep-t">한국에서 일본으로 돈 송금 어떻게 할 것인지</span>
+            <span class="prep-s">트래블월렛·트래블로그 · MOIN / Wise</span>
+          </span>
+          <span class="prep-go" aria-hidden="true">›</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ===== B. 출국 흐름 → 도착 → 일본 3대장 ===== -->
+    <div class="p1sec">
+      <div class="p1sec-head">
+        <h2>🛬 출국 흐름 → 일본 도착 → 일본 3대장</h2>
+      </div>
+
+      <div class="trip-flow" aria-label="입국 흐름">
+        <span class="tf">출국 전 준비</span>
+        <span class="tf-ar" aria-hidden="true">→</span>
+        <span class="tf">일본 도착 · 공항</span>
+        <span class="tf-ar" aria-hidden="true">→</span>
+        <span class="tf on">일본 3대장 처리</span>
+      </div>
+
+      <div class="flow-rule">🔑 <span><b>순서를 바꾸면 막혀요 — 주소 등록(②) → 은행·휴대폰(①③).</b> 재류카드 뒷면에 주소가 올라가기 전엔 계좌도, 본인 명의 번호도 만들 수 없어요.</span></div>
+
+      <div class="triple">
+        <button class="three-card" type="button" data-p1="carriers">
+          <span class="tc-num" aria-hidden="true">①</span>
+          <span class="tc-tb"><b>폰 번호 만들기</b><small>라쿠텐 · povo · LINEMO 비교</small></span>
+          <span class="tc-go" aria-hidden="true">›</span>
+        </button>
+        <button class="three-card" type="button" data-p1="address">
+          <span class="tc-num" aria-hidden="true">②</span>
+          <span class="tc-tb"><b>주소 등록</b><small>시청·구청 전입신고 · 재류카드 뒷면</small></span>
+          <span class="tc-go" aria-hidden="true">›</span>
+        </button>
+        <button class="three-card" type="button" data-p1="banks">
+          <span class="tc-num" aria-hidden="true">③</span>
+          <span class="tc-tb"><b>통장 개설</b><small>유초 · 미쓰비시UFJ · 미즈호</small></span>
+          <span class="tc-go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== 첫 주 정착 흐름 (자세히) ===== -->
     <div class="flow-wrap">
-      <h2><span class="em">🗺️</span>입국 → 첫 주 정착 흐름</h2>
-      <p class="sub">도착한 날부터 이 순서대로. 동그라미를 누르면 완료 표시돼요.</p>
-      <div class="flow-rule">🔑 <span><b>순서를 바꾸면 막혀요 — 주소 등록(2단계) → 은행·휴대폰(3단계).</b> 주소가 재류카드에 올라가기 전엔 계좌도, 본인 명의 번호도 만들 수 없어요.</span></div>
+      <h2><span class="em">🗺️</span>첫 주 정착 흐름 · 자세히 보기</h2>
+      <p class="sub">위 3대장까지 포함한 전체 순서예요. 동그라미를 누르면 완료 표시돼요.</p>
       <ol class="flow">
 
         <li class="step" data-step="1">
@@ -1126,157 +1494,8 @@
       </ol>
     </div>
 
-    <!-- ===== 핸드폰 개통 한방 정리 ===== -->
-    <div class="card" id="phoneGuide">
-      <h2><span class="em">📱</span>핸드폰 개통 한방 정리</h2>
-      <p class="sub">주소 등록 전에도 번호는 만들 수 있어요. 다만 <b>재류카드 뒷면 주소</b>가 있어야 메이저 알뜰폰·서브브랜드가 열려요.</p>
-
-      <div class="note"><b>순서가 중요해요.</b> 임시 유심/eSIM으로 버티다가 → 전입신고·계좌가 끝나면 가성비 통신사로 갈아타는 게 가장 싸요. 처음부터 알뜰폰을 고집하면 주소·결제수단 때문에 막힐 수 있어요.</div>
-
-      <h3 style="font-size:13px;font-weight:800;margin:16px 0 8px">🌸 외국인 친화 · 초기 개통이 쉬운 곳</h3>
-      <ul class="pt-list">
-        <li class="pt-item">
-          <h4>Sakura Mobile <span class="pg">영어</span></h4>
-          <p>도코모 회선. <b>일본 은행 계좌 없이, 해외 카드로</b> 신청할 수 있고 상담은 영어로. 재류카드(주소 기재) 또는 여권+공과금 증명으로 개통해요. 5GB <b>약 3,278엔</b> · 15GB <b>약 3,828엔</b> · 30GB <b>약 4,378엔</b>(세금 포함).</p>
-          <p class="wline">한국어는 안 되고 영어만 — 대신 설명이 단순해요. 알뜰폰보다 월 1,000~2,000엔 비싼 편.</p>
-        </li>
-        <li class="pt-item">
-          <h4>GTN Mobile <span class="pg">한국어</span></h4>
-          <p>한국어 포함 <b>13개 언어</b> 상담. 신주쿠·오사카 본마치 지점에 서울 지점도 있어요. 주요 공항 수령이 가능하고, 출국 전 신청도 돼요. 데이터 무제한 <b>약 3,498엔~</b>, 고속 5~25GB <b>약 930엔~</b>(세트 할인 적용 시).</p>
-          <p class="wline">요금은 할인 조건에 따라 달라요. 한국어로 물어볼 수 있는 게 제일 큰 장점.</p>
-        </li>
-      </ul>
-
-      <h3 style="font-size:13px;font-weight:800;margin:16px 0 4px">💡 가성비 알뜰폰·메이저 서브브랜드</h3>
-      <p class="d-sub" style="margin:0 0 6px">2026-12 확인 · 세금 포함 월 요금. 재류카드 주소 + 일본 결제수단이 필요한 경우가 많아요.</p>
-      <div class="ptbl-wrap">
-        <table class="ptbl">
-          <thead><tr><th>통신사</th><th>회선</th><th>요금 (월)</th><th>메모</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><b>楽天モバイル</b><small>Rakuten最強プラン</small></td>
-              <td>楽天/au</td>
-              <td class="num">1,078 / 2,178 / 3,278엔<small>3GB / 20GB / 무제한</small></td>
-              <td>쓴 만큼 요금이 오르는 1플랜. 20GB 넘으면 무제한. <b>楽天 Link 앱</b>으로 걸면 통화료 무료.</td>
-            </tr>
-            <tr>
-              <td><b>ahamo</b><small>도코모</small></td>
-              <td>도코모</td>
-              <td class="num">3,135 / 4,125 / 5,115엔<small>40 / 60 / 120GB</small></td>
-              <td>2026-12 개정으로 3단계. <b>5분 통화 무료</b> 포함. 30GB 2,970엔은 2026-11-30까지였던 옛 요금.</td>
-            </tr>
-            <tr>
-              <td><b>LINEMO</b><small>소프트뱅크</small></td>
-              <td>소프트뱅크</td>
-              <td class="num">990 / 2,090 / 2,970엔<small>3GB / 10GB / 30GB</small></td>
-              <td>30GB(ベストプランV)에 <b>5분 통화 무료</b> 포함. LINE 앱과 잘 맞아요.</td>
-            </tr>
-            <tr>
-              <td><b>povo 2.0</b><small>au</small></td>
-              <td>au</td>
-              <td class="num">기본 0엔<small>+ 필요한 만큼 토핑</small></td>
-              <td>30GB/30일 <b>2,780엔</b>, 360GB/365일은 1개월 환산 <b>2,200엔</b> 정도. 안 쓰는 달은 0엔.</td>
-            </tr>
-            <tr>
-              <td><b>UQ mobile</b> · <b>Y!mobile</b><small>au / 소프트뱅크</small></td>
-              <td>au / SB</td>
-              <td class="num">데이터 대비 저렴<small>플랜·할인별</small></td>
-              <td>매장 상담이 편한 대신 <b>일본어 본인확인</b>과 일본 결제수단이 필요해요.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="fine">외국인은 온라인 개통(eKYC)에서 <b>재류카드 촬영 + 얼굴 인식</b>을 해요. 재류카드에 주소가 없거나 결제 카드가 해외 발행이면 여기서 막혀요 — 그래서 “임시 개통 → 갈아타기” 순서가 편해요.</p>
-
-      <details class="acc">
-        <summary>🧭 어떻게 개통하나요? — 순서 &amp; 준비물 <span class="chev">▾</span></summary>
-        <div class="acc-body">
-          <ol>
-            <li><b>한국 출발 전</b> — 아이폰 설정 › 일반 › 정보에서 <b>「SIM 잠금 없음」</b> 확인. eSIM 지원 기종인지도 확인하고, 한국 번호로 오는 <b>인증문자</b>를 받을 수 있게 로밍/문자 수신을 열어두세요.</li>
-            <li><b>입국 직후 (주소 등록 전)</b> — 공항에서 유심/eSIM을 받거나 Sakura·GTN에 온라인 신청. 이 단계는 <b>데이터만 있으면</b> 되니 싼 걸로 버티면 돼요.</li>
-            <li><b>전입신고 + 계좌 개설 후</b> — 재류카드 뒷면에 주소가 찍히면 그때 <b>楽天モバイル·ahamo·LINEMO·povo</b> 같은 가성비 요금제로 갈아타요. 기존 번호를 유지하려면 <b>MNP 예약번호</b>(유효 15일)를 먼저 받아야 해요.</li>
-            <li><b>갈아탄 뒤</b> — 한국 번호는 지우지 말고 <b>듀얼 SIM</b>으로 남겨두세요. 은행·본인인증 문자가 한국 번호로 오는 경우가 많아요.</li>
-          </ol>
-          <div class="prep"><span>여권</span><span>재류카드 (뒷면 주소)</span><span>결제 수단 (일본 카드/계좌, 해외 카드는 업체별)</span><span>한국 번호 (인증문자)</span><span>마이넘버 카드 (일부)</span></div>
-          <p style="margin:10px 0 0">20세 이상이면 부모 동의 없이 본인 명의로 개통돼요. 계약 명의는 반드시 <b>본인</b>으로 — 나중에 계좌·집 계약 때 이름이 맞아야 해요.</p>
-        </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <h2>✅ 출국 전 · 공항 체크리스트</h2>
-      <p class="sub">탭하면 저장돼요. 다음에 열어도 그대로 남아 있어요.</p>
-      <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="pcount">0 / 0</span></div>
-
-      <div class="checks-grid">
-        <div class="cgroup">
-        <p class="group-label">출국 전</p>
-        <div class="checks" data-group="pre">
-          <div class="check" data-key="airport.cert" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">재류자격인정증명서 원본 챙기기</span><span class="d">在留資格認定証明書 · 사본이 아니라 원본이에요</span></span>
-          </div>
-          <div class="check" data-key="airport.form" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t"><code>資格外活動許可申請書</code> 미리 출력해 두기</span><span class="d">출입국재류관리청 홈페이지 양식 · 공항에도 있지만 미리 준비하면 빨라요</span></span>
-          </div>
-          <div class="check" data-key="airport.docs" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">여권 · 학교 서류 사본 한 곳에 모으기</span><span class="d">입학허가서·숙소 주소를 휴대폰 메모에도 적어두면 좋아요</span></span>
-          </div>
-          <div class="check" data-key="airport.address" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">일본 주소를 일본어로 적어두기</span><span class="d">입국 기록 · 전입신고 때 바로 써요</span></span>
-          </div>
-        </div>
-        </div>
-
-        <div class="cgroup">
-        <p class="group-label">공항 · 입국심사 창구</p>
-        <div class="checks" data-group="airport">
-          <div class="check" data-key="airport.ask" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">심사관에게 한마디: 「資格外活動許可も 一緒に お願いします」</span><span class="d">신청서를 여권에 끼워 같이 제출하면 돼요</span></span>
-          </div>
-          <div class="check" data-key="airport.card" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">재류카드 뒷면에 허가 기재 확인하고 사진 찍어두기</span><span class="d">「資格外活動許可」 도장 · 나중에 증빙으로 쓰여요</span></span>
-          </div>
-          <div class="check" data-key="airport.school" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">학교 오리엔테이션에 재류카드 사본 제출</span><span class="d">대부분 학교가 요구해요 · 허가 기재가 보이게</span></span>
-          </div>
-          <div class="check" data-key="airport.hours" role="checkbox" tabindex="0" aria-checked="false">
-            <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-            <span class="txt"><span class="t">주 28시간 규칙은 따로 메모해두기</span><span class="d">알바 여러 개를 합쳐서 28시간이에요 · 방학 기준은 학교에 확인</span></span>
-          </div>
-        </div>
-        </div>
-      </div>
-
-      <div class="slot">
-        <div class="slot-head">
-          <span class="tag">AD 자리</span>
-          <span class="lbl">예시 제휴 자리 · 허가 후 연결</span>
-        </div>
-        <div class="slot-grid">
-          <div class="slot-item">
-            <div class="n">모인(MOIN) 첫 송금</div>
-            <div class="b">짐 정리하고 생활비 옮길 때 · 한국 → 일본</div>
-            <div class="s">준비 중 · 허가 후 오픈</div>
-          </div>
-          <div class="slot-item">
-            <div class="n">유심 · eSIM</div>
-            <div class="b">도착일 기준 요금제 비교</div>
-            <div class="s">준비 중 · 허가 후 오픈</div>
-          </div>
-        </div>
-      </div>
-      <p class="fine">이 칸은 나중에 제휴 링크가 들어갈 자리예요. 지금은 자리만 표시하고, 실제 링크는 個別許可를 받은 뒤에 붙입니다.</p>
-    </div>
-
     <footer class="end">
-      <p class="credit">일본 유학 첫걸음 가이드 · 프로토타입 v0.3<br>내용은 일반 안내이며, 최종 확인은 출입국재류관리청 또는 학교에 문의하세요.</p>
+      <p class="credit">일본 유학 첫걸음 가이드 · 프로토타입 v0.7<br>내용은 2026-12 확인 기준의 일반 안내이며, 최종 확인은 출입국재류관리청·학교·각 기관에 문의하세요.</p>
     </footer>
   </section>
 
@@ -1747,6 +1966,7 @@
     <div class="post-list" id="postList"></div>
 
     <footer class="end">
+      <button class="bug-btn" type="button" data-bug-open>🐛 오류·정보 수정 제보</button>
       <p class="credit">글은 이 미니앱에 저장되고, 앱을 같이 쓰는 사람에게 보여요.<br>약·병원 글은 경험이지 진단이 아니에요. 서로 존중하는 말로 남겨주세요.</p>
     </footer>
   </section>
@@ -1758,6 +1978,318 @@
       <span class="detail-bar-name" id="detailBarName"></span>
     </div>
     <div id="detailBody"></div>
+  </section>
+
+  <!-- ============ ✈️ 입국 상세 (출국 전 할 일 · 일본 3대장) ============ -->
+  <section id="p1Detail" aria-label="입국 가이드 상세">
+    <div class="detail-bar">
+      <button class="back-btn" type="button" id="p1Back">← 입국 가이드</button>
+      <span class="detail-bar-name" id="p1BarName"></span>
+    </div>
+
+    <div id="p1Body">
+
+      <!-- ---------- 현재 전화번호 처리 ---------- -->
+      <div class="p1view" id="v-phone" hidden>
+        <h2 class="dv-h">현재 전화번호 처리 어떻게 할 것인가</h2>
+        <p class="dv-lead">일본 번호를 만들었다고 한국 번호를 바로 버리면 <b>한국 계정을 증명할 방법</b>이 사라져요. 은행·카드 OTP, 카카오·네이버 로그인, 정부24·홈택스가 전부 한국 번호로 옵니다.</p>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">방법 1 · 번호 살리기</span>
+            <span class="pc-badge">추천</span>
+          </div>
+          <p class="pc-sub">알뜰폰 최저 요금제로 갈아타거나, 통신사 장기정지에 로밍 문자 수신을 붙여요.</p>
+
+          <div class="pc-block">
+            <h4>① 알뜰폰 최저 요금제 <span class="pg">가장 저렴</span></h4>
+            <p>월 <b>450~1,000원대</b> 평생요금제가 있어요(2026-12 기준 · 예: 5GB/100분 450~990원). <b>문자 수신은 무료</b>라서 한국 인증번호를 그대로 받아요.</p>
+            <ul class="pc-ul">
+              <li>일본 번호와 <b>듀얼 SIM(eSIM + 유심)</b>으로 같이 써요. 한국 회선은 문자용, 일본 회선은 데이터용.</li>
+              <li>유심비 4,400~5,500원은 따로 들어요. eSIM을 지원하는 기종인지 먼저 확인하세요.</li>
+              <li>사업자마다 정지·해지 규칙이 달라요. 3개월 유지 조건이 붙은 요금제도 있어요.</li>
+            </ul>
+          </div>
+
+          <div class="pc-block">
+            <h4>② 통신사 장기정지 + 로밍 문자 수신</h4>
+            <p>번호는 그대로 두고 <b>문자 인증만</b> 받는 방식이에요. SKT·KT <b>월 5,500원</b> · LG U+ 4,400원 + 로밍문자 1,600원(2026-12 확인).</p>
+            <ul class="pc-ul">
+              <li>데이터·통화는 안 되고 <b>문자 수신만</b> 돼요. PASS 앱·ARS 인증은 안 되고 문자 인증만 가능해요.</li>
+              <li>출입국사실증명서·입학허가서·편도 항공권 같은 증빙이 필요해요(통신사별).</li>
+              <li>2026-12-07부터 KT 계열 정지 요금이 오른다는 안내가 있어요 — 가입 전에 확인하세요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">방법 2 · 일시정지 또는 해지</span>
+          </div>
+          <p class="pc-sub">요금은 아끼지만, 그만큼 <b>본인인증을 포기</b>하는 선택이에요.</p>
+
+          <div class="pc-block">
+            <h4>일시정지</h4>
+            <p>월 <b>3,850원</b>(SKT·KT) / <b>4,400원</b>(LG U+). 통신 3사 모두 <b>연 180일</b> 한도(1회 3개월)예요.</p>
+            <ul class="pc-ul">
+              <li>정지 중 문자 수신은 <b>7~30일만</b> 돼요. 그 뒤로는 인증번호가 오지 않아요.</li>
+              <li>해외 장기 체류는 증빙을 내면 180일을 넘겨 정지할 수 있어요(정지 요금은 그대로).</li>
+              <li>할부금은 정지 중에도 계속 나와요.</li>
+            </ul>
+          </div>
+
+          <div class="pc-block">
+            <h4>해지</h4>
+            <p>월 0원이지만 <b>번호가 사라져요</b>. 다시 만들면 새 번호라 기존 계정 인증이 어려워요.</p>
+            <ul class="pc-ul">
+              <li>1년 이상 지낼 예정이고, 은행·카카오 계정 정리를 끝냈다면 고려할 만해요.</li>
+              <li>남겨둘 계정이 하나라도 있으면 <b>해지는 마지막 선택</b>이에요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note"><b>한 줄 결론.</b> 번호는 살려두세요. 알뜰폰 최저 요금제(월 1,000원 안팎) + 듀얼 SIM이 가장 싸고 안전해요.</div>
+
+        <div class="card" style="margin-top:12px">
+          <h2>✅ 출국 전에 해둘 것</h2>
+          <ul class="dv-checks">
+            <li>한국 번호 유지 방법 정하기 — 알뜰폰 이동 / 장기정지 + 로밍 문자</li>
+            <li>아이폰 <b>SIM 잠금 없음</b> · eSIM 지원 기종 확인</li>
+            <li>은행 OTP·카카오·정부24 인증 수단 점검 (인증서는 PC에 백업)</li>
+            <li>일본 도착 후 듀얼 SIM 설정 — 한국 회선은 문자, 일본 회선은 데이터</li>
+          </ul>
+        </div>
+        <p class="fine">요금·조건은 2026-12 확인 기준이며 통신사·요금제에 따라 달라져요. 가입 전에 각 사 공식 안내를 확인하세요.</p>
+      </div>
+
+      <!-- ---------- 한국 → 일본 송금 ---------- -->
+      <div class="p1view" id="v-remit" hidden>
+        <h2 class="dv-h">한국에서 일본으로 돈 송금 어떻게 할 것인가</h2>
+        <p class="dv-lead">두 갈래로 나눠서 준비해요. <b>도착 직후 쓸 돈</b>은 카드·현금으로, <b>생활비 송금</b>은 일본 계좌를 만든 뒤에.</p>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">A · 출국 전에 준비하는 돈</span>
+            <span class="pc-badge">일본 계좌 없이</span>
+          </div>
+          <div class="pc-block">
+            <h4>트래블월렛 · 트래블로그 <span class="pg">추천</span></h4>
+            <p>엔화를 미리 충전해 두고 <b>카드로 결제·ATM 인출</b>. 발급과 충전이 앱에서 되고, 일본 도착 첫날부터 쓸 수 있어요.</p>
+            <ul class="pc-ul">
+              <li>첫 달 생활비와 집 초기비용 일부를 여기로 옮겨두면 마음이 편해요.</li>
+              <li>1일 인출 한도와 수수료는 카드사마다 달라요.</li>
+            </ul>
+          </div>
+          <div class="pc-block">
+            <h4>현금 10~20만 엔</h4>
+            <p>집 계약금처럼 <b>카드가 안 되는 자리</b>가 있어요. 공항이나 은행에서 미리 환전해 두세요.</p>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">B · 일본 계좌로 송금</span>
+            <span class="pc-badge">계좌 개설 후</span>
+          </div>
+          <p class="pc-sub">받는 사람 정보는 <b>은행명 · 지점명 · 계좌번호 · 명의(카타카나)</b>예요. 계좌를 만들면 바로 가족에게 보내두세요.</p>
+          <div class="pc-block">
+            <h4>MOIN (모인)</h4>
+            <p>한국 계좌에서 일본 계좌로 앱에서 보내요. <b>수수료가 낮고</b> 영업일 1~3일이면 들어와요.</p>
+          </div>
+          <div class="pc-block">
+            <h4>Wise</h4>
+            <p>환율과 수수료가 투명하게 보여요. <b>엔화로 바로</b> 보낼 수 있고 소액 송금에 강해요.</p>
+          </div>
+          <div class="pc-block">
+            <h4>은행 창구·인터넷 해외송금 (SWIFT)</h4>
+            <p>수수료 <b>3,000~8,000엔대</b> + 중개은행 수수료, 2~5영업일. 큰 금액이 아니면 앱 송금이 남아요.</p>
+            <ul class="pc-ul">
+              <li>고액(100만 엔 이상)은 송금 목적 확인 서류를 요구해요.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note"><b>한 줄 결론.</b> 도착 직후는 트래블월렛·트래블로그, 계좌를 만든 뒤엔 MOIN·Wise로 필요한 만큼만.</div>
+        <p class="fine">수수료·환율은 2026-12 확인 기준이며 수시로 바뀌어요. 보내기 전에 앱에서 최종 금액을 확인하세요.</p>
+      </div>
+
+      <!-- ---------- 📱 통신사 한눈에 ---------- -->
+      <div class="p1view" id="v-carriers" hidden>
+        <h2 class="dv-h">📱 통신사 한눈에 알아보기</h2>
+        <p class="dv-lead">재류카드 뒷면에 주소가 있어야 메이저 알뜰폰 개통(eKYC)이 열려요. <b>주소 등록 전엔 임시 유심·eSIM으로 버티고, 끝나면 갈아타는 게 제일 싸요.</b></p>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">라쿠텐 모바일</span>
+            <span class="pc-ja">楽天モバイル</span>
+            <span class="pc-badge">무제한 3,278엔</span>
+          </div>
+          <p class="pc-price">3GB 1,078엔 · 20GB 2,178엔 · 무제한 3,278엔 <small>/ 월 · 세금 포함</small></p>
+          <ul class="pc-ul">
+            <li>쓴 만큼 요금이 오르는 1플랜. 20GB를 넘으면 <b>무제한</b>이 돼요.</li>
+            <li><b>楽天 Link 앱</b>으로 걸면 통화료가 무료예요.</li>
+            <li>실내·지하 커버리지는 지역 편차가 있어요. 라쿠텐 카드 조건이 붙는 경우도 있어요.</li>
+          </ul>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">au (povo 2.0 · UQ mobile)</span>
+            <span class="pc-badge">안 쓴 달 0엔</span>
+          </div>
+          <p class="pc-price">povo 기본 0엔 + 토핑 · 30GB/30일 2,780엔</p>
+          <ul class="pc-ul">
+            <li><b>povo 2.0</b>: 기본료 0엔에 필요한 만큼만 토핑. 360GB/365일은 1개월 환산 2,200엔 정도예요.</li>
+            <li><b>UQ mobile</b>: 매장 상담이 편한 대신 <b>일본어 본인확인과 일본 결제수단</b>이 필요해요.</li>
+          </ul>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">라인모</span>
+            <span class="pc-ja">LINEMO · 소프트뱅크</span>
+          </div>
+          <p class="pc-price">990 / 2,090 / 2,970엔 <small>3GB / 10GB / 30GB</small></p>
+          <ul class="pc-ul">
+            <li>30GB(ベストプランV)엔 <b>5분 통화 무료</b>가 포함돼요.</li>
+            <li>LINE을 자주 쓴다면 제일 잘 맞아요.</li>
+          </ul>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">Sakura Mobile · GTN Mobile</span>
+            <span class="pc-badge">주소 등록 전 · 한국어</span>
+          </div>
+          <p class="pc-sub">재류카드 주소가 아직 없거나, 일본어 상담이 부담될 때 쓰는 우회로예요.</p>
+          <ul class="pc-ul">
+            <li><b>Sakura Mobile</b> <span class="pg dim">영어</span> — 도코모 회선. 일본 계좌 없이 <b>해외 카드</b>로 신청, 영어 상담. 5GB 3,278엔 · 15GB 3,828엔 · 30GB 4,378엔.</li>
+            <li><b>GTN Mobile</b> <span class="pg">한국어</span> — 한국어 포함 13개 언어 상담, 신주쿠·오사카·서울 지점. 주요 공항 수령, 출국 전 신청도 돼요. 데이터 무제한 3,498엔~.</li>
+            <li>알뜰폰보다 <b>월 1,000~2,000엔 비싼 편</b>이에요. 급할 때 버티는 용도로.</li>
+          </ul>
+        </div>
+
+        <p class="fine">2026-12 확인 · 세금 포함 월 요금. 재류카드 주소와 일본 결제수단이 필요한 경우가 많아요.</p>
+
+        <button class="cta-btn" type="button" data-p1="carriers-step">결정하셨다면? → 하는 과정 자세히 <span aria-hidden="true">›</span></button>
+      </div>
+
+      <!-- ---------- 통신사 개통 과정 ---------- -->
+      <div class="p1view" id="v-carriers-step" hidden>
+        <h2 class="dv-h">통신사 개통하는 과정</h2>
+        <p class="dv-lead">순서만 지키면 어렵지 않아요. <b>임시 회선 → 주소 등록 → 본인 명의 개통</b> 순서가 핵심이에요.</p>
+
+        <ol class="dv-steps">
+          <li><b>출국 전</b> — 아이폰 설정 › 일반 › 정보에서 <b>「SIM 잠금 없음」</b> 확인. eSIM 지원 기종인지 보고, 한국 번호로 오는 인증문자를 받을 수 있게 열어두세요.</li>
+          <li><b>입국 직후 (주소 등록 전)</b> — 공항에서 유심·eSIM을 받거나 Sakura·GTN에 온라인 신청. 이 단계는 데이터만 있으면 되니 싼 걸로 버티면 돼요.</li>
+          <li><b>전입신고 + 계좌 개설 후</b> — 재류카드 뒷면에 주소가 찍히면 楽天モバイル·ahamo·LINEMO·povo로 갈아타요. 번호를 유지하려면 <b>MNP 예약번호</b>(유효 15일)를 먼저 받아야 해요.</li>
+          <li><b>갈아탄 뒤</b> — 한국 번호는 지우지 말고 <b>듀얼 SIM</b>으로 남겨두세요. 은행·본인인증 문자가 한국 번호로 오는 경우가 많아요.</li>
+        </ol>
+
+        <div class="prep-chips">
+          <span>여권</span><span>재류카드 (뒷면 주소)</span><span>결제수단 (일본 카드/계좌)</span><span>한국 번호</span><span>마이넘버 (일부)</span>
+        </div>
+
+        <div class="note">20세 이상이면 부모 동의 없이 본인 명의로 개통돼요. 계약 명의는 반드시 <b>본인</b>으로 — 나중에 계좌·집 계약 때 이름이 맞아야 해요.</div>
+        <p class="fine">재류카드에 주소가 없거나 결제 카드가 해외 발행이면 온라인 개통(eKYC)에서 막혀요. 그래서 「임시 개통 → 갈아타기」 순서가 편해요.</p>
+      </div>
+
+      <!-- ---------- ② 주소 등록 ---------- -->
+      <div class="p1view" id="v-address" hidden>
+        <h2 class="dv-h">② 주소 등록 · 전입신고</h2>
+        <p class="dv-lead">주소를 정한 날부터 <b>14일 이내</b>에 시청·구청에서 전입신고를 해요. 재류카드 뒷면에 주소가 인쇄되면, 그때부터 폰도 계좌도 열려요.</p>
+
+        <ol class="dv-steps">
+          <li><b>창구 찾기</b> — 시청·구청의 <b>転入届</b> 창구(住民課·市民課). 평일 9:00~17:00이에요.</li>
+          <li><b>준비물</b> — 재류카드, 여권(요구될 때), 집 계약서(주소 확인용). 신고서는 창구에 있어요.</li>
+          <li><b>신고서 작성</b> — 새 주소·이름·생년월일·전 주소. 일본어 주소는 계약서에 적힌 그대로 옮겨 적어요.</li>
+          <li><b>재류카드 뒷면에 주소 기재</b> — 창구에서 바로 찍어줘요. 이게 끝나야 폰·계좌가 열려요.</li>
+          <li><b>같이 신청</b> — 国民健康保険(학생 감면), 国民年金 学生納付特例. 마이넘버 통지서는 2~3주 뒤 우편으로 와요.</li>
+        </ol>
+
+        <div class="jp-say">
+          <p class="jp-t">창구에서 이렇게 말해요</p>
+          <p class="jp-line">「転入届をお願いします。留学生です。」</p>
+          <p class="jp-line">「国民健康保険の加入も一緒にできますか。」</p>
+          <p class="jp-line">「保険料の減額はありますか。」</p>
+        </div>
+
+        <div class="note danger">14일을 넘기면 과태료 대상이 될 수 있어요(최대 20만 엔). 이사로 주소가 바뀔 때도 14일 이내예요.</div>
+        <p class="fine">「재류카드 뒷면 주소」가 폰·계좌의 열쇠예요. 이 단계를 건너뛰면 어디서도 막혀요.</p>
+      </div>
+
+      <!-- ---------- 🏦 은행 한눈에 ---------- -->
+      <div class="p1view" id="v-banks" hidden>
+        <h2 class="dv-h">🏦 은행 한눈에 보기</h2>
+        <p class="dv-lead">재류카드에 주소가 없으면 어디도 안 열려요. 그리고 <b>입국 6개월이 안 됐으면 메이저 은행은 거절될 수 있어요</b> — 그래서 첫 달은 유초은행이 답이에요.</p>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">유초은행</span>
+            <span class="pc-ja">ゆうちょ銀行</span>
+            <span class="pc-badge">추천 · 입국 직후</span>
+          </div>
+          <ul class="pc-ul">
+            <li>입국 직후에도 개설 상담이 되는 <b>가장 문이 넓은 곳</b>. 전국 우체국·ATM이에요.</li>
+            <li>조건: 재류카드에 <b>현주소</b> + 재류기간 만료일이 <b>3개월 이상</b> 남아 있을 것. 유학은 <b>학생증</b>도 필요해요.</li>
+            <li>창구에선 <b>당일 발급이 안 되고</b> 통장이 우편으로 오는 경우가 있어요. 앱(ゆうちょ手続きアプリ) 신청은 확인에 보통 1주일.</li>
+          </ul>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">미쓰비시 UFJ</span>
+            <span class="pc-ja">三菱UFJ銀行</span>
+            <span class="pc-badge warn">6개월 후</span>
+          </div>
+          <ul class="pc-ul">
+            <li>외국인은 앱 개설이 안 되고 <b>점포 방문(예약)</b>이에요. ATM 자리의 텔레비전 창구도 있어요.</li>
+            <li>입국 후 <b>6개월 이상</b> 지났거나 정사원으로 일하지 않으면 <b>비거주자</b> 취급이라 계좌가 안 열리거나 제한돼요.</li>
+            <li>도장(샤치하타 불가)과 마이넘버 확인서류가 필요해요. 6개월이 지난 뒤 다시 도전하세요.</li>
+          </ul>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="pc-name">미즈호 은행</span>
+            <span class="pc-ja">みずほ銀行</span>
+            <span class="pc-badge warn">점포만</span>
+          </div>
+          <ul class="pc-ul">
+            <li>점포는 재류기간이 <b>3개월 이상</b> 남아 있으면 상담이 돼요. 유학생은 학생증·재적 확인.</li>
+            <li><b>인터넷 개설은 입국 6개월 미만이면 불가</b>예요(유학생은 해당).</li>
+            <li>집·학교에서 가까운 지점을 골라야 해요. 멀면 거절될 수 있어요.</li>
+          </ul>
+        </div>
+
+        <div class="note"><b>먼저 확인할 것.</b> 학교에 <b>「계좌 개설 지원」</b>이 있는지 물어보세요. 제휴 창구가 있으면 제일 빨라요.</div>
+        <p class="fine">2026-12 확인 · 각 은행 공식 안내(유초 · 미쓰비시UFJ · 미즈호) 기준. 심사 결과는 개인별로 달라요.</p>
+
+        <button class="cta-btn" type="button" data-p1="banks-step">결정하셨다면? → 만드는 과정 자세히 <span aria-hidden="true">›</span></button>
+      </div>
+
+      <!-- ---------- 계좌 만드는 과정 ---------- -->
+      <div class="p1view" id="v-banks-step" hidden>
+        <h2 class="dv-h">계좌 만드는 과정 · 준비물</h2>
+        <p class="dv-lead">서류를 한 번에 들고 가면 30분이면 끝나요. 빠진 게 있으면 그날은 못 만들어요.</p>
+
+        <div class="prep-chips big">
+          <span>재류카드 (뒷면 주소)</span><span>여권</span><span>학생증 · 재적증명서</span><span>일본 전화번호</span><span>도장 (샤치하타 불가) 또는 서명</span><span>마이넘버 통지서</span>
+        </div>
+
+        <ol class="dv-steps">
+          <li><b>지점 고르기</b> — 집이나 학교에서 가까운 우체국·은행. 메이저는 웹에서 방문 예약을 먼저 해요.</li>
+          <li><b>창구에서 신청</b> — 「口座開設をお願いします」. 이름은 여권 표기(카타카나)와 똑같이 적어요.</li>
+          <li><b>신청서 작성</b> — 주소·전화번호, 직업은 <b>「学生」</b>, 용도는 「給与・送金」 정도로.</li>
+          <li><b>심사</b> — 유초는 당일이 어렵고 통장이 우편으로(1주 안팎). 메이저는 통장·캐시카드가 7~10일 뒤 우편.</li>
+          <li><b>도착하면</b> — 앱에 등록하고, 가족에게 <b>은행명·지점명·계좌번호·명의(카타카나)</b>를 보내 송금을 받아요.</li>
+        </ol>
+
+        <div class="note">계좌 명의는 <b>여권 이름과 똑같이</b>. 재류기간을 갱신하면 은행에 알려야 하고, 안 하면 거래가 제한될 수 있어요.</div>
+        <p class="fine">유초는 앱으로도 신청할 수 있어요(무통장 계좌, 확인 보통 1주). 통장이 필요하면 나중에 ATM에서 발급할 수 있어요.</p>
+      </div>
+
+    </div>
   </section>
 
   <!-- ============ ⭐ 마이페이지 ============ -->
@@ -1790,6 +2322,51 @@
     </button>
   </div>
 </nav>
+
+<!-- ============ 🐛 오류·정보 수정 제보 ============ -->
+<div class="bug-wrap" id="bugModal" hidden>
+  <div class="bug-scrim" data-bug-close aria-hidden="true"></div>
+  <div class="bug-sheet" role="dialog" aria-modal="true" aria-labelledby="bugTitle">
+    <div class="bug-top">
+      <h2 id="bugTitle">🐛 오류·정보 수정 제보</h2>
+      <button class="bug-x" type="button" data-bug-close aria-label="닫기">✕</button>
+    </div>
+    <p class="bug-lead">틀린 정보나 안 되는 버튼을 알려주세요. 다음 업데이트에 반영할게요.</p>
+
+    <p class="bug-lbl">어떤 종류인가요?</p>
+    <div class="bug-chips" role="group" aria-label="제보 종류">
+      <button class="bug-chip" type="button" data-bug-cat="info" aria-pressed="true">틀린 정보 (요금·주소 등)</button>
+      <button class="bug-chip" type="button" data-bug-cat="ui" aria-pressed="false">화면·버튼 오류</button>
+      <button class="bug-chip" type="button" data-bug-cat="more" aria-pressed="false">추가 요청</button>
+    </div>
+
+    <p class="bug-lbl">어느 화면인가요?</p>
+    <select class="bug-sel" id="bugPage" aria-label="화면 선택">
+      <option value="홈">홈</option>
+      <option value="입국·3대장">입국·3대장</option>
+      <option value="약">약</option>
+      <option value="생활·세제·가게">생활·세제·가게</option>
+      <option value="생활비">생활비</option>
+      <option value="꿀팁">꿀팁</option>
+    </select>
+
+    <p class="bug-lbl">자세히 적어주세요</p>
+    <textarea id="bugText" placeholder="예) ゆうちょ 계좌는 6개월이 아니라 3개월 조건이에요. / 입국 탭 3번 카드가 안 눌려요."></textarea>
+
+    <div class="bug-actions">
+      <button class="bug-send" type="button" id="bugSend">제보 보내기</button>
+      <span class="bug-st" id="bugSt" role="status" aria-live="polite"></span>
+    </div>
+
+    <p class="bug-gh">
+      <a id="bugGh" href="https://github.com/inuest/japan-life-guide/issues/new" target="_blank" rel="noopener noreferrer">GitHub 이슈로 바로 전달하기 ↗</a>
+      <span>웹에서는 제보가 이 브라우저에만 저장돼요. GitHub 이슈로도 남기면 확인이 빨라요.</span>
+    </p>
+
+    <p class="bug-lbl">내가 보낸 제보 <span class="bug-n" id="bugN">0</span></p>
+    <ul class="bug-list" id="bugList"><li class="bug-empty">아직 보낸 제보가 없어요.</li></ul>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1849,6 +2426,8 @@
   tabs.forEach(function(t){
     t.addEventListener('click', function(){
       if(document.body.classList.contains('mypage-open')){ document.body.classList.remove('mypage-open'); }
+      document.body.classList.remove('p1-open');
+      p1Stack = [];
       showTab(t.dataset.tab);
     });
   });
@@ -1861,6 +2440,8 @@
 
   function goHome(keep){
     document.body.classList.remove('mypage-open');
+    document.body.classList.remove('p1-open');
+    p1Stack = [];
     showTab('p0', keep);
     paintHome();
   }
@@ -1880,6 +2461,7 @@
       var go = b.getAttribute('data-go');
       if(go === 'mypage'){ openMyPage(); return; }
       goMenu(go, b.getAttribute('data-sub') || '');
+      if(b.getAttribute('data-open') === 'kr'){ openKrBanner(); }
     });
   }
 
@@ -2166,6 +2748,16 @@
 
   var KR_BAN_COUNT = MEDS.filter(function(m){ return m.korea && m.korea.s !== 'ok'; }).length;
   if(krChip){ krChip.textContent = '🚫 반입 금지 ' + KR_BAN_COUNT; }
+
+  function openKrBanner(){
+    if(!krToggle || !krBody) return;
+    krBody.classList.add('on');
+    krToggle.setAttribute('aria-expanded', 'true');
+    krToggle.textContent = '접기 ▴';
+    setTimeout(function(){
+      try{ krToggle.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ krToggle.scrollIntoView(); }
+    }, 80);
+  }
 
   if(krToggle && krBody){
     krToggle.addEventListener('click', function(){
@@ -3842,7 +4434,8 @@
         '<button class="mp-jump" type="button" data-jump="p1">✈️ 입국 탭</button>' +
         '<button class="mp-jump" type="button" data-jump="p5">💴 생활비 탭</button>' +
       '</div>' +
-    '</div>';
+    '</div>' +
+    '<button class="bug-btn" type="button" data-bug-open>🐛 오류·정보 수정 제보</button>';
 
     return h;
   }
@@ -3855,6 +4448,7 @@
   function openMyPage(restore){
     if(!restore){ myScroll = window.pageYOffset || document.documentElement.scrollTop || 0; }
     document.body.classList.remove('detail-open');
+    document.body.classList.remove('p1-open');
     document.body.classList.add('mypage-open');
     renderMyPage();
     window.scrollTo(0, restore ? myScroll : 0);
@@ -3868,7 +4462,7 @@
 
   function jumpToTab(tab){
     var el = null;
-    if(tab === 'p1'){ el = document.getElementById('pbar'); }
+    if(tab === 'p1'){ el = document.getElementById('pbar'); setPrepJob(true); }
     else if(tab === 'p5'){ el = document.getElementById('bTotalJpy'); }
     else if(tab === 'p2'){ el = document.getElementById('medlist'); }
     if(el && el.scrollIntoView){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -3944,6 +4538,228 @@
       if(st){ toggleMedStar(st.getAttribute('data-star-med')); }
     });
   }
+
+  /* ---------- ✈️ 입국 탭: 출국 전 할 일 · 일본 3대장 상세 ---------- */
+  var P1_TITLES = {
+    'phone': '현재 전화번호 처리',
+    'remit': '한국 → 일본 송금',
+    'carriers': '📱 통신사 한눈에',
+    'carriers-step': '통신사 개통 과정',
+    'address': '② 주소 등록',
+    'banks': '🏦 은행 한눈에',
+    'banks-step': '계좌 만드는 과정'
+  };
+  var p1Detail = document.getElementById('p1Detail');
+  var p1Body = document.getElementById('p1Body');
+  var p1BackBtn = document.getElementById('p1Back');
+  var p1BarName = document.getElementById('p1BarName');
+  var p1Stack = [];
+  var p1ReturnScroll = 0;
+
+  function paintP1View(key){
+    var view = document.getElementById('v-' + key);
+    if(!view) return false;
+    Array.prototype.forEach.call(document.querySelectorAll('#p1Body .p1view'), function(v){
+      v.hidden = (v !== view);
+    });
+    if(p1BarName){ p1BarName.textContent = P1_TITLES[key] || ''; }
+    if(p1BackBtn){ p1BackBtn.textContent = p1Stack.length > 1 ? '← 이전' : '← 입국 가이드'; }
+    return true;
+  }
+  function openP1View(key){
+    if(!document.getElementById('v-' + key)) return;
+    p1Stack.push(key);
+    paintP1View(key);
+    document.body.classList.add('p1-open');
+    window.scrollTo(0, 0);
+  }
+  function closeP1Detail(){
+    var was = document.body.classList.contains('p1-open');
+    document.body.classList.remove('p1-open');
+    p1Stack = [];
+    if(was){ window.scrollTo(0, p1ReturnScroll); }
+  }
+  function p1GoBack(){
+    if(p1Stack.length > 1){
+      p1Stack.pop();
+      paintP1View(p1Stack[p1Stack.length - 1]);
+      window.scrollTo(0, 0);
+    } else {
+      closeP1Detail();
+    }
+  }
+
+  var prepJob = document.getElementById('prepJob');
+  var prepJobHead = document.getElementById('prepJobHead');
+  function setPrepJob(open){
+    if(!prepJob) return;
+    prepJob.classList.toggle('open', !!open);
+    if(prepJobHead){ prepJobHead.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+  function togglePrepJob(){
+    if(!prepJob) return;
+    setPrepJob(!prepJob.classList.contains('open'));
+  }
+
+  var p1El = document.getElementById('p1');
+  if(p1El){
+    p1El.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t.closest('#prepJobHead')){ togglePrepJob(); return; }
+      var card = t.closest('[data-p1]');
+      if(!card) return;
+      p1ReturnScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+      openP1View(card.getAttribute('data-p1'));
+    });
+  }
+  if(p1Detail){
+    p1Detail.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var card = t.closest('[data-p1]');
+      if(!card) return;
+      openP1View(card.getAttribute('data-p1'));
+    });
+  }
+  if(p1BackBtn){ p1BackBtn.addEventListener('click', p1GoBack); }
+
+  /* ---------- 🐛 오류·정보 수정 제보 ---------- */
+  var BUG_PREFIX = 'bug.report.v1.';
+  var BUG_CATS = { info: '틀린 정보', ui: '화면·버튼 오류', more: '추가 요청' };
+  var bugModal = document.getElementById('bugModal');
+  var bugListEl = document.getElementById('bugList');
+  var bugNEl = document.getElementById('bugN');
+  var bugTextEl = document.getElementById('bugText');
+  var bugPageEl = document.getElementById('bugPage');
+  var bugStEl = document.getElementById('bugSt');
+  var bugGhEl = document.getElementById('bugGh');
+  var bugCat = 'info';
+  var bugStTimer = null;
+
+  function bugStamp(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function bugKey(){
+    return BUG_PREFIX + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function bugReports(){
+    var out = [];
+    LS.keys().forEach(function(k){
+      if(k.indexOf(BUG_PREFIX) !== 0) return;
+      var raw = LS.get(k);
+      if(!raw) return;
+      var o = null;
+      try { o = JSON.parse(raw); } catch(e){ return; }
+      if(!o || typeof o !== 'object') return;
+      o._key = k;
+      out.push(o);
+    });
+    out.sort(function(a, b){ return String(b.at || '').localeCompare(String(a.at || '')); });
+    return out;
+  }
+  function paintBugList(){
+    if(!bugListEl) return;
+    var list = bugReports();
+    if(bugNEl){ bugNEl.textContent = String(list.length); }
+    if(!list.length){
+      bugListEl.innerHTML = '<li class="bug-empty">아직 보낸 제보가 없어요.</li>';
+      return;
+    }
+    bugListEl.innerHTML = list.map(function(o){
+      return '<li class="bug-item">' +
+        '<div class="bug-item-top"><span>' + esc(BUG_CATS[o.cat] || '제보') + '</span><span>· ' + esc(o.page || '') + '</span><span class="bug-at">' + esc(o.at || '') + '</span></div>' +
+        '<p class="bug-item-txt">' + esc(o.text || '') + '</p>' +
+        '<div class="bug-item-foot"><button class="bug-del" type="button" data-bug-del="' + esc(o._key) + '">삭제</button></div>' +
+      '</li>';
+    }).join('');
+  }
+  function bugStatus(msg){
+    if(!bugStEl) return;
+    bugStEl.textContent = msg;
+    bugStEl.classList.add('on');
+    clearTimeout(bugStTimer);
+    bugStTimer = setTimeout(function(){ bugStEl.classList.remove('on'); }, 2600);
+  }
+  function bugGhHref(){
+    var page = bugPageEl ? bugPageEl.value : '';
+    var text = bugTextEl ? bugTextEl.value.trim() : '';
+    var title = '[제보] ' + (BUG_CATS[bugCat] || '제보') + ' · ' + page;
+    var body = '## 화면\n' + page +
+      '\n\n## 종류\n' + (BUG_CATS[bugCat] || '') +
+      '\n\n## 내용\n' + (text || '(내용을 적어주세요)') +
+      '\n\n---\n일본 유학 첫걸음 가이드 웹에서 보낸 제보예요.';
+    return 'https://github.com/inuest/japan-life-guide/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+  function syncBugGh(){ if(bugGhEl){ bugGhEl.setAttribute('href', bugGhHref()); } }
+  function openBug(){
+    if(!bugModal) return;
+    bugModal.hidden = false;
+    document.body.classList.add('bug-open');
+    paintBugList();
+    syncBugGh();
+  }
+  function closeBug(){
+    if(!bugModal) return;
+    bugModal.hidden = true;
+    document.body.classList.remove('bug-open');
+  }
+  function sendBug(){
+    if(!bugTextEl) return;
+    var text = bugTextEl.value.trim();
+    if(!text){ bugStatus('내용을 먼저 적어주세요'); bugTextEl.focus(); return; }
+    var rec = { cat: bugCat, page: bugPageEl ? bugPageEl.value : '', text: text, at: bugStamp() };
+    LS.set(bugKey(), JSON.stringify(rec));
+    bugTextEl.value = '';
+    paintBugList();
+    syncBugGh();
+    bugStatus('제보가 기록됐어요!');
+    showToast('제보가 기록됐어요. 고마워요!');
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    if(t.closest('[data-bug-open]')){ openBug(); return; }
+    if(t.closest('[data-bug-close]')){ closeBug(); return; }
+    if(t.closest('#bugSend')){ sendBug(); return; }
+    var chip = t.closest('[data-bug-cat]');
+    if(chip){
+      bugCat = chip.getAttribute('data-bug-cat');
+      Array.prototype.forEach.call(document.querySelectorAll('#bugModal .bug-chip'), function(c){
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      syncBugGh();
+      return;
+    }
+    var del = t.closest('[data-bug-del]');
+    if(del){
+      var key = del.getAttribute('data-bug-del');
+      if(del.getAttribute('data-armed') !== '1'){
+        del.setAttribute('data-armed', '1');
+        del.classList.add('armed');
+        del.textContent = '정말 삭제?';
+        setTimeout(function(){
+          if(del.getAttribute('data-armed') === '1'){
+            del.removeAttribute('data-armed');
+            del.classList.remove('armed');
+            del.textContent = '삭제';
+          }
+        }, 4000);
+        return;
+      }
+      LS.remove(key);
+      paintBugList();
+      return;
+    }
+  });
+  if(bugTextEl){ bugTextEl.addEventListener('input', syncBugGh); }
+  if(bugPageEl){ bugPageEl.addEventListener('change', syncBugGh); }
+  if(bugGhEl){ bugGhEl.addEventListener('click', syncBugGh); }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && bugModal && !bugModal.hidden){ closeBug(); }
+  });
 
   /* 첫 화면: 저장된 별표를 반영 */
   refreshStars();
