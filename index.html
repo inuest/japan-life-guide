@@ -839,6 +839,7 @@
   .pc-sub b{color:var(--text);font-weight:700}
   .pc-price{font-size:13px;font-weight:750;margin:8px 0 0;line-height:1.45;font-variant-numeric:tabular-nums;word-break:keep-all}
   .pc-price small{font-size:12px;font-weight:600;color:var(--muted)}
+  .pc-price .cr-sub{display:block;margin-top:2px;font-size:11.5px;font-weight:650;line-height:1.45}
   .pc-block{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
   .pc-block:first-of-type{border-top:0;padding-top:0;margin-top:9px}
   .pc-block h4{font-size:13.5px;font-weight:800;margin:0 0 5px;letter-spacing:-0.01em;line-height:1.4;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -850,6 +851,43 @@
   .pc-ul li b{color:var(--text);font-weight:700}
   .pg{display:inline-block;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:6px;padding:1px 5px;white-space:nowrap}
   .pg.dim{color:var(--muted);background:var(--surface);border-color:var(--line)}
+
+  /* ===== 통신사: 4분류 표 · 7곳 카드 ===== */
+  .cat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:2px 12px;margin:0 0 10px}
+  .cat-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+  .cat-row:first-child{border-top:0}
+  .cat-k{font-size:11.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
+  .cat-k span{display:block;margin-top:2px;font-size:8.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
+  .cat-v{font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all;min-width:0}
+  .cat-v b{color:var(--text);font-weight:750}
+  .cr-hint{display:grid;gap:5px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);border-radius:14px;padding:11px 12px;margin:0 0 4px;font-size:12px;line-height:1.55;color:var(--text);word-break:keep-all}
+  .cr-hint b{color:var(--accent-2);font-weight:800}
+  @media (prefers-color-scheme: dark){.cr-hint b{color:var(--accent)}}
+  .cr-badge{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.6;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .cr-badge.mno{color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%, transparent)}
+  .cr-badge.on{color:var(--ok-text);background:var(--ok-bg);border:1px solid var(--ok-line)}
+  .cr-badge.sub{color:var(--text);background:var(--surface-2);border:1px solid var(--line)}
+  .cr-badge.mvno{color:var(--warn-text);background:var(--warn-bg);border:1px solid var(--warn-line)}
+  @media (prefers-color-scheme: dark){.cr-badge.mno{color:var(--accent)}}
+  .cr-rows{display:grid;gap:6px;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
+  .cr-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start}
+  .cr-k{font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1.9;border-radius:6px;text-align:center;white-space:nowrap}
+  .cr-k.ok{color:var(--ok-text);background:var(--ok-bg)}
+  .cr-k.warn{color:var(--warn-text);background:var(--warn-bg)}
+  .cr-k.rec{color:var(--accent-2);background:var(--accent-soft)}
+  @media (prefers-color-scheme: dark){.cr-k.rec{color:var(--accent)}}
+  .cr-v{font-size:12.5px;line-height:1.55;color:var(--muted);word-break:keep-all;min-width:0}
+  .cr-v b{color:var(--text);font-weight:750}
+  @media (max-width:359px){
+    .cat-row{grid-template-columns:minmax(0,1fr);gap:3px}
+    .cat-k span{display:inline;margin-left:5px}
+    .cr-row{grid-template-columns:minmax(0,1fr);gap:2px}
+    .cr-k{justify-self:start;padding:0 6px;margin-top:1px}
+  }
+  @media (min-width:560px){
+    .cat-row{grid-template-columns:96px;gap:12px;padding:11px 0}
+    .cat-v{font-size:13px}
+  }
 
   /* ===== 전화번호: 한눈에 비교표 ===== */
   .cmp-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 10px 9px;margin:0 0 12px}
@@ -1108,6 +1146,17 @@
   .b-field i{font-style:normal;font-size:12px;color:var(--muted)}
   .b-inc-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--muted)}
   .b-inc-line b{font-size:18px;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .b-slider-lbl{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 2px 0;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .b-slider-lbl b{font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums}
+  .b-base{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+  .b-base .b-slider-lbl{margin-top:0}
+  .b-base .bs-range{width:100%;margin-top:5px}
+  .b-cmp{display:grid;gap:5px;margin-top:10px}
+  .b-cmp-row{display:grid;grid-template-columns:48px minmax(0,1fr) 68px;align-items:center;gap:7px;font-size:11px;font-weight:750;color:var(--muted)}
+  .b-cmp-row i{display:block;height:8px;border-radius:999px;transition:width .2s ease;min-width:2px}
+  .b-cmp-row i.cost{background:var(--accent)}
+  .b-cmp-row i.base{background:var(--ok)}
+  .b-cmp-row b{text-align:right;font-size:11.5px;color:var(--text);font-variant-numeric:tabular-nums}
   .b-diff{font-size:13px;font-weight:700;margin:8px 0 0;padding:9px 11px;border-radius:11px;line-height:1.45}
   .b-diff b{font-weight:800;font-variant-numeric:tabular-nums}
   .b-diff.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok-line)}
@@ -1336,6 +1385,20 @@
   .hg-tile:nth-child(even) .ti{background:var(--h-pink)}
   .hg-tile .tl{display:block;font-size:13px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;word-break:keep-all}
   .hg-tile .ts{display:block;font-size:12px;font-weight:600;color:var(--h-sub);line-height:1.35;margin-top:-2px;word-break:keep-all}
+  .hg-tile.feat{
+    grid-column:1 / -1;flex-direction:row;align-items:center;text-align:left;gap:12px;
+    padding:13px 15px;min-height:76px;
+    background:linear-gradient(115deg, var(--h-blue), var(--h-pink));
+    border-color:color-mix(in srgb, #8fb1ff 22%, var(--h-tile-line));
+  }
+  .hg-tile.feat .ti{flex:none;width:48px;height:48px;border-radius:15px;font-size:23px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(96,122,175,.12)}
+  .hg-tile.feat .tb{flex:1;min-width:0}
+  .hg-tile.feat .tl{font-size:15px}
+  .hg-tile.feat .ts{margin-top:1px;font-size:12.5px}
+  .hg-tile.feat .ta{flex:none;font-size:20px;line-height:1;color:var(--h-sub);opacity:.8}
+  @media (prefers-color-scheme: dark){
+    .hg-tile.feat .ti{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  }
 
   /* 지금 많이 보는 가이드 */
   .hg-trend{display:grid;gap:9px;margin:0 0 4px}
@@ -1373,7 +1436,7 @@
     .home-hero .hh{font-size:36px}
     .home-hero .h-copy{max-width:58%}
     .home-hero .hd{font-size:14px}
-    .hg-grid{grid-template-columns:repeat(4,1fr)}
+    .hg-grid{grid-template-columns:repeat(3,1fr)}
     .hg-trend{grid-template-columns:repeat(3,1fr);gap:12px}
   }
 
@@ -1675,7 +1738,6 @@
         <span class="brand-sub">NihonMate · 일본 생활 가이드</span>
       </span>
     </button>
-    <button class="back-chip" type="button" id="backChip" aria-label="홈으로">← 홈</button>
   </div>
 </header>
 
@@ -1696,29 +1758,32 @@
 
     <div class="home-sec">
       <h2>어디부터 볼까요?</h2>
-      <span class="cnt">8개 메뉴</span>
+      <span class="cnt">7개 메뉴</span>
     </div>
 
     <div class="hg-grid">
-      <button class="hg-tile" type="button" data-go="p1" aria-label="입국·정착 가이드 열기">
+      <button class="hg-tile feat" type="button" data-go="p1" aria-label="입국·정착 가이드 열기">
         <span class="ti" aria-hidden="true">✈️</span>
-        <span class="tl">입국·정착</span>
-        <span class="ts">출국→정착 흐름</span>
+        <span class="tb">
+          <span class="tl">입국·정착</span>
+          <span class="ts">출국→정착 흐름</span>
+        </span>
+        <span class="ta" aria-hidden="true">›</span>
       </button>
       <button class="hg-tile" type="button" data-go="p2" aria-label="일본 약 가이드 열기">
         <span class="ti" aria-hidden="true">💊</span>
         <span class="tl">일본 약</span>
         <span class="ts">성분 · 후기</span>
       </button>
-      <button class="hg-tile" type="button" data-go="p3" data-sub="fix" aria-label="생활 문제 해결 열기">
-        <span class="ti" aria-hidden="true">🏠</span>
-        <span class="tl">생활 해결</span>
-        <span class="ts">쓰레기 · 고장 · 해지</span>
-      </button>
       <button class="hg-tile" type="button" data-go="p3" data-sub="care" aria-label="세제·생활용품 구별표 열기">
         <span class="ti" aria-hidden="true">🧴</span>
         <span class="tl">세제 구별</span>
         <span class="ts">세제 · 유연제 한자</span>
+      </button>
+      <button class="hg-tile" type="button" data-go="p3" data-sub="fix" aria-label="생활 문제 해결 열기">
+        <span class="ti" aria-hidden="true">🏠</span>
+        <span class="tl">생활 해결</span>
+        <span class="ts">쓰레기 · 고장 · 해지</span>
       </button>
       <button class="hg-tile" type="button" data-go="p3" data-sub="shop" aria-label="가게·포인트 절약팁 열기">
         <span class="ti" aria-hidden="true">🛒</span>
@@ -1734,11 +1799,6 @@
         <span class="ti" aria-hidden="true">💬</span>
         <span class="tl">꿀팁</span>
         <span class="ts">선배 유학생 글</span>
-      </button>
-      <button class="hg-tile" type="button" data-go="mypage" aria-label="마이페이지 열기">
-        <span class="ti" aria-hidden="true">⭐</span>
-        <span class="tl">마이</span>
-        <span class="ts">찜한 약 · 세제</span>
       </button>
     </div>
 
@@ -2511,10 +2571,19 @@
             <label class="b-field"><span>시급</span><input type="number" id="bWage" inputmode="numeric" min="0" max="5000" step="10" aria-label="알바 시급 엔"><i>円</i></label>
             <label class="b-field"><span>주 근무</span><input type="number" id="bHours" inputmode="numeric" min="0" max="28" step="1" aria-label="주 근무 시간"><i>시간</i></label>
           </div>
+          <div class="b-slider-lbl"><span>주 근무 시간</span><b id="bHoursLbl">20시간</b></div>
           <input type="range" class="bs-range" id="bHoursRange" min="0" max="28" step="1" aria-label="주 근무 시간 조절">
           <div class="b-inc-line"><span>월 예상 수입</span><b id="bIncome">¥111,000</b></div>
+          <div class="b-base">
+            <div class="b-slider-lbl"><span>비교 기준 금액</span><b>¥<span id="bBaseVal">111,000</span></b></div>
+            <input type="range" class="bs-range" id="bBaseRange" min="0" max="350000" step="5000" aria-label="비교 기준 금액 조절">
+            <div class="b-cmp">
+              <div class="b-cmp-row"><span>생활비</span><i class="cost" id="bCmpCost"></i><b id="bCmpCostV">¥150,000</b></div>
+              <div class="b-cmp-row"><span>기준 금액</span><i class="base" id="bCmpBase"></i><b id="bCmpBaseV">¥111,000</b></div>
+            </div>
+          </div>
           <p class="b-diff plain" id="bDiff">시급과 근무 시간을 넣으면 수입과 비교해 드려요.</p>
-          <p class="b-fine">시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>로 계산했어요.</p>
+          <p class="b-fine">시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>로 계산했어요. 부모 지원까지 합친 금액으로 보고 싶으면 <b>비교 기준 금액</b>을 35만 엔까지 올려 비교해 보세요.</p>
         </div>
 
         <button class="b-reset" type="button" id="bReset">↺ 기본값으로 되돌리기</button>
@@ -2811,60 +2880,166 @@
       <!-- ---------- 📱 통신사 한눈에 ---------- -->
       <div class="p1view" id="v-carriers" hidden>
         <h2 class="dv-h">📱 통신사 한눈에 알아보기</h2>
-        <p class="dv-lead">재류카드 뒷면에 주소가 있어야 메이저 알뜰폰 개통(eKYC)이 열려요. <b>주소 등록 전엔 임시 유심·eSIM으로 버티고, 끝나면 갈아타는 게 제일 싸요.</b></p>
+        <p class="dv-lead">재류카드 뒷면에 주소가 있어야 대부분의 요금제를 본인 명의로 열 수 있어요. <b>주소 등록 전엔 Sakura·GTN으로 버티고, 끝나면 아래 7곳 중에서 갈아타면 돼요.</b></p>
+
+        <div class="pat-sec">
+          <div class="pat-head">
+            <h3 class="pat-t">① 4가지로만 나누면 이렇게 돼요</h3>
+            <span class="pat-sub">대형 통신사부터 알뜰폰까지 한 번에</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-row">
+            <div class="cat-k">대형 통신사<span>MNO</span></div>
+            <div class="cat-v">docomo · au · SoftBank · <b>Rakuten Mobile</b></div>
+          </div>
+          <div class="cat-row">
+            <div class="cat-k">온라인 전용 요금제<span>ONLINE</span></div>
+            <div class="cat-v">ahamo · povo · LINEMO</div>
+          </div>
+          <div class="cat-row">
+            <div class="cat-k">계열 저가 브랜드<span>SUB BRAND</span></div>
+            <div class="cat-v">UQ mobile · Y!mobile</div>
+          </div>
+          <div class="cat-row">
+            <div class="cat-k">저가 SIM<span>MVNO</span></div>
+            <div class="cat-v">IIJmio · mineo · 日本通信SIM · NUROモバイル · HISモバイル · イオンモバイル 등</div>
+          </div>
+        </div>
+
+        <div class="cr-hint">
+          <span>빠른 선택 — 데이터 적게 <b>日本通信SIM 20GB 1,390엔</b> · 많이 <b>라쿠텐 무제한 3,278엔</b> · 매장 상담 <b>UQ mobile</b></span>
+          <span>같은 망을 빌려 쓰는 <b>저가 SIM</b>과, 대형사가 직접 운영하는 <b>온라인 요금제</b>를 먼저 구분하면 헷갈리지 않아요.</span>
+        </div>
+
+        <div class="pat-sec">
+          <div class="pat-head">
+            <h3 class="pat-t">② 자주 언급되는 7곳, 뭐가 다른가요</h3>
+            <span class="pat-sub">장점 · 단점 · 유학생 추천 포인트</span>
+          </div>
+        </div>
 
         <div class="pick-card">
           <div class="pc-top">
+            <span class="cr-badge mno">대형 통신사</span>
             <span class="pc-name">라쿠텐 모바일</span>
             <span class="pc-ja">楽天モバイル</span>
-            <span class="pc-badge">무제한 3,278엔</span>
           </div>
-          <p class="pc-price">3GB 1,078엔 · 20GB 2,178엔 · 무제한 3,278엔 <small>/ 월 · 세금 포함</small></p>
-          <ul class="pc-ul">
-            <li>쓴 만큼 요금이 오르는 1플랜. 20GB를 넘으면 <b>무제한</b>이 돼요.</li>
-            <li><b>楽天 Link 앱</b>으로 걸면 통화료가 무료예요.</li>
-            <li>실내·지하 커버리지는 지역 편차가 있어요. 라쿠텐 카드 조건이 붙는 경우도 있어요.</li>
-          </ul>
+          <p class="pc-price">3GB 1,078엔 · 20GB 2,178엔 · 무제한 3,278엔 <small class="cr-sub">/ 월 · 세금 포함</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">쓴 만큼만 내는 1플랜 — 20GB를 넘으면 그달은 <b>무제한</b>. <b>Rakuten Link</b> 앱으로 걸면 국내 통화가 무료예요(일부 번호 제외).</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">실내·지하·건물 안 수신은 <b>지역 편차</b>가 있어요. 앱 대신 기본 전화앱으로 걸면 30초 22엔이에요.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">데이터는 많이, 통화는 적게 쓰는 학생에게. 한국 번호와 <b>듀얼 SIM</b>으로 두고 쓰기 좋아요.</span></div>
+          </div>
         </div>
 
         <div class="pick-card">
           <div class="pc-top">
-            <span class="pc-name">au (povo 2.0 · UQ mobile)</span>
-            <span class="pc-badge">안 쓴 달 0엔</span>
+            <span class="cr-badge on">온라인 전용</span>
+            <span class="pc-name">ahamo</span>
+            <span class="pc-ja">ドコモ 망</span>
           </div>
-          <p class="pc-price">povo 기본 0엔 + 토핑 · 30GB/30일 2,780엔</p>
-          <ul class="pc-ul">
-            <li><b>povo 2.0</b>: 기본료 0엔에 필요한 만큼만 토핑. 360GB/365일은 1개월 환산 2,200엔 정도예요.</li>
-            <li><b>UQ mobile</b>: 매장 상담이 편한 대신 <b>일본어 본인확인과 일본 결제수단</b>이 필요해요.</li>
-          </ul>
+          <p class="pc-price">40GB 3,135엔 <small class="cr-sub">60GB 4,125엔 · 120GB 5,115엔 · 5분 통화 무료 포함</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">도코모 망 그대로. <b>5분 통화 무료</b>가 기본이고 40GB가 넉넉해요. 60·120GB는 신청 없이 자동으로 넘어가요.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">온라인 전용이라 <b>매장 상담이 없어요</b>. 40GB 아래 요금제가 없어 가볍게 쓰는 사람에겐 비싸요.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">도코모 커버리지가 필요한 곳(지방·건물 안)에 살거나, 통화와 데이터를 모두 적당히 쓴다면.</span></div>
+          </div>
         </div>
 
         <div class="pick-card">
           <div class="pc-top">
+            <span class="cr-badge on">온라인 전용</span>
             <span class="pc-name">라인모</span>
-            <span class="pc-ja">LINEMO · 소프트뱅크</span>
+            <span class="pc-ja">LINEMO · SoftBank 망</span>
           </div>
-          <p class="pc-price">990 / 2,090 / 2,970엔 <small>3GB / 10GB / 30GB</small></p>
-          <ul class="pc-ul">
-            <li>30GB(ベストプランV)엔 <b>5분 통화 무료</b>가 포함돼요.</li>
-            <li>LINE을 자주 쓴다면 제일 잘 맞아요.</li>
-          </ul>
+          <p class="pc-price">3GB 990엔 · 10GB 2,090엔 · 30GB 2,970엔 <small class="cr-sub">/ 월 · 세금 포함</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">3GB 990엔은 이 정도 쓰는 사람에게 <b>최저 수준</b>. LINE 데이터가 <b>무료(ギガフリー)</b>이고, 30GB 플랜엔 5분 통화 무료가 붙어요.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">온라인 전용. <b>12개월 안에 해지하면</b> 플랜에 따라 990~1,100엔이 나와요.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">LINE 통화·메시지 위주라면 3GB 990엔으로 충분해요. 5분 통화 옵션은 월 550엔.</span></div>
+          </div>
         </div>
 
         <div class="pick-card">
           <div class="pc-top">
+            <span class="cr-badge on">온라인 전용</span>
+            <span class="pc-name">povo 2.0</span>
+            <span class="pc-ja">au 망</span>
+          </div>
+          <p class="pc-price">기본료 0엔 + 토핑 <small class="cr-sub">30GB/30일 2,780엔</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">안 쓴 달은 <b>0엔</b>. 필요할 때만 토핑을 사서 au 망을 쓰는 방식이에요.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v"><b>180일 동안 유료 토핑이 없으면 이용정지 → 해지</b>. 데이터 0GB면 128kbps라 그 전에 사야 해요.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">방학에 한국에 오래 있거나 데이터 사용이 들쭉날쭉할 때. 단, 6개월 넘게 방치하면 회선이 사라져요.</span></div>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="cr-badge sub">계열 저가 브랜드</span>
+            <span class="pc-name">UQ mobile</span>
+            <span class="pc-ja">au 망</span>
+          </div>
+          <p class="pc-price">토토쿠플랜2 30GB 4,048엔 <small class="cr-sub">할인 적용 시 1,628~2,728엔 · 35GB+10분 통화 3,828엔</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">au 망에 <b>전국 매장 상담</b>이 돼요. 35GB 플랜엔 10분 통화 무료가 붙고, 남은 데이터는 다음 달로 이월돼요.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">1,628~2,728엔은 <b>자택 인터넷·가족·au PAY 카드</b> 할인을 다 받았을 때. 못 받으면 4,048엔이에요.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">일본어 상담을 매장에서 받고 싶거나, 가족과 함께 쓰거나 au PAY 카드를 만들 사람에게.</span></div>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="cr-badge mvno">저가 SIM</span>
+            <span class="pc-name">IIJmio</span>
+            <span class="pc-ja">ドコモ / au 망</span>
+          </div>
+          <p class="pc-price">5GB 950엔 · 10GB 1,400엔 · 25GB 2,000엔 <small class="cr-sub">2GB 850엔 · 세금 포함</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">같은 용량대에서 <b>저렴</b>. docomo·au 망 중 고를 수 있고 eSIM도 돼요. 신규 5~35GB는 <b>최대 3개월 반값</b>.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">매장이 없어 <b>온라인만</b>. 점심·저녁 혼잡 시간엔 속도가 떨어질 수 있어요. 통화 옵션은 별도(5분+ 500엔).</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">5~15GB면 충분하고 요금을 최소로 맞추고 싶을 때. 통화는 거의 안 하는 편이라면.</span></div>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="cr-badge mvno">저가 SIM</span>
+            <span class="pc-name">日本通信SIM</span>
+            <span class="pc-ja">니혼츠신 · ドコモ 망</span>
+          </div>
+          <p class="pc-price">20GB 1,390엔 · 50GB 2,178엔 <small class="cr-sub">1GB 290엔 · 5분 통화 무료 포함</small></p>
+          <div class="cr-rows">
+            <div class="cr-row"><span class="cr-k ok">장점</span><span class="cr-v">20GB에 <b>통화까지 포함</b> 1,390엔 — 이 용량대에서 가장 싼 편이에요. 70분 무료 통화로 바꿀 수도 있어요.</span></div>
+            <div class="cr-row"><span class="cr-k warn">단점</span><span class="cr-v">docomo 망만. 매장·전화 상담 없이 <b>온라인</b>이고, 개통비 3,300엔. 20GB 초과분은 1GB 220엔.</span></div>
+            <div class="cr-row"><span class="cr-k rec">유학생</span><span class="cr-v">20GB 정도 쓰고 통화도 조금 한다면, 이걸로 요금을 확 낮출 수 있어요.</span></div>
+          </div>
+        </div>
+
+        <div class="pat-sec">
+          <div class="pat-head">
+            <h3 class="pat-t">③ 주소 등록 전 임시 회선</h3>
+            <span class="pat-sub">Sakura Mobile · GTN Mobile</span>
+          </div>
+        </div>
+
+        <div class="pick-card">
+          <div class="pc-top">
+            <span class="cr-badge sub">주소 등록 전</span>
             <span class="pc-name">Sakura Mobile · GTN Mobile</span>
-            <span class="pc-badge">주소 등록 전 · 한국어</span>
+            <span class="pc-badge">한국어 · 영어</span>
           </div>
           <p class="pc-sub">재류카드 주소가 아직 없거나, 일본어 상담이 부담될 때 쓰는 우회로예요.</p>
           <ul class="pc-ul">
-            <li><b>Sakura Mobile</b> <span class="pg dim">영어</span> — 도코모 회선. 일본 계좌 없이 <b>해외 카드</b>로 신청, 영어 상담. 5GB 3,278엔 · 15GB 3,828엔 · 30GB 4,378엔.</li>
+            <li><b>Sakura Mobile</b> <span class="pg dim">영어</span> — docomo 회선. 일본 계좌 없이 <b>해외 카드</b>로 신청, 영어 상담. 5GB 3,278엔 · 15GB 3,828엔 · 30GB 4,378엔 (개통비 5,500엔).</li>
             <li><b>GTN Mobile</b> <span class="pg">한국어</span> — 한국어 포함 13개 언어 상담, 신주쿠·오사카·서울 지점. 주요 공항 수령, 출국 전 신청도 돼요. 데이터 무제한 3,498엔~.</li>
             <li>알뜰폰보다 <b>월 1,000~2,000엔 비싼 편</b>이에요. 급할 때 버티는 용도로.</li>
           </ul>
         </div>
 
-        <p class="fine">2026-12 확인 · 세금 포함 월 요금. 재류카드 주소와 일본 결제수단이 필요한 경우가 많아요.</p>
+        <p class="fine">2026-12 확인 · 세금 포함 월 요금. 재류카드 주소와 일본 결제수단이 필요한 경우가 많고, 요금·조건은 바뀔 수 있어요.</p>
 
         <button class="cta-btn" type="button" data-p1="carriers-step">결정하셨다면? → 하는 과정 자세히 <span aria-hidden="true">›</span></button>
       </div>
@@ -4654,6 +4829,7 @@
     ];
     var B_DEF = { rate:821, wage:1280, hours:20 };
     var B_RATE_MIN = 500, B_RATE_MAX = 1500;
+    var B_BASE_MAX = 350000, B_BASE_STEP = 5000;
     var B_PRESETS = [
       { id:'save', name:'절약형',      v:{ rent:40000, utilities:7000,  food:24000, snack:4000,  phone:2500, transport:4000,  misc:5000  } },
       { id:'avg',  name:'평균 유학생', v:{ rent:65000, utilities:12000, food:38000, snack:10000, phone:5000, transport:10000, misc:10000 } },
@@ -4685,6 +4861,14 @@
     var hoursRange = document.getElementById('bHoursRange');
     var incomeEl = document.getElementById('bIncome');
     var diffEl = document.getElementById('bDiff');
+    var hoursLblEl = document.getElementById('bHoursLbl');
+    var baseRange = document.getElementById('bBaseRange');
+    var baseValEl = document.getElementById('bBaseVal');
+    var cmpCostEl = document.getElementById('bCmpCost');
+    var cmpBaseEl = document.getElementById('bCmpBase');
+    var cmpCostVEl = document.getElementById('bCmpCostV');
+    var cmpBaseVEl = document.getElementById('bCmpBaseV');
+    var baseTouched = false;
     var cityWrap = document.getElementById('bCityBtns');
     var cityRows = document.getElementById('bCityRows');
     var cityNoteEl = document.getElementById('bCityNote');
@@ -4716,6 +4900,9 @@
       val.rate  = isNaN(r) ? B_DEF.rate  : clamp(r, B_RATE_MIN, B_RATE_MAX);
       val.wage  = isNaN(w) ? B_DEF.wage  : clamp(w, 0, 5000);
       val.hours = isNaN(h) ? B_DEF.hours : clamp(h, 0, 28);
+      var b = parseInt(LS.get(PREFIX + 'base'), 10);
+      baseTouched = !isNaN(b);
+      val.base = baseTouched ? clamp(b, 0, B_BASE_MAX) : 0;
     })();
 
     function krw(yen){ return Math.round(yen * val.rate / 100); }
@@ -4783,16 +4970,27 @@
 
       var income = Math.round(val.wage * val.hours * 52 / 12 / 1000) * 1000;
       incomeEl.textContent = '¥' + fmt(income);
-      var diff = income - total;
-      if(income <= 0 && total <= 0){
+      if(!baseTouched){ val.base = Math.min(income, B_BASE_MAX); }
+      if(hoursLblEl){ hoursLblEl.textContent = val.hours + '시간'; }
+      if(baseValEl){ baseValEl.textContent = fmt(val.base); }
+      fillRange(baseRange, val.base, 0, B_BASE_MAX);
+      if(cmpCostEl && cmpBaseEl){
+        var cmpScale = Math.max(total, val.base, 1);
+        cmpCostEl.style.width = (total / cmpScale * 100).toFixed(1) + '%';
+        cmpBaseEl.style.width = (val.base / cmpScale * 100).toFixed(1) + '%';
+        cmpCostVEl.textContent = '¥' + fmt(total);
+        cmpBaseVEl.textContent = '¥' + fmt(val.base);
+      }
+      var diff = val.base - total;
+      if(val.base <= 0 && total <= 0){
         diffEl.className = 'b-diff plain';
         diffEl.textContent = '시급과 근무 시간을 넣으면 수입과 비교해 드려요.';
       } else if(diff >= 0){
         diffEl.className = 'b-diff ok';
-        diffEl.innerHTML = '월 수입 <b>¥'+fmt(income)+'</b> − 생활비 → <b>¥'+fmt(diff)+'</b> 남아요';
+        diffEl.innerHTML = '기준 금액 <b>¥'+fmt(val.base)+'</b> − 생활비 → <b>¥'+fmt(diff)+'</b> 남아요';
       } else {
         diffEl.className = 'b-diff ng';
-        diffEl.innerHTML = '월 수입 <b>¥'+fmt(income)+'</b> → <b>¥'+fmt(-diff)+'</b> 모자라요';
+        diffEl.innerHTML = '기준 금액 <b>¥'+fmt(val.base)+'</b> → <b>¥'+fmt(-diff)+'</b> 모자라요';
       }
       paintHome();
     }
@@ -4803,6 +5001,8 @@
       if(hoursEl && document.activeElement !== hoursEl){ hoursEl.value = val.hours; }
       fillRange(rateRange, val.rate, 700, 1200);
       fillRange(hoursRange, val.hours, 0, 28);
+      fillRange(baseRange, val.base, 0, B_BASE_MAX);
+      if(hoursLblEl){ hoursLblEl.textContent = val.hours + '시간'; }
     }
 
     function update(){
@@ -4965,6 +5165,17 @@
       });
     }
 
+    /* 비교 기준 금액 (알바 수입 + 지원 등, 최대 35만 엔) */
+    if(baseRange){
+      baseRange.addEventListener('input', function(){
+        baseTouched = true;
+        val.base = clamp(parseInt(baseRange.value, 10) || 0, 0, B_BASE_MAX);
+        LS.set(PREFIX + 'base', String(val.base));
+        fillRange(baseRange, val.base, 0, B_BASE_MAX);
+        totals();
+      });
+    }
+
     /* presets */
     if(presetWrap){
       B_PRESETS.forEach(function(p){
@@ -5000,6 +5211,8 @@
         LS.set(PREFIX + 'rate', String(B_DEF.rate));
         LS.set(PREFIX + 'wage', String(B_DEF.wage));
         LS.set(PREFIX + 'hours', String(B_DEF.hours));
+        baseTouched = false;
+        LS.remove(PREFIX + 'base');
         if(rateEl) rateEl.value = val.rate;
         if(wageEl) wageEl.value = val.wage;
         if(hoursEl) hoursEl.value = val.hours;
@@ -5577,8 +5790,11 @@
     qAdd('📶', '입국', '공항 유심·eSIM · 첫날 교통·현금', '도착층 통신 카운터 · 교통카드 · ATM',
       '유심 eSIM 공항 개통 데이터 교통카드 스이카 Suica ICOCA 현금 ATM 리무진 버스 듀얼SIM',
       function(){ showTab('p1'); setStage('2', true); });
-    qAdd('📱', '입국', '통신사 한눈에 (라쿠텐·povo·LINEMO)', '폰 번호 만들기 · 요금 비교',
-      '통신사 폰 번호 휴대폰 라쿠텐모바일 楽天モバイル povo UQ LINEMO 사쿠라모바일 GTN 요금제 개통',
+    qAdd('📱', '입국', '통신사 한눈에 (4분류 · 인기 7곳)', '폰 번호 만들기 · 요금 비교',
+      '통신사 폰 번호 휴대폰 요금제 개통 4분류 대형 통신사 MNO 온라인 전용 라쿠텐모바일 楽天モバイル 라쿠텐 ahamo 아하모 povo 포보 LINEMO 라인모 사쿠라모바일 GTN',
+      function(){ goP1View('carriers', '3'); });
+    qAdd('📶', '입국', '저가 SIM·계열 브랜드 (IIJmio·日本通信SIM·UQ)', '알뜰폰 요금 비교 · 유학생 추천',
+      '알뜰폰 저가 SIM MVNO IIJmio 아이아이제이미오 日本通信SIM 니혼츠신 니혼통신심 UQ mobile 유큐 UQ모바일 Y!mobile 와이모바일 mineo 미네오 NURO모바일 이온모바일 요금제',
       function(){ goP1View('carriers', '3'); });
     qAdd('🧾', '입국', '통신사 개통 과정', '준비물 · 개통 순서',
       '개통 과정 휴대폰 신청 준비물 주소 등록 재류카드 신용카드 유심',
