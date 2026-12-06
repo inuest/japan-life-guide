@@ -1025,6 +1025,15 @@
   .prep-chips span{font-size:12.5px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
   .prep-chips.big span{font-size:13px;padding:6px 10px;background:var(--surface-2)}
 
+  /* 재류카드 즉시 발급 공항 — 지역별 정리 */
+  .air-codes{display:flex;flex-direction:column;gap:9px;margin:13px 0 0}
+  .air-grp{display:flex;flex-direction:column;gap:5px}
+  .air-region{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:1.3;color:var(--muted)}
+  .air-region::after{content:"";flex:1;height:1px;background:var(--line)}
+  .air-set{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .air-set > span{font-size:12.5px;font-weight:700;line-height:1.3;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;white-space:nowrap}
+  .air-set em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:2px}
+
   /* 재류카드 후일교부 안내 */
   .zc{margin:13px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
   .zc-h{display:flex;align-items:flex-start;gap:7px;margin:0;padding:11px 13px 10px;font-size:13.5px;font-weight:800;line-height:1.42;color:var(--text);background:var(--surface-2);border-bottom:1px solid var(--line);word-break:keep-all}
@@ -2105,8 +2114,23 @@
             </button>
             <div class="prep-body" id="airCardBody">
               <p class="pb-lead">아래 10곳은 <b>입국심사에서 재류카드를 바로</b> 받아요. 심사관이 카드를 건네면 그 자리에서 뒷면 허가 기재까지 확인하세요.</p>
-              <div class="prep-chips big">
-                <span>新千歳</span><span>仙台</span><span>成田</span><span>羽田</span><span>中部</span><span>関西</span><span>神戸</span><span>広島</span><span>福岡</span><span>那覇</span>
+              <div class="air-codes" role="list" aria-label="재류카드 즉시 발급 공항 10곳">
+                <div class="air-grp" role="listitem">
+                  <span class="air-region">수도권</span>
+                  <span class="air-set"><span>나리타<em>(成田)</em></span><span>하네다<em>(羽田)</em></span></span>
+                </div>
+                <div class="air-grp" role="listitem">
+                  <span class="air-region">간사이</span>
+                  <span class="air-set"><span>간사이<em>(関西)</em></span><span>고베<em>(神戸)</em></span></span>
+                </div>
+                <div class="air-grp" role="listitem">
+                  <span class="air-region">중부·주고쿠·규슈</span>
+                  <span class="air-set"><span>주부<em>(中部)</em></span><span>히로시마<em>(広島)</em></span><span>후쿠오카<em>(福岡)</em></span></span>
+                </div>
+                <div class="air-grp" role="listitem">
+                  <span class="air-region">홋카이도·도호쿠·오키나와</span>
+                  <span class="air-set"><span>신치토세<em>(新千歳)</em></span><span>센다이<em>(仙台)</em></span><span>나하<em>(那覇)</em></span></span>
+                </div>
               </div>
               <p class="fine">이 10곳이 아닌 공항·항구로 들어오면 그 자리에서 카드를 못 받아요. 그때는 아래 순서대로 하면 돼요.</p>
 
@@ -2192,7 +2216,7 @@
           <span class="st-when">STEP 1 · 입국 당일, 공항</span>
           <h3 class="st-title">재류카드 받고, 알바 허가까지 그 자리에서</h3>
           <ul class="st-items">
-            <li><b>在留カード(재류카드) 받기</b><small>新千歳·仙台·成田·羽田·中部·関西·神戸·広島·福岡·那覇 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
+            <li><b>在留カード(재류카드) 받기</b><small>나리타(成田)·하네다(羽田)·간사이(関西)·고베(神戸)·주부(中部)·히로시마(広島)·후쿠오카(福岡)·신치토세(新千歳)·센다이(仙台)·나하(那覇) 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
             <li><b>資格外活動許可申請書(자격외활동 허가 신청서)를 여권에 끼워 같이 내기</b><small>공항용 양식이 따로 있어요 — <a class="st-link" href="https://www.moj.go.jp/isa/applications/procedures/16-8.html" target="_blank" rel="noopener noreferrer">공식 양식 내려받기 ↗</a>. 재류카드 뒷면에 「許可：原則週28時間以内」이 찍히면 끝. 수수료 없음 · 즉시.</small></li>
             <li><b>임시 유심·eSIM / 와이파이</b> 챙기기<small>집 주소가 정해지기 전에도 데이터는 필요해요.</small></li>
           </ul>
@@ -5857,7 +5881,7 @@
       '자격외활동 資格外活動 알바 아르바이트 28시간 주28시간 신청서 공항 입국심사 재류카드 뒷면',
       function(){ showTab('p1'); setStage('1', true); });
     qAdd('🪪', '입국', '재류카드 공항 즉시 발급', '주요 10곳 즉시 발급 · 못 받으면 전입신고 후 우편',
-      '재류카드 在留カード 공항 즉시 발급 나리타 하네다 간사이 주소 등록 우편 後日交付 후일교부 簡易書留 전입신고',
+      '재류카드 在留カード 공항 즉시 발급 나리타 成田 하네다 羽田 간사이 関西 고베 神戸 주부 中部 히로시마 広島 후쿠오카 福岡 신치토세 新千歳 센다이 仙台 나하 那覇 나리타공항 하네다공항 간사이공항 주소 등록 우편 後日交付 후일교부 簡易書留 전입신고',
       function(){ showTab('p1'); setStage('2', true); });
     qAdd('📶', '입국', '공항 유심·eSIM · 첫날 교통·현금', '도착층 통신 카운터 · 교통카드 · ATM',
       '유심 eSIM 공항 개통 데이터 교통카드 스이카 Suica ICOCA 현금 ATM 리무진 버스 듀얼SIM',
