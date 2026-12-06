@@ -709,6 +709,16 @@
   @media (prefers-color-scheme: dark){.mini-steps li::before{color:var(--accent)}}
   .mini-steps b{color:var(--text);font-weight:750}
 
+  /* 공식 양식 내려받기 링크 */
+  .ext-links{margin:12px 0 3px}
+  .ext-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 14px;border-radius:12px;background:var(--ink);color:var(--ink-text);font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all;transition:transform .12s}
+  .ext-link:active{transform:scale(.985)}
+  .ext-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .ext-sub{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:6px 2px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;text-align:center;text-decoration:none;word-break:keep-all}
+  .ext-sub:active{color:var(--text)}
+  .ext-sub:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .st-link{color:var(--accent-2);font-weight:750;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+
   .pb-ul{list-style:none;margin:11px 0 2px;padding:0;display:grid;gap:7px}
   .pb-ul li{font-size:13.5px;line-height:1.6;color:var(--muted);padding-left:13px;position:relative;word-break:keep-all}
   .pb-ul li::before{content:"·";position:absolute;left:3px;top:0;font-weight:900;color:var(--accent)}
@@ -1980,10 +1990,14 @@
             <div class="prep-body" id="prepJobBody">
               <p class="pb-lead">입국심사 창구에서 <b>「資格外活動許可申請書」</b>를 여권에 끼워 같이 내면 재류카드 뒷면에 「許可：原則週28時間以内」가 찍혀요. <b>수수료 없음 · 그 자리에서 즉시.</b></p>
               <ol class="mini-steps">
-                <li><b>양식 내려받기</b> 출입국재류관리청 홈페이지에서 「資格外活動許可申請書」를 인쇄해요. 공항용은 A4 한 장이면 충분해요.</li>
+                <li><b>양식 내려받기</b> 아래 버튼으로 출입국재류관리청 공식 페이지를 열어 「資格外活動許可申請書」를 인쇄해요. 공항용은 A4 한 장이면 충분해요.</li>
                 <li><b>미리 기입</b> 성명·생년월일·국적·재류자격·여권번호·학교명까지. 신청 사유는 「アルバイトのため」, 서명은 자필이에요.</li>
                 <li><b>여권에 끼워 두기</b> 입국심사 때 여권과 함께 내면 심사관이 재류카드 뒷면에 허가를 기재해 줘요. 기재된 뒷면은 사진으로 남겨두세요.</li>
               </ol>
+              <div class="ext-links">
+                <a class="ext-link" href="https://www.moj.go.jp/isa/applications/procedures/16-8.html" target="_blank" rel="noopener noreferrer">📄 출입국재류관리청에서 양식 내려받기 <span aria-hidden="true">↗</span></a>
+                <a class="ext-sub" href="https://www.moj.go.jp/isa/content/930004255.xlsx" target="_blank" rel="noopener noreferrer">공항용(유학·신규 입국) 양식 Excel 바로 받기 ↗</a>
+              </div>
               <div class="warn-card">
                 <p class="wc-h"><span class="ic" aria-hidden="true">⚠️</span> 공항에서 안 내고 그냥 입국하면 어떻게 되나요?</p>
                 <ul>
@@ -2179,7 +2193,7 @@
           <h3 class="st-title">재류카드 받고, 알바 허가까지 그 자리에서</h3>
           <ul class="st-items">
             <li><b>在留カード(재류카드) 받기</b><small>新千歳·仙台·成田·羽田·中部·関西·神戸·広島·福岡·那覇 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
-            <li><b>資格外活動許可申請書(자격외활동 허가 신청서)를 여권에 끼워 같이 내기</b><small>공항용 양식이 따로 있어요. 재류카드 뒷면에 「許可：原則週28時間以内」이 찍히면 끝. 수수료 없음 · 즉시.</small></li>
+            <li><b>資格外活動許可申請書(자격외활동 허가 신청서)를 여권에 끼워 같이 내기</b><small>공항용 양식이 따로 있어요 — <a class="st-link" href="https://www.moj.go.jp/isa/applications/procedures/16-8.html" target="_blank" rel="noopener noreferrer">공식 양식 내려받기 ↗</a>. 재류카드 뒷면에 「許可：原則週28時間以内」이 찍히면 끝. 수수료 없음 · 즉시.</small></li>
             <li><b>임시 유심·eSIM / 와이파이</b> 챙기기<small>집 주소가 정해지기 전에도 데이터는 필요해요.</small></li>
           </ul>
           <p class="st-warn">⚠️ 공항에서 못 냈다면 입국 후 관할 출입국재류관리청에 따로 신청 — 2주~2개월 걸리고, <b>허가 전엔 알바를 못 해요.</b></p>
