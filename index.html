@@ -1960,8 +1960,8 @@
 
         <div class="prep-list">
 
-          <div class="prep-card open" id="prepJob">
-            <button class="prep-head" type="button" id="prepJobHead" data-fold aria-expanded="true" aria-controls="prepJobBody">
+          <div class="prep-card" id="prepJob">
+            <button class="prep-head" type="button" id="prepJobHead" data-fold aria-expanded="false" aria-controls="prepJobBody">
               <span class="prep-ico" aria-hidden="true">💼</span>
               <span class="prep-tb">
                 <span class="prep-t">일본에서 알바할 예정이라면?</span>
@@ -5546,7 +5546,7 @@
 
   function jumpToTab(tab){
     var el = null;
-    if(tab === 'p1'){ el = document.getElementById('pbar'); setPrepJob(true); }
+    if(tab === 'p1'){ el = document.getElementById('pbar'); }
     else if(tab === 'p5'){ el = document.getElementById('bTotalJpy'); }
     else if(tab === 'p2'){ el = document.getElementById('medlist'); }
     if(el && el.scrollIntoView){ el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
