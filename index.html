@@ -224,6 +224,7 @@
   .cls.c2{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-line)}
   .cls.c3{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
   .cls.cq{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .cls.cs{background:var(--surface);color:var(--danger-text);border:1px solid var(--danger-line);font-weight:800}
   @media (prefers-color-scheme: dark){.cls.c3{color:var(--accent)}}
   .badge.drowsy{background:var(--cons-bg);color:var(--cons-text);border-color:var(--cons-line);font-weight:700}
   .badge.clear{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-line);font-weight:700}
@@ -289,7 +290,9 @@
   .kw.dim{background:var(--surface-2);color:var(--muted);font-weight:600}
   .prods{margin-top:10px;display:flex;flex-direction:column;gap:6px}
   .prod{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:10px;background:var(--surface-2)}
-  .prod .pn{font-size:13.5px;font-weight:650;flex:1;min-width:0}
+  .prod .pimg{flex:none;width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+  .prod .pimg img{width:100%;height:100%;object-fit:contain;display:block}
+  .prod .pn{font-size:13.5px;font-weight:650;flex:1;min-width:0;line-height:1.35}
   .prod .pn small{display:block;font-size:11px;color:var(--muted);font-weight:500}
   .mark{
     flex:none;font-family:inherit;font-size:11.5px;font-weight:650;
@@ -299,6 +302,22 @@
   .mark[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
   .tip{font-size:12.5px;color:var(--muted);margin:11px 0 0;padding-left:15px;position:relative}
   .tip::before{content:"·";position:absolute;left:5px;top:0;font-weight:900}
+
+  /* move-in essentials */
+  .mv-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .mv{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:flex-start}
+  .mv .mv-em{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:21px;line-height:1}
+  .mv .mv-photo{flex:none;width:60px;height:60px;border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+  .mv .mv-photo img{width:100%;height:100%;object-fit:contain;display:block}
+  .mv .mv-body{flex:1;min-width:0}
+  .mv .mv-ko{font-size:14.5px;font-weight:750;letter-spacing:-.01em;line-height:1.3}
+  .mv .mv-kr{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .mv .mv-ja{display:inline-block;margin-top:7px;font-size:13.5px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;letter-spacing:.01em}
+  .mv .mv-why{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+  .mv .mv-where{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .mv .mv-where span{font-size:11.5px;font-weight:700;color:var(--text);background:var(--surface-2);border-radius:6px;padding:3px 7px}
+  .mv .mv-where span.when{color:var(--ok-text);background:var(--ok-bg);border:1px solid var(--ok-line)}
+  @media (min-width:760px){.mv-grid{grid-template-columns:1fr 1fr}}
 
   /* notes */
   .note{
@@ -1259,8 +1278,9 @@
   .b-fine b{color:var(--text);font-weight:750}
 
   /* ===== 생활 탭 하위탭 ===== */
-  .subbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 14px}
-  .subtab{font-family:inherit;font-size:13px;font-weight:750;color:var(--muted);background:none;border:0;border-radius:10px;padding:9px 3px;cursor:pointer;line-height:1.25;letter-spacing:-0.02em;white-space:nowrap}
+  .subbar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 14px}
+  .subtab{font-family:inherit;font-size:12.5px;font-weight:750;color:var(--muted);background:none;border:0;border-radius:10px;padding:9px 2px;cursor:pointer;line-height:1.25;letter-spacing:-0.02em;white-space:normal;word-break:keep-all}
+  @media (max-width:344px){.subbar{grid-template-columns:repeat(2,1fr)}.subtab{font-size:13px}}
   .subtab[aria-selected="true"]{background:var(--ink);color:var(--ink-text);box-shadow:0 1px 2px rgba(15,23,42,.14)}
   .subtab:active{transform:scale(.98)}
   .subpanel{display:none;animation:fade .22s ease}
@@ -2371,12 +2391,16 @@
     <div class="chips" role="group" aria-label="증상 선택">
       <button class="chip" data-f="all" aria-pressed="true">전체</button>
       <button class="chip" data-f="korea" aria-pressed="false">🚫 반입 금지</button>
+      <button class="chip" data-f="pain" aria-pressed="false">진통 · 해열</button>
       <button class="chip" data-f="combo" aria-pressed="false">종합감기약</button>
-      <button class="chip" data-f="head" aria-pressed="false">두통 · 생리통</button>
-      <button class="chip" data-f="fever" aria-pressed="false">열</button>
-      <button class="chip" data-f="tummy" aria-pressed="false">위장 · 배탈</button>
       <button class="chip" data-f="nose" aria-pressed="false">코감기 · 비염</button>
       <button class="chip" data-f="throat" aria-pressed="false">목감기</button>
+      <button class="chip" data-f="tummy" aria-pressed="false">위장 · 소화</button>
+      <button class="chip" data-f="gut" aria-pressed="false">장 · 설사 · 변비</button>
+      <button class="chip" data-f="patch" aria-pressed="false">파스 · 근육통</button>
+      <button class="chip" data-f="eye" aria-pressed="false">안약 · 눈 피로</button>
+      <button class="chip" data-f="skin" aria-pressed="false">피부 · 연고 · 상처</button>
+      <button class="chip" data-f="care" aria-pressed="false">구내염 · 피로 · 영양</button>
     </div>
 
     <!-- 등급 안내: 목록 바로 위로 이동 -->
@@ -2385,6 +2409,7 @@
       <div class="legend">
         <span><b>第1類</b> 약사 설명 필요 · 카운터에서</span>
         <span><b>第2類</b> 주의사항 설명 · 대부분 매대에</span>
+        <span><b>指定第2類</b> 2類 중 주의가 큰 것 · 상담 권장</span>
         <span><b>第3類</b> 비교적 부담 적음</span>
         <span><b>医薬部外品</b> 정장제 등 · 매대에서</span>
       </div>
@@ -2392,9 +2417,10 @@
         <span class="badge drowsy">😴 졸음 성분 있음</span>
         <span class="badge clear">✨ 졸음 성분 없음</span>
         <span class="badge eye">💧 눈에만 쓰는 약</span>
-        <span class="badge formb">💊 알약 / 가루약 / 점안액</span>
+        <span class="badge formb">💊 알약 · 가루 · 점안액 · 파스 · 연고</span>
       </div>
       <p class="fine"><b>종합감기약</b>은 기침·콧물·목·열을 한 번에 잡는 여러 성분 배합 제품이에요(パブロンゴールドA 등). 한 증상만 있으면 그 성분만 든 약이 부담이 적어요.</p>
+      <p class="fine">일본 종합감기약은 대부분 코데인·메틸에페드린이 들어 한국 반입이 안 돼요. 그래서 이 표는 <b>증상별로 나눠 사는 쪽</b>(열엔 タイレノールA, 목엔 ペラックT, 콧물엔 アレグラFX)을 같이 보여줘요.</p>
       <p class="fine">등급은 제품 용기 표기를 기준으로 적었어요. 같은 성분이라도 제품마다 다를 수 있으니, 살 때 용기 앞면 표시를 한 번 더 확인해 주세요.</p>
       <div class="note" style="margin-top:12px">
         <b>이 화면은 일반 OTC 정보예요.</b> 진단이 아니에요. 임신·수유 중이거나 15세 미만, 지병·복용 중인 약이 있다면 꼭 약사나 의사에게 먼저 물어보세요.
@@ -2436,6 +2462,7 @@
     <div class="subbar" role="tablist" aria-label="생활 하위 탭">
       <button class="subtab" role="tab" type="button" data-sub="fix" aria-selected="true" aria-controls="p3fix">🔍 문제 해결</button>
       <button class="subtab" role="tab" type="button" data-sub="care" aria-selected="false" aria-controls="p3care">🧴 세제 구별표</button>
+      <button class="subtab" role="tab" type="button" data-sub="movein" aria-selected="false" aria-controls="p3movein">🏡 입주템</button>
       <button class="subtab" role="tab" type="button" data-sub="shop" aria-selected="false" aria-controls="p3shop">🛒 가게·포인트</button>
     </div>
 
@@ -2494,6 +2521,27 @@
 
     <footer class="end">
       <p class="credit">니혼메이트<br>사용 전 용기의 사용법·주의사항을 꼭 읽어주세요.</p>
+    </footer>
+    </div>
+
+    <!-- ---------- 하위탭 2.5 : 입주 초기 필수템 ---------- -->
+    <div class="subpanel" id="p3movein" role="tabpanel" aria-label="입주 초기 필수템">
+    <p class="lede"><b>이사 첫날, 짐 풀기 전에.</b> 일본 집은 벌레·냄새·곰팡이가 한국과 다르게 찾아와요. 100엔샵·니토리·드럭스토어에서 합쳐 5,000엔 안쪽으로 끝나는 것들이에요. 아래 일본어 이름을 그대로 보여주면 점원이 찾아줘요.</p>
+
+    <div class="note danger">
+      <b>순서가 중요해요:</b> ① 틈새·배수구·에어컨 호스 벌레 막이 → ② 욕실 곰팡이 훈연 1회 → ③ 환기구·후드 필터 달기 → ④ 그래도 짐 풀기. 짐을 다 푼 뒤에 하면 종이 상자에 탄 벌레·곰팡이를 같이 들이게 돼요.
+    </div>
+
+    <div class="mv-grid" id="mvlist"></div>
+
+    <div class="card">
+      <h2><span class="em">🛒</span>어디서 사요?</h2>
+      <p class="sub">ダイソー·セリア는 「防虫」「フィルター」「すき間」 코너에 모여 있어요. ニトリ는 욕실·주방 코너, 홈센터(コーナン·カインズ)는 배관·틈새 자재가 강해요.</p>
+      <p class="fine">가격은 2026-12 기준 100엔~2,000엔대. 防カビくん煙剤는 드럭스토어·통신판매가 더 싸요. 이사철(3~4월·9월)에는 다이소 방충 코너가 비어 있기도 하니 미리 하나 사두는 편이 좋아요.</p>
+    </div>
+
+    <footer class="end">
+      <p class="credit">니혼메이트<br>제품·가격은 매장마다 달라요. 사용 전 용기의 용도·주의사항을 꼭 읽어주세요.</p>
     </footer>
     </div>
 
@@ -3798,7 +3846,7 @@
       dose:'성인(15세 이상) 1회 2정, 1일 3회까지 · 4시간 이상 간격 · 되도록 공복 피해서',
       drowsy:'yes', drowsyTxt:'😴 졸음 성분 있음',
       mednote:'아릴이소프로필아세틸우레아가 진정 성분이라 졸릴 수 있어요. 운전·시험 전엔 피하세요.',
-      caution:'15세 미만 복용 금지 · 임신 중에는 피하고 의사·약사에게 상담', cat:'head', cats:['head','fever'] },
+      caution:'15세 미만 복용 금지 · 임신 중에는 피하고 의사·약사에게 상담', cat:'pain', cats:['pain'] },
 
     { id:'loxonin-s', name:'ロキソニンS', ko:'록소닌S · 록소프로펜', cls:'c1', clsTxt:'第1類',
       img:'loxonin-s.jpg', formb:'알약',
@@ -3808,7 +3856,7 @@
       dose:'성인 1회 1정, 1일 2회까지 · 다시 아프면 3회째 가능 · 4시간 이상 간격 · 공복 피해서',
       drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
       mednote:'제조사가 「眠くなる成分(鎮静催眠成分)を含みません」이라고 표기해요. 그래도 첫 복용은 몸 상태를 보고.',
-      caution:'第1類 — 카운터에서 약사 설명 듣고 구매 · 15세 미만 금지 · 위장 장애 주의', cat:'head', cats:['head','fever'] },
+      caution:'第1類 — 카운터에서 약사 설명 듣고 구매 · 15세 미만 금지 · 위장 장애 주의', cat:'pain', cats:['pain'] },
 
     { id:'tylenol-a', name:'タイレノールA', ko:'타이레놀A · 아세트아미노펜', cls:'c2', clsTxt:'第2類',
       img:'tylenol-a.jpg', formb:'알약',
@@ -3818,7 +3866,7 @@
       dose:'성인 1회 1정, 1일 3회까지 · 4시간 이상 간격 · 감기로 열날 땐 되도록 공복 피해서',
       drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
       mednote:'진정 성분 없이 아세트아미노펜 하나만 들어 있어 위에 부담이 적은 편이에요.',
-      caution:'15세 미만 복용 금지 · 다른 감기약·진통제와 겹쳐 먹지 않기(아세트아미노펜 중복)', cat:'head', cats:['head','fever'] },
+      caution:'15세 미만 복용 금지 · 다른 감기약·진통제와 겹쳐 먹지 않기(아세트아미노펜 중복)', cat:'pain', cats:['pain'] },
 
     { id:'pabron-gold', name:'パブロンゴールドA〈微粒〉', ko:'파브론 골드A · 감기 종합 (가루)', cls:'c2', clsTxt:'第2類',
       img:'pabron-gold-a.jpg', formb:'가루약',
@@ -3868,7 +3916,7 @@
       dose:'성인 1회 3환, 1일 3회 · 식후 30분 이내에 물·뜨거운 물과 함께',
       drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
       mednote:'라파(ラッパ) 마크 大幸薬品 제품이에요. 다른 회사 「正露丸」에는 로트엑스가 들어 운전 주의가 붙는 제품도 있어요.',
-      caution:'5세 미만 복용 금지 · 냄새가 강한 환제 · 5~6일 써도 낫지 않으면 상담', cat:'tummy' },
+      caution:'5세 미만 복용 금지 · 냄새가 강한 환제 · 5~6일 써도 낫지 않으면 상담', cat:'gut', cats:['gut'] },
 
     { id:'biofermin', name:'新ビオフェルミンS錠', ko:'신비오페르민S정 · 정장제', cls:'cq', clsTxt:'医薬部外品',
       img:'biofermin.jpg', formb:'알약',
@@ -3878,7 +3926,7 @@
       dose:'15세 이상 1회 3정, 1일 3회 식후 · 5~14세는 2정',
       drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
       mednote:'예전엔 第3類로 표기됐지만 지금 매장 제품은 「지정의약부외품」이에요. 매대에서 바로 살 수 있어요.',
-      caution:'5세 미만 복용 금지 · 1개월쯤 써도 낫지 않으면 상담', cat:'tummy' },
+      caution:'5세 미만 복용 금지 · 1개월쯤 써도 낫지 않으면 상담', cat:'gut', cats:['gut'] },
 
     { id:'allegra-fx', name:'アレグラFX', ko:'알레그라FX · 펙소페나딘', cls:'c2', clsTxt:'第2類',
       img:'allegra-fx.jpg', formb:'알약',
@@ -3898,7 +3946,132 @@
       dose:'1회 1~2방울, 1일 3~6회 점안',
       drowsy:'eye', drowsyTxt:'💧 눈에만 쓰는 약 · 졸음 거의 없음',
       mednote:'항히스타민이 들어 있지만 점안액이라 몸에 흡수되는 양이 적어요. 소프트렌즈 착용 중엔 쓰지 말고, 하드렌즈는 OK.',
-      caution:'녹내장·심한 눈 통증이 있으면 상담 · 5~6일 써도 낫지 않으면 안과', cat:'nose' }
+      caution:'녹내장·심한 눈 통증이 있으면 상담 · 5~6일 써도 낫지 않으면 안과', cat:'eye', cats:['eye'] },
+
+    /* ---- 파스 · 근육통 ---- */
+    { id:'roihi-tsubo', name:'ロイヒつぼ膏', ko:'로이히 츠보코 · 동전파스', cls:'c3', clsTxt:'第3類',
+      img:'roihi.jpg', formb:'파스(원형)',
+      when:'어깨 결림 · 허리 통증 · 근육통', tags:['어깨결림','허리','근육통'],
+      form:'파스 · 지름 2.8cm 원형 156매 (큰 사이즈 3.9cm 78매도 있어요)',
+      ing:'膏体 100g 중 — 살리실산메틸 7.17g · l-멘톨 3.25g · 박하유 0.35g · dl-캄파 2.51g · 티몰 0.05g · 노닐산바닐릴아미드 0.03g',
+      dose:'필름을 벗겨 아픈 곳에 붙이기 · 1일 수회 · 같은 자리에 계속 붙이지 말기',
+      drowsy:'no', drowsyTxt:'✨ 외용약 · 입으로 먹지 않아요',
+      mednote:'고추 성분과 비슷한 노닐산바닐릴아미드로 따뜻하게 만드는 타입이에요. 붙이면 화한 느낌이 나고, 목욕 30분~1시간 전엔 떼야 해요. 한국에서 「동전파스」로 유명해요.',
+      caution:'눈 주위·점막·습진·상처엔 붙이지 않기 · 5~6일 써도 나아지지 않으면 상담', cat:'patch', cats:['patch'] },
+
+    { id:'salonpas-ae', name:'サロンパスAe', ko:'사론파스 Ae · 쿨한 파스', cls:'c3', clsTxt:'第3類',
+      img:'salonpas-ae.jpg', formb:'파스',
+      when:'어깨 결림 · 허리 · 근육통 · 타박상', tags:['어깨결림','허리','쿨타입'],
+      form:'파스 · 6.5×4.2cm 140매 (중판·대판도 있어요)',
+      ing:'膏体 100g 중 — 살리실산메틸 6.29g · l-멘톨 5.71g · 비타민E초산에스테르 2.00g · dl-캄파 1.24g',
+      dose:'1일 수회 아픈 곳에 붙이기',
+      drowsy:'no', drowsyTxt:'✨ 외용약 · 입으로 먹지 않아요',
+      mednote:'얇고 잘 붙는 쿨한 파스예요. 더 센 걸 원하면 サロンパスEX(第2類)가 있지만, 처음엔 Ae가 부담이 적어요.',
+      caution:'습진·상처·눈 주위에 붙이지 않기 · 피부가 약하면 같은 자리에 연달아 붙이지 말기 · 5~6일 써도 나아지지 않으면 상담', cat:'patch', cats:['patch'] },
+
+    { id:'loxonin-s-tape', name:'ロキソニンSテープ', ko:'록소닌S 테이프 · 진통 파스', cls:'c2', clsTxt:'第2類',
+      img:'loxonin-tape.jpg', formb:'파스',
+      when:'허리·어깨 결림 · 관절통 · 근육통 (진통 성분 파스)', tags:['허리','관절','테니스엘보'],
+      form:'파스 · 7×10cm 7매 (L·mini 사이즈도 있어요)',
+      ing:'膏体 100g 중 — 록소프로펜나트륨수화물 5.67g(무수물 5g) / 1매(7×10cm) 膏体 1g',
+      dose:'1일 1회 아픈 곳에 붙이기 · 1일 4매까지 · 연속 2주 넘기지 않기',
+      drowsy:'no', drowsyTxt:'✨ 외용약 · 입으로 먹지 않아요',
+      mednote:'먹는 ロキソニンS와 같은 계열 성분을 피부로 흡수시키는 파스예요. 15세 미만은 못 쓰고, 다른 파스와 겹쳐 붙이면 안 돼요. 航空法 위험물 아님.',
+      caution:'15세 미만 사용 금지 · 천식 경험자 사용 금지 · 2주 이상 연속 사용 금지 · 습진·상처에 붙이지 않기', cat:'patch', cats:['patch'] },
+
+    /* ---- 안약 · 눈 피로 ---- */
+    { id:'sante-fx-neo', name:'サンテFXネオ', ko:'산테 FX 네오 · 강한 청량감', cls:'c2', clsTxt:'第2類',
+      img:'sante-fx-neo.jpg', formb:'점안액',
+      when:'눈 피로 · 충혈 · 눈 가려움 (스으학한 타입)', tags:['눈피로','충혈'],
+      form:'점안액 · 12mL',
+      ing:'12mL 중 — 네오스티그민메틸황산염 0.005% · 타우린 1.0% · L-아스파라긴산칼륨 1.0% · 테트라히드로졸린염산염 0.05% · 클로르페니라민말레산염 0.03% · ε-아미노카프론산 1.0%',
+      dose:'1회 2~3방울, 1일 5~6회 점안',
+      drowsy:'eye', drowsyTxt:'💧 눈에만 쓰는 약 · 졸음 거의 없음',
+      mednote:'소프트렌즈를 낀 채로는 쓰지 마세요(하드렌즈는 OK). 너무 자주 넣으면 오히려 충혈이 돌아올 수 있어요.',
+      caution:'녹내장·심한 눈 통증이 있으면 상담 · 5~6일 써도 낫지 않으면 안과', cat:'eye', cats:['eye'] },
+
+    { id:'soft-santear', name:'ソフトサンティア', ko:'소프트 산티아 · 무방부제 인공눈물', cls:'c3', clsTxt:'第3類',
+      img:'soft-santear.jpg', formb:'점안액',
+      when:'눈 건조 · 렌즈 착용 중 불편함', tags:['건조','렌즈','인공눈물'],
+      form:'점안액 · 5mL × 4병 (방부제 무첨가)',
+      ing:'5mL 중 — 염화칼륨 0.1% · 염화나트륨 0.4% (방부제 무첨가, 첨가물은 붕산·pH조정제)',
+      dose:'1회 2~3방울, 1일 5~6회 점안',
+      drowsy:'eye', drowsyTxt:'💧 눈에만 쓰는 약 · 졸음 거의 없음',
+      mednote:'눈물과 가까운 성분의 인공눈물이에요. 방부제가 없어서 개봉 후 10일이 지나면 남아 있어도 버려야 해요. 모든 종류의 콘택트렌즈를 낀 채로 쓸 수 있어요.',
+      caution:'개봉 후 10일 지난 약액은 사용 금지 · 용기 끝이 눈에 닿지 않게', cat:'eye', cats:['eye'] },
+
+    /* ---- 피부 · 연고 · 상처 ---- */
+    { id:'oronine', name:'オロナインH軟膏', ko:'오로나인H 연고', cls:'c2', clsTxt:'第2類',
+      img:'oronine.jpg', formb:'연고',
+      when:'상처 · 여드름 · 갈라진 피부 · 가벼운 화상', tags:['상처','여드름','갈라짐'],
+      form:'연고 · 50g (10g·30g·100g도 있어요)',
+      ing:'1g 중 — 클로르헥시딘글루콘산염액(20%) 10mg',
+      dose:'상처를 깨끗이 하고 하루 몇 번 바르기 · 진물 나는 상처엔 가제에 발라 덮기',
+      drowsy:'no', drowsyTxt:'✨ 외용약 · 입으로 먹지 않아요',
+      mednote:'살균 성분(클로르헥시딘) 하나로 된 연고예요. 스테로이드는 들어 있지 않아요. 습진·벌레 물린 데·화장 밑에는 쓰면 안 돼요.',
+      caution:'클로르헥시딘 알레르기 있으면 사용 금지 · 5~6일 써도 낫지 않으면 상담', cat:'skin', cats:['skin'] },
+
+    { id:'muhi-alpha-ex', name:'液体ムヒアルファEX', ko:'액체무히 알파EX · 벌레 물림', cls:'cs', clsTxt:'指定第2類',
+      img:'muhi-a-ex.jpg', formb:'액(스펀지 헤드)',
+      when:'벌레 물림 · 가려움 · 두드러기 · 땀띠', tags:['벌레물림','가려움','두드러기'],
+      form:'액 · 35mL 스펀지 헤드 (크림 15g도 있어요)',
+      ing:'100mL 중 — 프레드니솔론길초산에스테르초산에스테르(PVA) 0.15g · 디펜히드라민염산염 1.0g · l-멘톨 3.5g · dl-캄파 1.0g · 이소프로필메틸페놀 0.1g',
+      dose:'1일 수회 적당량을 환부에 바르기 · 생후 6개월부터',
+      drowsy:'no', drowsyTxt:'✨ 외용약 · 입으로 먹지 않아요',
+      mednote:'스테로이드(PVA)와 항히스타민을 섮은 센 타입이에요. 한국에 가지고 갈 땐 주의 — 에탄올이 들어航空法상 「위험물」이라 기내 반입·위탁이 안 될 수 있어요. 그땐 크림 타입을 고르세요.',
+      caution:'수두·무좀·화농 부위 사용 금지 · 얼굴엔 넓게 바르지 말기(2주 이내) · 장기 연속 사용 금지', cat:'skin', cats:['skin'] },
+
+    /* ---- 구내염 · 피로 · 영양 ---- */
+    { id:'traful-direct', name:'トラフルダイレクトa', ko:'트라후루 다이렉트 · 구내염 필름', cls:'cs', clsTxt:'指定第2類',
+      img:'traful-direct.jpg', formb:'필름(붙이는 약)',
+      when:'입안이 헐었을 때 · 구내염(아프타성)', tags:['구내염','입안'],
+      form:'필름 · 10매 (입안에 붙이면 천천히 녹아 없어짐)',
+      ing:'1매 중 — 트리암시놀론아세토니드 0.025mg',
+      dose:'15세 이상·5세 이상 1회 1매, 1일 1~2회 흰 면을 환부에 붙이기 · 5세 미만 금지',
+      drowsy:'no', drowsyTxt:'✨ 국소약 · 졸음 성분 없음',
+      mednote:'스테로이드 필름이 녹으면서 낫는 타입이에요. 먹는 약이 아니고 붙이는 약이에요. 5일 써도 안 나으면 치과·이비인후과로.',
+      caution:'감염성 구내염(흰 반점·고름·물집) 의심되면 사용 금지 · 5세 미만 금지 · 5일 써도 안 나으면 진찰', cat:'care', cats:['care'] },
+
+    { id:'chocola-bb-plus', name:'チョコラBBプラス', ko:'쵸코라BB 플러스 · 비타민B2', cls:'c3', clsTxt:'第3類',
+      img:'chocola-bb-plus.jpg', formb:'알약',
+      when:'피부 트러블 · 구내염 · 피로 (비타민B2 보급)', tags:['피부','구내염','피로'],
+      form:'알약 · 60정 (작은 정)',
+      ing:'2정(1일량) 중 — 리보플라빈인산에스테르나트륨 38mg · 피리독신염산염 50mg · 티아민질산염 20mg · 니코틴산아미드 40mg · 판토텐산칼슘 20mg',
+      dose:'성인(15세 이상) 1회 1정, 1일 2회 아침·저녁 식후 · 15세 미만 복용 금지',
+      drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
+      mednote:'비타민B2라 먹으면 소변이 노랗게 되는데 걱정 안 해도 돼요. 입안이 자주 헐거나 피부가 뒤집힐 때 찾는 제품이에요.',
+      caution:'1개월 써도 나아지지 않으면 상담 · 15세 미만 복용 금지', cat:'care', cats:['care'] },
+
+    { id:'arinamin-ex-plus', name:'アリナミンEXプラス', ko:'아리나민 EX플러스 · 비타민B1', cls:'c3', clsTxt:'第3類',
+      img:'arinamin-ex-plus.jpg', formb:'알약',
+      when:'눈의 피로 · 어깨 결림 · 허리 통증 · 손발 저림', tags:['눈피로','어깨결림','피로'],
+      form:'알약 · 노란 색당의정 (1회 2~3정, 1일 1회)',
+      ing:'3정(1일 최대량) 중 — 후루스루치아민 100mg(염산염 109.16mg) · 피리독신염산염 100mg · 시아노코발라민 1,500μg · 토코페롤호파산에스테르칼슘 103.58mg · 판토텐산칼슘 30mg · γ-오리자놀 10mg',
+      dose:'성인 1회 2~3정, 1일 1회 식후 바로 · 물·미지근한 물과 함께 · 씹지 말고',
+      drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
+      mednote:'1일 1회라 아침에 먹기 편해요. 소변이 노래질 수 있고, 1개월 써도 나아지지 않으면 상담하세요.',
+      caution:'15세 미만 복용 금지 · 1개월 써도 나아지지 않으면 상담', cat:'care', cats:['care'] },
+
+    /* ---- 장 · 설사 · 변비 ---- */
+    { id:'stopper-ex', name:'ストッパ下痢止めEX', ko:'스토퍼 설사약EX · 물 없이', cls:'c2', clsTxt:'第2類',
+      img:'stopper-ex.jpg', formb:'알약(씹는 정)',
+      when:'갑자기 온 설사 · 복통을 동반한 설사', tags:['설사','복통','급할때'],
+      form:'알약 · 12회분 (입에서 녹는 EXPRESS정)',
+      ing:'1정 중 — 로트엑스3배산 60mg(로트엑스 20mg) · 탄닌산베르베린 100mg',
+      dose:'성인(15세 이상) 1회 1정, 1일 3회까지 · 4시간 이상 간격 · 씹거나 입에서 녹여 물 없이',
+      drowsy:'no', drowsyTxt:'😴 졸음 성분 없음 · 단 운전은 금지',
+      mednote:'제조사가 「眠くなる成分を含まない」라고 표기해요. 대신 로트엑스 때문에 눈이 흐려질 수 있어 먹은 뒤 운전·기계 조작은 안 돼요.',
+      caution:'15세 미만 금지 · 복용 중 다른 위장진통·정형약·멀미약 금지 · 수유 중에는 피하기', cat:'gut', cats:['gut'] },
+
+    { id:'colac', name:'コーラック', ko:'코락크 · 변비약', cls:'c2', clsTxt:'第2類',
+      img:'colac.jpg', formb:'알약',
+      when:'만성 변비 · 습관성 변비', tags:['변비'],
+      form:'알약 · 60정 (5층 코팅의 분홍 작은 정)',
+      ing:'2정 중 — 비사코딜 10mg',
+      dose:'성인 1회 2정, 1일 1회 취침 전 또는 배변 원하는 몇 시간 전 · 씹지 말고 · 가능하면 공복에',
+      drowsy:'no', drowsyTxt:'✨ 졸음 성분 없음',
+      mednote:'보통 6~11시간 뒤에 들어서 밤에 먹고 아침에 보는 패턴이에요. 우유나 제산제를 먹고 1시간 안엔 피하세요(효과가 떨어져요).',
+      caution:'임신 중 상담 · 심한 복통·구토가 있을 때 복용 금지 · 1주 써도 안 되면 상담', cat:'gut', cats:['gut'] }
   ];
 
   /* ---------- 한국 반입 상태 (관세청·식약처·총영사관 안내, 2026-12-02 확인) ---------- */
@@ -3941,7 +4114,46 @@
       why:'펙소페나딘 단일 성분이라 규제 성분이 없어요. 6병 또는 3개월 복용량 이내면 반입돼요.' },
 
     'rohto-arguard': { s:'ok',
-      why:'점안액이라 규제 성분이 없어요. 6병 또는 3개월 복용량 이내면 반입돼요.' }
+      why:'점안액이라 규제 성분이 없어요. 6병 또는 3개월 복용량 이내면 반입돼요.' },
+
+    'roihi-tsubo': { s:'ok',
+      why:'살리실산메틸·멘톨 같은 외용 성분이라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'salonpas-ae': { s:'ok',
+      why:'외용 파스라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'loxonin-s-tape': { s:'ok',
+      why:'록소프로펜 외용제(파스)라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.',
+      extra:'이름이 헷갈리는 ロキソニンSプレミアム(먹는 약)에는 알릴이소프로필아세틸우레아가 들어 반입 금지예요. 「テープ」가 빨간 파스인지 상자로 확인하세요.' },
+
+    'sante-fx-neo': { s:'ok',
+      why:'점안액이라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'soft-santear': { s:'ok',
+      why:'인공눈물이라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'oronine': { s:'ok',
+      why:'클로르헥시딘 연고라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'muhi-alpha-ex': { s:'ok',
+      why:'피부에 바르는 스테로이드+항히스타민제로, 규제(마약류) 성분은 없어요. 다만 아래 항공기 주의를 보세요.',
+      extra:'액체 무히는 에탄올이 들어 있어 航空法상 「위험물」로 표기돼요. 기내 반입·위탁수하물이 제한될 수 있으니, 귀국 때는 크림 타입(ムヒアルファEX クリーム)이나 다른 제품을 고르세요.' },
+
+    'traful-direct': { s:'ok',
+      why:'입안에 붙이는 국소 스테로이드라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'chocola-bb-plus': { s:'ok',
+      why:'비타민B군만 들어 있어 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'arinamin-ex-plus': { s:'ok',
+      why:'비타민B1·B6·B12 제제라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' },
+
+    'stopper-ex': { s:'ok',
+      why:'로트엑스·탄닌산베르베린 구성이라 마약류 성분은 없어요. 6병 또는 3개월분 이내면 반입돼요.',
+      extra:'단, 복용 후 눈이 흐려질 수 있어 운전·기계 조작이 금지된 제품이에요. 기내에서 먹고 바로 이동하는 건 피하세요.' },
+
+    'colac': { s:'ok',
+      why:'비사코딜 단일 성분이라 규제 성분이 없어요. 6병 또는 3개월분 이내면 반입돼요.' }
   };
 
   /* ---------- 상세 페이지용 복용법 표 ---------- */
@@ -3956,7 +4168,19 @@
     'seirogan':   [['1회','3환'],['1일','3회'],['간격','—'],['식전·식후','식후 30분 이내']],
     'biofermin':  [['1회','3정 (15세 이상)'],['1일','3회'],['간격','—'],['식전·식후','식후']],
     'allegra-fx': [['1회','1정'],['1일','2회 (아침·저녁)'],['간격','—'],['식전·식후','공복에도 OK']],
-    'rohto-arguard':[['1회','1~2방울 점안'],['1일','3~6회'],['간격','—'],['식전·식후','해당 없음']]
+    'rohto-arguard':[['1회','1~2방울 점안'],['1일','3~6회'],['간격','—'],['식전·식후','해당 없음']],
+    'roihi-tsubo':[['1회','1매 (아픈 곳)'],['1일','수회'],['간격','—'],['주의','같은 자리 연속 X']],
+    'salonpas-ae':[['1회','1매 (아픈 곳)'],['1일','수회'],['간격','—'],['주의','같은 자리 연속 X']],
+    'loxonin-s-tape':[['1회','1매'],['1일','1회 (최대 4매)'],['기간','2주까지'],['식전·식후','해당 없음']],
+    'sante-fx-neo':[['1회','2~3방울'],['1일','5~6회'],['간격','—'],['주의','소프트렌즈 착용 중 X']],
+    'soft-santear':[['1회','2~3방울'],['1일','5~6회'],['개봉 후','10일까지'],['주의','렌즈 착용 OK']],
+    'oronine':[['1회','적당량'],['1일','수회'],['간격','—'],['주의','외용만']],
+    'muhi-alpha-ex':[['1회','적당량'],['1일','수회'],['대상','생후 6개월~'],['주의','얼굴 2주 이내']],
+    'traful-direct':[['1회','1매'],['1일','1~2회'],['대상','5세 이상'],['주의','녹으면 그대로']],
+    'chocola-bb-plus':[['1회','1정'],['1일','2회 (아침·저녁 식후)'],['간격','—'],['대상','15세 이상']],
+    'arinamin-ex-plus':[['1회','2~3정'],['1일','1회 (식후 바로)'],['간격','—'],['대상','15세 이상']],
+    'stopper-ex':[['1회','1정'],['1일','3회까지'],['간격','4시간 이상'],['식전·식후','물 없이 OK']],
+    'colac':[['1회','2정'],['1일','1회 (취침 전)'],['간격','—'],['식전·식후','가능하면 공복']]
   };
 
   MEDS.forEach(function(m){
@@ -4505,70 +4729,71 @@
     LS.set('med.note', note.value);
   });
 
-  /* ---------- detergent / care ---------- */
+  /* ---------- detergent / care (2026-12：花王·ライオン·P&G公式商品画像) ---------- */
   var CARE = [
     {
       key:'wash', ico:'🫧', ja:'洗濯用洗剤', ko:'세탁세제',
-      kws:['洗濯用','洗たく用','部屋干し','部屋干し用','ニオイ'],
+      kws:['洗濯用','洗たく用','部屋干し','ジェルボール'],
       dims:['柔軟剤','食器用'],
       prods:[
-        { id:'ariel', name:'アリエール', note:'액체 · 분말 모두 있어요' },
-        { id:'attack', name:'アタック', note:'분말 · 액체' },
-        { id:'top', name:'トップ', note:'가성비 쪽' }
+        { id:'attack-zero', name:'アタックZERO', note:'액체 380g · 드럼·통돌이 · 기름때에 강한 기본', img:'det-attack-zero.jpg' },
+        { id:'attack-ex', name:'アタック抗菌EX', note:'액체 720g · 냄새·세균까지 잡는 타입', img:'det-attack-ex.jpg' },
+        { id:'ariel-gelball', name:'アリエール ジェルボール', note:'자르는 젤볼 · 통에 넣기만 하면 끝', img:'det-ariel-gelball.jpg' },
+        { id:'nanox-one', name:'NANOX one', note:'초농축 액체 · 헹굼 1회 · 항균', img:'det-nanox-one.jpg' },
+        { id:'emal', name:'エマール', note:'중성 · 울·니트·손세탁용', img:'det-emal.jpg' }
       ],
-      tip:'드럼식(ドラム式) 전용 표시가 있는 제품이 있어요. 세탁기 종류를 한 번 확인해 두면 실수 없어요.'
+      tip:'드럼식(ドラム式)은 「ドラム式専用」 표시를 확인하세요. 액체·젤볼은 드럼·통돌이 공용이 많은데, 분말은 통돌이 전용이 많아요. ジェルボール는 물을 적게 쓰는 드럼에서도 많이 써요.'
     },
     {
       key:'soft', ico:'🌸', ja:'柔軟剤', ko:'섬유유연제',
-      kws:['柔軟剤','ふんわり','香り','香り長続き'],
+      kws:['柔軟剤','ふんわり','香り','消臭'],
       dims:['洗濯用','漂白剤'],
       prods:[
-        { id:'humming', name:'ハミング', note:'무향·향기 타입 다양' },
-        { id:'lenor', name:'レノア', note:'향이 강한 편' },
-        { id:'soflan', name:'ソフラン', note:'향 지속 타입' }
+        { id:'soflan-premium', name:'ソフラン プレミアム消臭', note:'480mL · 실내건조·생건조 냄새에', img:'det-soflan.jpg' },
+        { id:'humming-flair', name:'ハミング フレア', note:'520mL · 향 12시간 · 향이 부드러움', img:'det-humming-flair.jpg' },
+        { id:'laundrin', name:'ランドリン 柔軟剤', note:'600mL · 향 좋은 프리미엄 타입', img:'det-laundrin.jpg' }
       ],
-      tip:'마지막 헹굼 때 들어가는 제품이에요. 수건은 흡수력이 떨어질 수 있어서 자주 쓰는 건 조금만.'
+      tip:'마지막 헹굼에 들어가는 제품이에요. 수건은 흡수력이 떨어질 수 있어서 자주 쓰는 건 조금만. 드럼은 자동투입구에 넣으면 돼요.'
     },
     {
-      key:'oxygen', ico:'✨', ja:'酸素系漂白剤', ko:'산소계 표백제',
+      key:'oxygen', ico:'✨', ja:'漂白剤', ko:'표백제',
       kws:['酸素系','色柄物にも','つけおき','ワイドハイター'],
       dims:['塩素系','キッチン用'],
       prods:[
-        { id:'widehaiter', name:'ワイドハイター', note:'액체 · 색물 있는 옷에도' },
-        { id:'oxyclean', name:'オキシクリーン', note:'분말 · 미지근한 물에 불리기' }
+        { id:'widehaiter', name:'ワイドハイター EXパワー', note:'산소계 액체 · 색물 있는 옷에도', img:'det-widehaiter.jpg' },
+        { id:'haiter', name:'ハイター', note:'염소계 · 흰 옷·행주만 · 산성과 섞기 금지', img:'det-haiter.jpg' }
       ],
-      tip:'「塩素系」라고 적힌 표백제(ハイター · カビキラー)와는 완전히 달라요. 색이 있는 옷은 눈에 안 보이는 곳에 먼저 테스트.'
+      tip:'「酸素系」는 색이 있는 옷에도 괜찮고, 「塩素系」(ハイター·カビキラー)는 흰 것만 + 반드시 단독으로. 염소계는 산성 세제·식초·トイレハイター와 섞으면 유독가스가 나요.'
     },
     {
       key:'dish', ico:'🍽️', ja:'食器用洗剤', ko:'식기세제',
-      kws:['食器用','台所用','キッチン用','キッチン'],
+      kws:['食器用','台所用','キッチン用','手肌にやさしい'],
       dims:['洗濯用','浴室用'],
       prods:[
-        { id:'joy', name:'ジョイ', note:'레몬·녹차 등 향 선택' },
-        { id:'cucute', name:'キュキュット', note:'거품 잘 헹궈지는 타입' },
-        { id:'family', name:'ファミリー', note:'대용량' }
+        { id:'cucute', name:'キュキュット', note:'220mL · 향 선택 · 거품 잘 헹궈짐', img:'det-cucute.jpg' },
+        { id:'mama-lemon', name:'ママレモン', note:'레몬 향 클래식 · 가성비 좋은 대용량', img:'det-mama-lemon.jpg' }
       ],
-      tip:'손이 트는 편이면 「手肌にやさしい」 표시를 찾아보세요. 상처 난 손에는 원액이 닿지 않게.'
+      tip:'손이 트는 편이면 「手肌にやさしい」 표시를 찾아보세요. 상처 난 손에는 원액이 닿지 않게. 희석해서 쓰는 타입은 병 표기의 물 비율을 꼭 지키세요.'
     },
     {
       key:'bath', ico:'🛁', ja:'お風呂用 · 浴室用', ko:'욕실 세제',
       kws:['お風呂用','浴室用','ユニットバス用','水垢','カビ取り'],
       dims:['トイレ用','食器用'],
       prods:[
-        { id:'bathmagic', name:'バスマジックリン', note:'욕조·타일 세정' },
-        { id:'kabikiller', name:'カビキラー', note:'곰팡이 제거 · 塩素系' }
+        { id:'bath-magiclin', name:'バスマジックリン', note:'485mL · 욕조·타일·바닥', img:'det-bath-magiclin.jpg' },
+        { id:'kabikiller', name:'カビキラー', note:'곰팡이 제거 · 염소계 · 환기 필수', img:'det-kabikiller.jpg' }
       ],
-      tip:'카비키라 같은 塩素系 곰팡이 제거제는 酸性 세제와 섞으면 위험해요. 반드시 환기하고, 장갑을 끼고 쓰세요.'
+      tip:'カビキラー 같은 塩素系 곰팡이 제거제는 酸性 세제와 섞으면 위험해요. 반드시 환기하고, 장갑을 끼고 쓰세요. 퇴실 전 청소할 때도 같아요.'
     },
     {
-      key:'toilet', ico:'🚽', ja:'トイレ用 · 便器用', ko:'화장실 세제',
-      kws:['トイレ用','便器用','便器','トイレタンク'],
+      key:'toilet', ico:'🚽', ja:'トイレ用', ko:'화장실 세제',
+      kws:['トイレ用','便器用','便器','消臭'],
       dims:['お風呂用','キッチン用'],
       prods:[
-        { id:'toiletmagic', name:'トイレマジックリン', note:'변기·바닥 세정' },
-        { id:'look', name:'ルック トイレクリーナー', note:'변기 안쪽 세정' }
+        { id:'toilet-magiclin', name:'トイレマジックリン', note:'350mL · 변기 안쪽·바닥 스프레이', img:'det-toilet-magiclin.jpg' },
+        { id:'look-toilet', name:'ルックプラス トイレクレンジング', note:'300mL · 60초 뿌리고 물로만', img:'det-look-toilet.jpg' }
       ],
-      tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽이에요.'
+      tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽. ルックプラス는 거품을 내어 60초 두고 물을 내리면 돼서 브러시 없이 쓸 수 있어요.'
     }
   ];
 
@@ -4583,8 +4808,10 @@
       '<div class="kws">'+c.kws.map(function(k){return '<span class="kw">'+k+'</span>';}).join('')+'</div>'+
       '<div class="prods">'+
         c.prods.map(function(p){
-          return '<div class="prod"><span class="pn">'+p.name+'<small>'+p.note+'</small></span>'+
-                 '<button class="mark" type="button" data-mk="'+c.key+'.'+p.id+'" aria-pressed="false">☆ 내 것</button></div>';
+          return '<div class="prod">'+
+                   (p.img ? '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' 제품 사진" loading="lazy"></div>' : '')+
+                   '<span class="pn">'+p.name+'<small>'+p.note+'</small></span>'+
+                   '<button class="mark" type="button" data-mk="'+c.key+'.'+p.id+'" aria-pressed="false">☆ 내 것</button></div>';
         }).join('')+
       '</div>'+
       '<p class="tip">'+c.tip+'</p>';
@@ -4600,6 +4827,69 @@
     }
     b.addEventListener('click', function(){ toggleCareStar(mk); });
   });
+
+  /* ---------- 입주 초기 필수템 (2026-12 확인) ---------- */
+  var MV = [
+    { id:'pipe-gap', em:'🧱', ko:'배관 틈새 메우기', ja:'配管隙間パテ / すき間テープ',
+      kr:'세면대·싱크대 아래 배관이 지나가는 구멍',
+      why:'배관 구멍은 벌레의 정문이에요. パテ(칼처럼 밀어 넣는 접착 퍼티)로 막으면 냄새·벌레가 둘 다 줄어요. 문을 열자마자 하는 게 좋아요.',
+      where:['다이소','홈센터'], when:'입주 첫날' },
+    { id:'window-gap', em:'🪟', ko:'창문·현관 틈새 막이', ja:'すき間テープ',
+      kr:'창틀·현관문 아래쪽 틈',
+      why:'일본 창은 틈이 커서 겨울 바람·여름 벌레가 들어와요. 폼 타입보다 쿠션 타입이 문이 끼이지 않아 편해요.',
+      where:['다이소','홈센터'], when:'입주 첫날' },
+    { id:'drain-net', em:'🕳️', ko:'하수구·배수구 거름망', ja:'排水口ネット / 排水口カバー',
+      kr:'싱크대·욕실 배수구',
+      why:'머리카락·음식물이 관에 쌓이지 않게 해요. 배수구 냄새와 작은 벌레도 같이 줄어요. 냄새가 나면 排水口クリーナー도 같이.',
+      where:['다이소','마트'], when:'바로' },
+    { id:'blackcap', em:'🪳', ko:'바퀴벌레 예방제', ja:'ブラックキャップ',
+      kr:'싱크대 아래·냉장고 뒤·현관',
+      why:'이사 짐 종이 상자에 벌레가 붙어 오는 경우가 있어요. 짐 풀기 전에 놓아두면 약 1년 유효해요. 한 상자에 12개씩 들어 있어요.',
+      where:['드럭스토어','마트'], when:'짐 풀기 전' },
+    { id:'aircon-cap', em:'❄️', ko:'에어컨 호스 방충캡', ja:'エアコン用防虫キャップ',
+      kr:'베란다로 나가는 에어컨 드레인 호스 끝',
+      why:'여름에 이 호스로 벌레·냄새가 역류하기도 해요. 캡 하나 끼우면 끝. 먼저 호스가 밖으로 나와 있는지 확인하세요.',
+      where:['다이소','세리아','홈센터'], when:'입주 첫 주' },
+    { id:'vent-filter', em:'🌀', ko:'환기구·환기팬 필터', ja:'換気扇フィルター / 通気口フィルター',
+      kr:'욕실 환기팬·벽 통풍구',
+      why:'먼지가 쌓이면 벌레가 살고 냄새가 돼요. 붙이는 시트 타입이 교체가 편해요. 욕실·화장실·주방 환기구를 한 번에 보세요.',
+      where:['다이소','니토리'], when:'입주 첫 주' },
+    { id:'hood-filter', em:'🍳', ko:'주방 후드 기름때 필터', ja:'レンジフードフィルター',
+      kr:'레인지 후드 안쪽',
+      why:'기름때를 필터가 받아주면 퇴실 청소 때 후드까지 뜯지 않아도 돼요. 원룸 후드는 작아서 1장으로 충분한 경우가 많아요.',
+      where:['다이소','홈센터','마트'], when:'입주 첫 주' },
+    { id:'kabikun', em:'💨', img:'det-kabikun.jpg', ko:'욕실 곰팡이 방지 훈연제', ja:'防カビくん煙剤',
+      kr:'욕실 문 닫고 1회',
+      why:'입주 직후 딱 1번 돌리면 몇 달간 곰팡이가 덜 생겨요. 퇴실 청소비를 아끼는 가장 싼 방법이에요. 물기 있는 곳은 먼저 닦고 돌리세요.',
+      where:['드럭스토어','통신판매'], when:'입주 직후 1회' },
+    { id:'mold-tape', em:'🩹', ko:'곰팡이 방지 마스킹 테이프', ja:'防カビマスキングテープ',
+      kr:'욕조 줄눈·욕실 코너·창틀',
+      why:'곰팡이가 시작되는 줄눈에 붙여두면 나중에 뜯기만 하면 돼요. 防カビくん煙剤를 돌린 뒤에 붙이면 더 오래 가요.',
+      where:['다이소'], when:'훈연 후' }
+  ];
+  var mvList = document.getElementById('mvlist');
+  if(mvList){
+    MV.forEach(function(v){
+      var el = document.createElement('div');
+      el.className = 'mv';
+      el.setAttribute('data-id', v.id);
+      el.innerHTML =
+        (v.img
+          ? '<div class="mv-photo"><img src="'+v.img+'" alt="'+v.ko+' 제품 사진" loading="lazy"></div>'
+          : '<div class="mv-em" aria-hidden="true">'+v.em+'</div>')+
+        '<div class="mv-body">'+
+          '<div class="mv-ko">'+v.ko+'</div>'+
+          '<div class="mv-kr">'+v.kr+'</div>'+
+          '<span class="mv-ja">'+v.ja+'</span>'+
+          '<p class="mv-why">'+v.why+'</p>'+
+          '<div class="mv-where">'+
+            v.where.map(function(w){ return '<span>'+w+'</span>'; }).join('')+
+            '<span class="when">⏱ '+v.when+'</span>'+
+          '</div>'+
+        '</div>';
+      mvList.appendChild(el);
+    });
+  }
 
   /* ---------- 생활 탭: 하위탭 (문제 해결 / 세제 구별표 / 가게·포인트) ---------- */
   var subBtns = Array.prototype.slice.call(document.querySelectorAll('#p3 .subtab'));
@@ -6043,14 +6333,26 @@
         if(c){ c.click(); }
       });
     }
+    qCat('🌡️', '진통 · 해열', '두통 · 생리통 · 발열 · 몸살',
+      '진통 해열 두통 생리통 열 몸살 頭痛 熱 체온 イブ ロキソニン タイレノール バファリン', 'pain');
     qCat('🤧', '종합감기약', '기침 · 콧물 · 목 · 열을 한 번에 잡는 배합 감기약',
       '종합감기약 종합 감기약 파브론골드 파브론 골드A パブロンゴールドA 다증상 콧물 기침 인후통 열 감기 배합', 'combo');
     qCat('👃', '코감기 · 비염', '콧물 · 코막힘 · 알레르기 약',
-      '코감기 비염 알레르기 콧물 코막힘 재채기 鼻 アレグラFX 알레그라 ロートアルガード', 'nose');
+      '코감기 비염 알레르기 콧물 코막힘 재채기 꽃가루 鼻 アレグラFX 알레그라', 'nose');
     qCat('🗣️', '목감기', '목 통증 · 인후통 전용 약',
       '목감기 목 통증 인후통 のどの痛み ペラックT 페락 喉', 'throat');
-    qCat('🌡️', '열', '발열 · 해열 진통제',
-      '열 발열 해열 熱 체온 イブ ロキソニン タイレノール', 'fever');
+    qCat('🫃', '위장 · 소화', '속쓰림 · 식체 · 위가 무거울 때',
+      '위장 소화 속쓰림 식체 체함 위산 위통 胃 太田胃散 오타이산 キャベジン 캐베진', 'tummy');
+    qCat('🚽', '장 · 설사 · 변비', '설사 · 변비 · 장 컨디션',
+      '장 설사 변비 배탈 정장 유산균 下痢 便秘 整腸 正露丸 セイロガン ビオフェルミン ストッパ コーラック', 'gut');
+    qCat('🩹', '파스 · 근육통', '어깨결림 · 허리 · 관절 · 근육통 파스',
+      '파스 근육통 어깨결림 허리 관절 통증 肩こり 腰痛 湿布 ロイヒつぼ膏 동전파스 サロンパス 사론파스 ロキソニンSテープ', 'patch');
+    qCat('👁️', '안약 · 눈 피로', '눈 피로 · 충혈 · 건조 · 렌즈 불편',
+      '눈 안약 안구건조 눈피로 충혈 인공눈물 렌즈 目薬 サンテFXネオ ソフトサンティア ロートアルガード', 'eye');
+    qCat('🧴', '피부 · 연고 · 상처', '상처 · 벌레 물림 · 가려움 · 화상',
+      '피부 연고 상처 벌레물림 가려움 화상 여드름 두드러기 オロナイン 오로나인 ムヒ 무히', 'skin');
+    qCat('💪', '구내염 · 피로 · 영양', '입안 염증 · 피로 · 비타민 보급',
+      '구내염 피로 영양 비타민 입안 허는 口内炎 チョコラBB 쵸코라 アリナミン 아리나민 トラフル', 'care');
     MEDS.forEach(function(m){
       qAdd('💊', '약', m.name + ' · ' + m.ko, m.when + ' · ' + m.clsTxt,
         [m.form, m.ing, m.mednote, m.caution, (m.tags || []).join(' ')].join(' '),
@@ -6061,6 +6363,15 @@
       qAdd(c.ico, '세제', c.ko + ' · ' + c.ja, names,
         ['세제', '생활용품', c.ja, (c.kws || []).join(' '), (c.dims || []).join(' '), c.tip].join(' '),
         function(){ showTab('p3'); goToCareCard(c.key); });
+    });
+    MV.forEach(function(v){
+      qAdd(v.em || '🏡', '입주템', v.ko + ' · ' + v.ja, v.kr + ' · ' + v.where.join(', '),
+        ['입주템', '이사', '입주', '새집', v.ko, v.ja, v.kr, v.why, v.where.join(' '), v.when].join(' '),
+        function(){
+          showTab('p3'); showSub('movein');
+          var el = document.querySelector('.mv[data-id="' + v.id + '"]');
+          if(el && el.scrollIntoView){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
+        });
     });
     LIFE.forEach(function(l){
       qAdd(l.ico, '생활', qPlain(l.title), qPlain(l.sub || ''),
