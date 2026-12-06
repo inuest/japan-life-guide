@@ -27,6 +27,14 @@
     --ok-text:#0f6b49;
     --ok-bg:#e9f7f0;
     --ok-line:#b9e5d2;
+    /* 의미 뱃지 — 장점·단점·유학생·추천 */
+    --pros-bg:#DBEAFE; --pros-text:#1D4ED8; --pros-line:#BFDBFE;
+    --cons-bg:#FFE4E6; --cons-text:#BE123C; --cons-line:#FECDD3;
+    --tip-bg:#EDE9FE;  --tip-text:#6D28D9;  --tip-line:#DDD6FE;
+    --rec-bg:#FEF3C7;  --rec-text:#B45309;  --rec-line:#FDE68A;
+    --rec-solid:#B45309; --rec-solid-text:#FFFFFF;
+    --type-bg:#EEF2F7; --type-text:#3F4E5F; --type-line:#D6DFE9;
+    --sky-bg:#E0F2FE;  --sky-text:#0369A1;  --sky-line:#BAE6FD;
     --shadow:0 1px 2px rgba(24,42,37,.05), 0 8px 24px rgba(24,42,37,.05);
     --radius:18px;
   }
@@ -51,6 +59,13 @@
       --ok-text:#4fd1a0;
       --ok-bg:#132a22;
       --ok-line:#1f4a3b;
+      --pros-bg:#1E3A5F; --pros-text:#93C5FD; --pros-line:#2B4E7A;
+      --cons-bg:#4C1D24; --cons-text:#FDA4AF; --cons-line:#6E2A34;
+      --tip-bg:#2E1F4E;  --tip-text:#C4B5FD;  --tip-line:#42306B;
+      --rec-bg:#3A2B0B;  --rec-text:#FCD34D;  --rec-line:#57400F;
+      --rec-solid:#F59E0B; --rec-solid-text:#2A1A00;
+      --type-bg:#1D2A33; --type-text:#C3D0DC; --type-line:#2F404D;
+      --sky-bg:#0C2C3F;  --sky-text:#7DD3FC;  --sky-line:#17475F;
       --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
     }
   }
@@ -203,7 +218,7 @@
   .cls.c3{background:var(--accent-soft);color:var(--accent-2);border:1px solid transparent}
   .cls.cq{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
   @media (prefers-color-scheme: dark){.cls.c3{color:var(--accent)}}
-  .badge.drowsy{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-line);font-weight:700}
+  .badge.drowsy{background:var(--cons-bg);color:var(--cons-text);border-color:var(--cons-line);font-weight:700}
   .badge.clear{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-line);font-weight:700}
   .badge.eye{background:var(--accent-soft);color:var(--accent-2);font-weight:700}
   @media (prefers-color-scheme: dark){.badge.eye{color:var(--accent)}}
@@ -467,7 +482,7 @@
   .med-tags{flex:1;min-width:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .med-go{flex:none;font-size:12.5px;font-weight:750;color:var(--accent-2)}
   .badge.fb-ban{background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-line);font-weight:800}
-  .badge.fb-warn{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-line);font-weight:800}
+  .badge.fb-warn{background:var(--cons-bg);color:var(--cons-text);border-color:var(--cons-line);font-weight:800}
   [hidden]{display:none !important}
 
   /* ===== 약 상세 페이지 ===== */
@@ -834,8 +849,9 @@
   .pc-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .pc-name{font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.35}
   .pc-ja{font-size:11.5px;font-weight:650;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-  .pc-badge{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
-  .pc-badge.warn{color:var(--warn-text);background:var(--warn-bg);border-color:var(--warn-line)}
+  .pc-badge{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--type-text);background:var(--type-bg);border:1px solid var(--type-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .pc-badge.rec{color:var(--rec-solid-text);background:var(--rec-solid);border-color:var(--rec-solid);font-weight:850}
+  .pc-badge.warn{color:var(--cons-text);background:var(--cons-bg);border-color:var(--cons-line)}
   .pc-sub{font-size:13.5px;line-height:1.55;color:var(--muted);margin:6px 0 0}
   .pc-sub b{color:var(--text);font-weight:700}
   .pc-price{font-size:13px;font-weight:750;margin:8px 0 0;line-height:1.45;font-variant-numeric:tabular-nums;word-break:keep-all}
@@ -852,6 +868,7 @@
   .pc-ul li b{color:var(--text);font-weight:700}
   .pg{display:inline-block;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:6px;padding:1px 5px;white-space:nowrap}
   .pg.dim{color:var(--muted);background:var(--surface);border-color:var(--line)}
+  .pg.rec{color:var(--rec-solid-text);background:var(--rec-solid);border-color:var(--rec-solid);font-weight:850}
 
   /* ===== 통신사: 4분류 표 · 7곳 카드 ===== */
   .cat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:2px 12px;margin:0 0 10px}
@@ -864,19 +881,19 @@
   .cr-hint{display:grid;gap:5px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);border-radius:14px;padding:11px 12px;margin:0 0 4px;font-size:12px;line-height:1.55;color:var(--text);word-break:keep-all}
   .cr-hint b{color:var(--accent-2);font-weight:800}
   @media (prefers-color-scheme: dark){.cr-hint b{color:var(--accent)}}
-  .cr-badge{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.6;border-radius:999px;padding:1px 7px;white-space:nowrap}
-  .cr-badge.mno{color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%, transparent)}
-  .cr-badge.on{color:var(--ok-text);background:var(--ok-bg);border:1px solid var(--ok-line)}
-  .cr-badge.sub{color:var(--text);background:var(--surface-2);border:1px solid var(--line)}
-  .cr-badge.mvno{color:var(--warn-text);background:var(--warn-bg);border:1px solid var(--warn-line)}
-  @media (prefers-color-scheme: dark){.cr-badge.mno{color:var(--accent)}}
+  /* 통신사 종류 뱃지 — 의미 뱃지와 경쟁하지 않게 슬레이트·스카이 계열 */
+  .cr-badge{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.6;border-radius:999px;padding:1px 7px;white-space:nowrap;color:var(--type-text);background:var(--type-bg);border:1px solid var(--type-line)}
+  .cr-badge.mno{color:var(--type-text);background:var(--type-bg);border-color:color-mix(in srgb,var(--type-text) 34%, transparent);font-weight:850}
+  .cr-badge.on{color:var(--sky-text);background:var(--sky-bg);border-color:var(--sky-line)}
+  .cr-badge.sub{color:var(--type-text);background:var(--surface-2);border:1px solid var(--type-line)}
+  .cr-badge.mvno{color:var(--type-text);background:var(--type-bg);border-color:var(--type-line)}
   .cr-rows{display:grid;gap:6px;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
   .cr-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start}
   .cr-k{font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1.9;border-radius:6px;text-align:center;white-space:nowrap}
-  .cr-k.ok{color:var(--ok-text);background:var(--ok-bg)}
-  .cr-k.warn{color:var(--warn-text);background:var(--warn-bg)}
-  .cr-k.rec{color:var(--accent-2);background:var(--accent-soft)}
-  @media (prefers-color-scheme: dark){.cr-k.rec{color:var(--accent)}}
+  /* 장점 = 블루 · 단점 = 로즈 · 유학생 = 바이올렛 */
+  .cr-k.ok{color:var(--pros-text);background:var(--pros-bg);box-shadow:inset 0 0 0 1px var(--pros-line)}
+  .cr-k.warn{color:var(--cons-text);background:var(--cons-bg);box-shadow:inset 0 0 0 1px var(--cons-line)}
+  .cr-k.rec{color:var(--tip-text);background:var(--tip-bg);box-shadow:inset 0 0 0 1px var(--tip-line)}
   .cr-v{font-size:12.5px;line-height:1.55;color:var(--muted);word-break:keep-all;min-width:0}
   .cr-v b{color:var(--text);font-weight:750}
   @media (max-width:359px){
@@ -906,8 +923,8 @@
   table.cmp td b{font-weight:800;color:var(--text)}
   table.cmp td.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--text)}
   table.cmp .cm-n{display:block;font-size:11.5px;font-weight:800;line-height:1.25;color:var(--text)}
-  table.cmp .cm-b{display:inline-block;margin-top:3px;font-size:9px;font-weight:800;line-height:1.6;color:var(--ok-text);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:999px;padding:0 5px;white-space:nowrap}
-  table.cmp tr.pick td{background:color-mix(in srgb,var(--ok-bg) 78%, transparent)}
+  table.cmp .cm-b{display:inline-block;margin-top:3px;font-size:9px;font-weight:800;line-height:1.6;color:var(--rec-solid-text);background:var(--rec-solid);border:1px solid var(--rec-solid);border-radius:999px;padding:0 5px;white-space:nowrap}
+  table.cmp tr.pick td{background:color-mix(in srgb,var(--rec-bg) 82%, transparent)}
   table.cmp tr.pick td:first-child{border-radius:10px 0 0 10px}
   table.cmp tr.pick td:last-child{border-radius:0 10px 10px 0}
   table.cmp td.c-ok{color:var(--ok-text);font-weight:750}
@@ -948,6 +965,7 @@
   .spec .sr{display:grid;grid-template-columns:57px minmax(0,1fr);gap:8px;padding:4px 0;border-top:1px dashed var(--line)}
   .spec .sr:first-child{border-top:0;padding-top:0}
   .spec .sk{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.6;white-space:nowrap}
+  .spec .sk.warn{color:var(--cons-text);background:var(--cons-bg);border:1px solid var(--cons-line);border-radius:6px;padding:0 5px;justify-self:start}
   .spec .sv{font-size:13px;line-height:1.5;color:var(--muted);word-break:keep-all;min-width:0}
   .spec .sv b{color:var(--text);font-weight:800}
   @media (min-width:560px){
@@ -2744,16 +2762,16 @@
         <div class="pick-card">
           <div class="pc-top">
             <span class="pc-name">방법 1 · 번호 살리기</span>
-            <span class="pc-badge">추천</span>
+            <span class="pc-badge rec">추천</span>
           </div>
           <p class="pc-sub">번호는 그대로, <b>문자 인증은 계속</b>.</p>
 
           <div class="pc-block">
-            <h4>① 알뜰폰 최저 요금제 <span class="pg">가장 저렴</span></h4>
+            <h4>① 알뜰폰 최저 요금제 <span class="pg rec">가장 저렴</span></h4>
             <div class="spec">
               <div class="sr"><span class="sk">💰 요금</span><span class="sv">월 <b>450~1,000원대</b> · 유심비 4,400~5,500원 별도</span></div>
               <div class="sr"><span class="sk">📩 인증</span><span class="sv"><b>계속 가능</b> · 문자 수신 무료</span></div>
-              <div class="sr"><span class="sk">⚠️ 주의</span><span class="sv">듀얼SIM 필요 · 3개월 유지 조건 확인</span></div>
+              <div class="sr"><span class="sk warn">⚠️ 주의</span><span class="sv">듀얼SIM 필요 · 3개월 유지 조건 확인</span></div>
             </div>
           </div>
 
@@ -2762,7 +2780,7 @@
             <div class="spec">
               <div class="sr"><span class="sk">💰 요금</span><span class="sv">SKT·KT <b>5,500원</b> · LGU+ 4,400원 + 로밍 1,600원</span></div>
               <div class="sr"><span class="sk">📩 인증</span><span class="sv"><b>문자만</b> · PASS·ARS ❌</span></div>
-              <div class="sr"><span class="sk">⚠️ 주의</span><span class="sv">입학허가·출입국 서류 · KT 12/7 정지요금 인상</span></div>
+              <div class="sr"><span class="sk warn">⚠️ 주의</span><span class="sv">입학허가·출입국 서류 · KT 12/7 정지요금 인상</span></div>
             </div>
           </div>
         </div>
@@ -2778,7 +2796,7 @@
             <div class="spec">
               <div class="sr"><span class="sk">💰 요금</span><span class="sv">월 <b>3,850원</b> (SKT·KT) · LGU+ 4,400원</span></div>
               <div class="sr"><span class="sk">📩 인증</span><span class="sv"><b>7~30일만</b> · 이후 ❌</span></div>
-              <div class="sr"><span class="sk">⚠️ 주의</span><span class="sv">연 <b>180일</b> 한도 · 할부금 별도 청구</span></div>
+              <div class="sr"><span class="sk warn">⚠️ 주의</span><span class="sv">연 <b>180일</b> 한도 · 할부금 별도 청구</span></div>
             </div>
           </div>
 
@@ -2787,7 +2805,7 @@
             <div class="spec">
               <div class="sr"><span class="sk">💰 요금</span><span class="sv"><b>0원</b></span></div>
               <div class="sr"><span class="sk">📩 인증</span><span class="sv"><b>❌ 불가</b> · 번호 삭제</span></div>
-              <div class="sr"><span class="sk">⚠️ 주의</span><span class="sv">남겨둘 계정 있으면 <b>비추</b></span></div>
+              <div class="sr"><span class="sk warn">⚠️ 주의</span><span class="sv">남겨둘 계정 있으면 <b>비추</b></span></div>
             </div>
           </div>
         </div>
@@ -2816,7 +2834,7 @@
             <span class="pc-badge">일본 계좌 없이</span>
           </div>
           <div class="pc-block">
-            <h4>트래블월렛 · 트래블로그 <span class="pg">추천</span></h4>
+            <h4>트래블월렛 · 트래블로그 <span class="pg rec">추천</span></h4>
             <p>엔화를 미리 충전해 두고 <b>카드로 결제·ATM 인출</b>. 발급과 충전이 앱에서 되고, 일본 도착 첫날부터 쓸 수 있어요.</p>
             <ul class="pc-ul">
               <li>첫 달 생활비와 집 초기비용 일부를 여기로 옮겨두면 마음이 편해요.</li>
@@ -3108,7 +3126,7 @@
           <div class="pc-top">
             <span class="pc-name">유초은행</span>
             <span class="pc-ja">ゆうちょ銀行</span>
-            <span class="pc-badge">추천 · 입국 직후</span>
+            <span class="pc-badge rec">추천 · 입국 직후</span>
           </div>
           <ul class="pc-ul">
             <li>입국 직후에도 개설 상담이 되는 <b>가장 문이 넓은 곳</b>. 전국 우체국·ATM이에요.</li>
