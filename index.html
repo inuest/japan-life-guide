@@ -307,6 +307,12 @@
   }
   .note.danger{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger-text)}
   .note b{font-weight:800}
+  /* 메모 카드 — 제목 + 짧은 줄 */
+  .note .n-h{margin:0;font-size:13px;font-weight:700;line-height:1.48;letter-spacing:-0.005em;word-break:keep-all}
+  .note .n-h b{font-weight:800}
+  .note .n-ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+  .note .n-ul > li{position:relative;padding-left:10px;font-size:12.8px;line-height:1.55;word-break:keep-all}
+  .note .n-ul > li::before{content:"";position:absolute;left:1px;top:.64em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
 
   /* 허가를 안 받고 입국했을 때의 결과 안내 */
   .warn-card{
@@ -883,6 +889,14 @@
   .pc-ul li{font-size:13px;line-height:1.55;color:var(--muted);padding-left:12px;position:relative;word-break:keep-all}
   .pc-ul li::before{content:"·";position:absolute;left:3px;top:0;font-weight:900;color:var(--accent)}
   .pc-ul li b{color:var(--text);font-weight:700}
+  /* 은행 외 간편결제 섹션 */
+  .pay-sec{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+  .pay-sec h3{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.4;margin:0;word-break:keep-all}
+  .pay-lead{font-size:12.5px;line-height:1.6;color:var(--muted);margin:5px 0 11px;word-break:keep-all}
+  .pay-lead b{color:var(--text);font-weight:750}
+  .pay-tip{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:2px 0 0;font-size:12px;line-height:1.55;color:var(--text);word-break:keep-all}
+  .pay-tip b{color:var(--accent-2);font-weight:800}
+  @media (prefers-color-scheme: dark){.pay-tip b{color:var(--accent)}}
   .pg{display:inline-block;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:6px;padding:1px 5px;white-space:nowrap}
   .pg.dim{color:var(--muted);background:var(--surface);border-color:var(--line)}
   .pg.rec{color:var(--rec-solid-text);background:var(--rec-solid);border-color:var(--rec-solid);font-weight:850}
@@ -1015,6 +1029,11 @@
   .dv-steps > li::before{counter-increment:dvs;content:counter(dvs);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink-text);background:var(--ink);border:1px solid var(--ink)}
   @media (prefers-color-scheme: dark){.dv-steps > li::before{color:var(--accent)}}
   .dv-steps > li b{color:var(--text);font-weight:750}
+  /* 단계 안의 짧은 줄 (주소 등록) */
+  .dv-sub{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:3px}
+  .dv-sub > li{position:relative;padding-left:11px;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .dv-sub > li::before{content:"";position:absolute;left:2px;top:.64em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+  .dv-sub > li b{color:var(--text);font-weight:800}
 
   .dv-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .dv-checks li{font-size:12.5px;line-height:1.55;color:var(--text);padding-left:18px;position:relative;word-break:keep-all}
@@ -1024,6 +1043,19 @@
   .prep-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
   .prep-chips span{font-size:12.5px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
   .prep-chips.big span{font-size:13px;padding:6px 10px;background:var(--surface-2)}
+
+  /* 준비물 — 필수 3가지 카드 */
+  .req-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:0 0 9px}
+  .req-h{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--accent-2);margin:0 0 8px}
+  @media (prefers-color-scheme: dark){.req-h{color:var(--accent)}}
+  .req-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:rq}
+  .req-list > li{position:relative;padding-left:29px;word-break:keep-all}
+  .req-list > li::before{counter-increment:rq;content:counter(rq);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--accent-soft);color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent) 30%, transparent)}
+  @media (prefers-color-scheme: dark){.req-list > li::before{color:var(--accent)}}
+  .req-b{font-size:13px;font-weight:800;line-height:1.45;color:var(--text)}
+  .req-s{display:block;font-size:11.5px;font-weight:500;line-height:1.5;color:var(--muted);margin-top:1px}
+  .req-etc{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 14px;word-break:keep-all}
+  .req-etc b{color:var(--text);font-weight:800}
 
   /* 재류카드 즉시 발급 공항 — 지역별 정리 */
   .air-codes{display:flex;flex-direction:column;gap:9px;margin:13px 0 0}
@@ -1046,8 +1078,12 @@
   .jp-say{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);border-radius:14px;padding:12px 13px;margin:14px 0}
   .jp-t{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--accent-2);margin:0 0 7px}
   @media (prefers-color-scheme: dark){.jp-t{color:var(--accent)}}
-  .jp-line{font-size:13px;font-weight:650;line-height:1.6;color:var(--text);margin:0 0 4px;word-break:keep-all}
-  .jp-line:last-child{margin-bottom:0}
+  .jp-item{margin:0 0 10px}
+  .jp-item:last-child{margin-bottom:0}
+  .jp-line{font-size:13.5px;font-weight:650;line-height:2.1;color:var(--text);margin:0;word-break:keep-all}
+  .jp-line ruby{ruby-position:over}
+  .jp-line rt{font-size:.42em;font-weight:600;line-height:1.1;color:var(--muted);letter-spacing:-.02em}
+  .jp-ko{font-size:12px;font-weight:500;line-height:1.5;color:var(--muted);margin:2px 0 0;word-break:keep-all}
 
   .cta-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-family:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(45,157,120,.24);margin:16px 0 2px;letter-spacing:-0.01em}
   .cta-btn:active{transform:scale(.99)}
@@ -3204,32 +3240,100 @@
       <!-- ---------- ① 주소 등록 ---------- -->
       <div class="p1view" id="v-address" hidden>
         <h2 class="dv-h">① 주소 등록 · 전입신고</h2>
-        <p class="dv-lead">주소를 정한 날부터 <b>14일 이내</b>에 시청·구청에서 전입신고를 해요. 재류카드 뒷면에 주소가 인쇄되면, 그때부터 폰도 계좌도 열려요.</p>
+        <p class="dv-lead">주소를 정한 날부터 <b>14일 이내</b>, 시청·구청에서 전입신고.<br>재류카드 뒷면에 주소가 찍히면 그때부터 <b>폰·계좌</b>가 열려요.</p>
 
         <ol class="dv-steps">
-          <li><b>창구 찾기</b> — 시청·구청의 <b>転入届</b> 창구(住民課·市民課). 운영 시간은 지자체마다 다르고, 특히 3월 중순~말처럼 이사가 많은 시기에는 평일뿐 아니라 주말(토·일)에도 임시 개청하는 경우가 있어요. 방문 전 각 구청·시청 홈페이지에서 운영 시간을 꼭 확인하세요.</li>
-          <li><b>준비물</b> — 재류카드(공항에서 못 받았으면 여권). 건강보험·연금 신청에 쓸 여권과 학생증(재학증명서)도 챙기면 좋아요. 신고서는 창구에 있어요.</li>
-          <li><b>신고서 작성</b> — 새 주소·이름·생년월일·전 주소. 일본어 주소는 계약서·안내문에 적힌 표기 그대로 옮겨 적어요.</li>
-          <li><b>재류카드 뒷면에 주소 기재</b> — 창구에서 바로 찍어줘요. 이게 끝나야 폰·계좌가 열려요. (카드를 못 받았으면 이 단계는 없어요 — 주소가 인쇄된 카드가 우편으로 와요.)</li>
-          <li><b>같이 신청</b> — 国民健康保険(국민건강보험), 国民年金 学生納付特例(국민연금 학생납부특례). 마이넘버카드 신청도 이때 창구에서 같이 물어봐요 — 통지서는 보통 2~3주 뒤 우편으로 와요.</li>
+          <li><b>창구 찾기</b> — 시청·구청의 <b>転入届</b> 창구(住民課·市民課)
+            <ul class="dv-sub">
+              <li>운영 시간은 지자체마다 달라요 → <b>구청·시청 홈페이지</b>에서 확인</li>
+              <li><b>3월 이사철</b>(중순~말)엔 주말(토·일) <b>임시 개청</b>하는 곳도 있어요</li>
+            </ul>
+          </li>
+          <li><b>준비물</b> — <b>재류카드</b> (공항에서 못 받았으면 <b>여권</b>)
+            <ul class="dv-sub">
+              <li>건강보험·연금 신청에 쓸 <b>여권</b>과 <b>학생증(재학증명서)</b>도 챙기기</li>
+              <li>신고서는 창구에 있어요</li>
+            </ul>
+          </li>
+          <li><b>신고서 작성</b> — 새 주소·이름·생년월일·전 주소
+            <ul class="dv-sub">
+              <li>일본어 주소는 계약서·안내문에 적힌 표기 그대로</li>
+            </ul>
+          </li>
+          <li><b>재류카드 뒷면에 주소 기재</b> — 창구에서 바로
+            <ul class="dv-sub">
+              <li>이게 끝나야 폰·계좌가 열려요</li>
+              <li>카드를 못 받았으면 이 단계는 없어요 → 주소가 찍힌 카드가 우편으로</li>
+            </ul>
+          </li>
+          <li><b>같이 신청</b> — <b>국민건강보험</b> · <b>국민연금 학생납부특례</b>
+            <ul class="dv-sub">
+              <li><b>마이넘버카드</b>도 이때 창구에서 같이 물어보기</li>
+              <li>통지서는 보통 <b>2~3주</b> 뒤 우편으로</li>
+            </ul>
+          </li>
         </ol>
 
-        <div class="note"><b>国民健康保険(국민건강보험) — 3개월 이상 체류하면 의무 가입.</b> 가입하면 병원·약국 진료비 본인 부담이 <b>30%</b>로 줄어요. 유학생은 일본에서 전년도 소득이 없어 <b>보험료 감면(減額)</b> 대상인 경우가 많은데, 감면을 신청하지 않으면 월 수천~만 엔대가 청구될 수 있어요. 창구에서 감면 신청을 꼭 확인하세요.</div>
+        <div class="note">
+          <p class="n-h"><b>国民健康保険</b> 국민건강보험 — <b>3개월 이상</b> 체류하면 의무 가입</p>
+          <ul class="n-ul">
+            <li>병원·약국 진료비 본인 부담 <b>30%</b></li>
+            <li>유학생은 전년도 소득이 없어 <b>보험료 감면(減額)</b> 대상이 많아요</li>
+            <li>감면을 신청하지 않으면 월 수천~만 엔대 청구 → 창구에서 <b>감면 신청 꼭 확인</b></li>
+          </ul>
+        </div>
 
-        <div class="note"><b>国民年金(국민연금) — 주소를 둔 만 20세 이상이면 유학생도 가입 대상.</b> 그대로 두면 매달 약 <b>1.7만 엔</b>대 납부 고지서가 와요. 창구에서 <b>「学生納付特例(학생납부특례)」</b>를 신청해 재학 중 납부를 유예하세요. 학생증·재학증명서가 필요할 수 있고, 전입신고 당일 바로 안 되면 추후 우편·창구로 신청해도 돼요.</div>
+        <div class="note">
+          <p class="n-h"><b>国民年金</b> 국민연금 — 주소를 둔 <b>만 20세 이상</b>이면 유학생도 가입 대상</p>
+          <ul class="n-ul">
+            <li>그대로 두면 매달 약 <b>1.7만 엔</b>대 납부 고지서가 와요</li>
+            <li>창구에서 <b>「学生納付特例(학생납부특례)」</b> 신청 → 재학 중 <b>납부 유예</b></li>
+            <li><b>학생증·재학증명서</b>가 필요할 수 있어요 · 당일 안 되면 추후 우편·창구 신청도 OK</li>
+          </ul>
+        </div>
 
         <div class="jp-say">
           <p class="jp-t">창구에서 이렇게 말해요</p>
-          <p class="jp-line">「転入届をお願いします。留学生です。」</p>
-          <p class="jp-line">「国民健康保険の加入も一緒にできますか。」</p>
-          <p class="jp-line">「保険料の減額はありますか。」</p>
-          <p class="jp-line">「国民年金の学生納付特例を申請したいです。」</p>
-          <p class="jp-line">「在留カードは後日交付です。」</p>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>転入届<rt>てんにゅうとどけ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。<ruby>留学生<rt>りゅうがくせい</rt></ruby>です。</p>
+            <p class="jp-ko">전입신고를 부탁합니다. 유학생입니다.</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>国民健康保険<rt>こくみんけんこうほけん</rt></ruby>の<ruby>加入<rt>かにゅう</rt></ruby>も<ruby>一緒<rt>いっしょ</rt></ruby>にできますか。</p>
+            <p class="jp-ko">국민건강보험 가입도 같이 할 수 있나요?</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>保険料<rt>ほけんりょう</rt></ruby>の<ruby>減額<rt>げんがく</rt></ruby>はありますか。</p>
+            <p class="jp-ko">보험료 감액이 있나요?</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>国民年金<rt>こくみんねんきん</rt></ruby>の<ruby>学生納付特例<rt>がくせいのうふとくれい</rt></ruby>を<ruby>申請<rt>しんせい</rt></ruby>したいです。</p>
+            <p class="jp-ko">국민연금 학생납부특례를 신청하고 싶습니다.</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>在留<rt>ざいりゅう</rt></ruby>カードは<ruby>後日交付<rt>ごじつこうふ</rt></ruby>です。</p>
+            <p class="jp-ko">재류카드는 나중에 발급됩니다.</p>
+          </div>
         </div>
 
-        <div class="note danger">14일을 넘기면 과태료 대상이 될 수 있어요(최대 20만 엔). 이사로 주소가 바뀔 때도 14일 이내예요.</div>
-        <div class="note"><b>공항에서 카드를 못 받았다면(「在留カード後日交付」).</b> 창구에는 재류카드 대신 <b>여권</b>을 내고, 같이 <b>住民票の写し</b>를 떼 두세요 — 카드가 오기 전 은행·휴대폰에서 필요해요. 주소가 인쇄된 카드는 보통 1~2주 뒤 신고한 주소로 簡易書留 우편으로 와요.</div>
-        <p class="fine">「재류카드 뒷면 주소」가 폰·계좌의 열쇠예요. 이 단계를 건너뛰면 어디서도 막혀요.</p>
+        <div class="note">
+          <p class="n-h"><b>「在留カード後日交付」</b> — 공항에서 카드를 못 받았다면</p>
+          <ul class="n-ul">
+            <li>창구에는 재류카드 대신 <b>여권</b>을 내요</li>
+            <li><b>주민표(住民票)</b>도 같이 떼 두세요 — 카드가 오기 전 은행·휴대폰에 필요</li>
+            <li>카드는 보통 <b>1~2주</b> 뒤 신고한 주소로 <b>簡易書留</b> 우편 도착</li>
+          </ul>
+        </div>
+
+        <div class="note danger">
+          <p class="n-h">기한 — <b>14일</b>을 넘기면 과태료</p>
+          <ul class="n-ul">
+            <li>최대 <b>20만 엔</b> 과태료 대상이 될 수 있어요</li>
+            <li>이사로 주소가 바뀔 때도 <b>14일 이내</b></li>
+          </ul>
+        </div>
+
+        <p class="fine">폰·계좌의 열쇠는 <b>재류카드 뒷면 주소</b>. 이 단계를 건너뛰면 어디서도 막혀요.</p>
       </div>
 
       <!-- ---------- 🏦 은행 한눈에 ---------- -->
@@ -3279,6 +3383,53 @@
         <div class="note"><b>먼저 확인할 것.</b> 학교에 <b>「계좌 개설 지원」</b>이 있는지 물어보세요. 제휴 창구가 있으면 제일 빨라요.</div>
         <p class="fine">2026-12 확인 · 각 은행 공식 안내(유초 · 미쓰비시UFJ · 미즈호) 기준. 심사 결과는 개인별로 달라요.</p>
 
+        <div class="pay-sec">
+          <h3>은행 계좌 없이 — PayPay · 楽天ペイ</h3>
+          <p class="pay-lead">계좌가 열리기 전 첫 달, 편의점·식당은 이 두 앱으로 거의 다 돼요. 둘 다 <b>ATM 현금 충전</b>이 돼요.</p>
+
+          <div class="pick-card">
+            <div class="pc-top">
+              <span class="pc-name">페이페이</span>
+              <span class="pc-ja">PayPay</span>
+              <span class="pc-badge rec">가장 먼저 깔기</span>
+            </div>
+            <p class="pc-sub">편의점·식당·약국·자판기·택시까지. 일본인 친구와 <b>더치페이</b>도 이 앱으로 해요.</p>
+            <ul class="pc-ul">
+              <li><b>가입</b> 일본 휴대폰 번호로 SMS 인증 — 해외 번호로는 안 돼요</li>
+              <li><b>충전</b> 은행 계좌 연결, 또는 <b>세븐은행·로손은행 ATM</b> 현금 (카드 없이 가능)</li>
+              <li><b>본인확인(eKYC)</b> 하면 계좌 충전·현금 출금·<b>송금</b>까지 열려요</li>
+              <li>본인확인 없이도 ATM 충전만으로 매장 결제는 돼요</li>
+            </ul>
+          </div>
+
+          <div class="pick-card">
+            <div class="pc-top">
+              <span class="pc-name">라쿠텐페이</span>
+              <span class="pc-ja">楽天ペイ</span>
+              <span class="pc-badge">포인트 적립</span>
+            </div>
+            <p class="pc-sub">편의점·드럭스토어·외식 체인에서 <b>楽天ポイント</b>가 쌓이고, 모은 포인트를 결제에 바로 써요.</p>
+            <ul class="pc-ul">
+              <li><b>적립</b> 楽天캐시 결제 <b>최대 1.5%</b> · 楽天카드 <b>1%</b> (다른 카드는 0%)</li>
+              <li><b>충전</b> 세븐은행·로손은행 ATM 현금, 은행 계좌, 楽天카드</li>
+              <li><b>쓰는 곳</b> 편의점·드럭스토어·외식·楽天市場, 세금·공과금 <b>청구서 결제</b>까지</li>
+              <li>楽天모바일·楽天카드와 함께 쓰면 楽天市場 포인트가 더 붙어요</li>
+            </ul>
+          </div>
+
+          <div class="note">
+            <p class="n-h"><b>PayPay 본인확인</b> — 새로 발급받은 재류카드는 아직 안 돼요</p>
+            <ul class="n-ul">
+              <li>2026-12 기준, 재류카드는 <b>2026년 6월 14일 이전 발급분</b>만 인정</li>
+              <li>새로 받았다면 <b>마이넘버카드</b>로 신청하세요 (여권·건강보험증 불가)</li>
+              <li>재류카드로 하려면 유효기간이 <b>90일 이상</b> 남아야 해요</li>
+            </ul>
+          </div>
+
+          <p class="pay-tip"><b>순서</b> — 폰 개통 → PayPay 가입 → 주소 등록되면 은행 계좌 연결. ATM 충전이 되니 계좌는 나중에 붙여도 돼요.</p>
+          <p class="fine">2026-12 확인 · PayPay · 楽天ペイ 공식 안내 기준. 한도·캠페인은 수시로 바뀌어요.</p>
+        </div>
+
         <button class="cta-btn" type="button" data-p1="banks-step">결정하셨다면? → 만드는 과정 자세히 <span aria-hidden="true">›</span></button>
       </div>
 
@@ -3287,9 +3438,15 @@
         <h2 class="dv-h">계좌 만드는 과정 · 준비물</h2>
         <p class="dv-lead">서류를 한 번에 들고 가면 30분이면 끝나요. 빠진 게 있으면 그날은 못 만들어요.</p>
 
-        <div class="prep-chips big">
-          <span>재류카드 (뒷면 주소)</span><span>여권</span><span>학생증 · 재적증명서</span><span>일본 전화번호</span><span>도장 (샤치하타 불가) 또는 서명</span><span>마이넘버 통지서</span>
+        <div class="req-card">
+          <p class="req-h">필수 3가지</p>
+          <ol class="req-list">
+            <li><b class="req-b">뒷면에 주소가 적힌 재류카드</b><span class="req-s">전입신고를 마친 카드</span></li>
+            <li><b class="req-b">일본 전화번호</b><span class="req-s">개통된 번호</span></li>
+            <li><b class="req-b">도장(印鑑)</b><span class="req-s">서명으로 되는 곳도 있지만, 지점·은행에 따라 도장이 필요해요</span></li>
+          </ol>
         </div>
+        <p class="req-etc"><b>기타</b> — 학생증(재학증명서)·여권·마이넘버 통지서 등을 추가로 요구하는 곳이 있어요. 방문 전 <b>해당 은행 홈페이지</b>에서 필요 서류를 꼭 확인하세요.</p>
 
         <ol class="dv-steps">
           <li><b>지점 고르기</b> — 집이나 학교에서 가까운 우체국·은행. 메이저는 웹에서 방문 예약을 먼저 해요.</li>
