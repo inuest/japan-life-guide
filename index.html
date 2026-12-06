@@ -1015,6 +1015,14 @@
   .prep-chips span{font-size:12.5px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
   .prep-chips.big span{font-size:13px;padding:6px 10px;background:var(--surface-2)}
 
+  /* 재류카드 후일교부 안내 */
+  .zc{margin:13px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+  .zc-h{display:flex;align-items:flex-start;gap:7px;margin:0;padding:11px 13px 10px;font-size:13.5px;font-weight:800;line-height:1.42;color:var(--text);background:var(--surface-2);border-bottom:1px solid var(--line);word-break:keep-all}
+  .zc-h .ic{flex:none;font-size:14px;line-height:1.35}
+  .zc .mini-steps{margin:12px 13px 0}
+  .zc-warn{margin:11px 13px 13px;padding:8px 10px;border-radius:9px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:12.5px;line-height:1.55;color:var(--warn-text);word-break:keep-all}
+  .zc-warn b{font-weight:800}
+
   .jp-say{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);border-radius:14px;padding:12px 13px;margin:14px 0}
   .jp-t{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:var(--accent-2);margin:0 0 7px}
   @media (prefers-color-scheme: dark){.jp-t{color:var(--accent)}}
@@ -2076,17 +2084,27 @@
             <button class="prep-head" type="button" data-fold aria-expanded="false" aria-controls="airCardBody">
               <span class="prep-ico" aria-hidden="true">🪪</span>
               <span class="prep-tb">
-                <span class="prep-t">재류카드, 공항에서 바로 받는 곳</span>
-                <span class="prep-s">주요 공항은 입국심사에서 즉시 발급</span>
+                <span class="prep-t">재류카드, 공항에서 받는 곳</span>
+                <span class="prep-s">주요 10곳 즉시 발급 · 그 외는 우편으로</span>
               </span>
               <span class="prep-go" aria-hidden="true">›</span>
             </button>
             <div class="prep-body" id="airCardBody">
-              <p class="pb-lead">아래 공항은 <b>입국심사에서 재류카드를 바로</b> 받아요. 심사관이 카드를 건네면 그 자리에서 뒷면 허가 기재까지 확인하세요.</p>
+              <p class="pb-lead">아래 10곳은 <b>입국심사에서 재류카드를 바로</b> 받아요. 심사관이 카드를 건네면 그 자리에서 뒷면 허가 기재까지 확인하세요.</p>
               <div class="prep-chips big">
                 <span>新千歳</span><span>仙台</span><span>成田</span><span>羽田</span><span>中部</span><span>関西</span><span>神戸</span><span>広島</span><span>福岡</span><span>那覇</span>
               </div>
-              <p class="fine">그 외 공항은 여권에 「後日郵送」 표시가 되고, 주소 등록 뒤 등기 우편으로 와요. 이 경우에도 자격외활동 허가는 여권과 함께 처리되니 심사관에게 꼭 물어보세요.</p>
+              <p class="fine">이 10곳이 아닌 공항·항구로 들어오면 그 자리에서 카드를 못 받아요. 그때는 아래 순서대로 하면 돼요.</p>
+
+              <div class="zc">
+                <p class="zc-h"><span class="ic" aria-hidden="true">🪪</span>공항에서 못 받았을 때 — 「在留カード後日交付」</p>
+                <ol class="mini-steps">
+                  <li><b>여권 도장 확인</b> 상륙허가 도장 옆에 「在留カード後日交付」(추후 교부)라고 찍혀요. 주소 등록도 이 여권으로 하니, 카드가 올 때까지 여권을 잘 챙기세요.</li>
+                  <li><b>주소를 정한 날부터 14일 이내, 市役所·区役所에서 전입신고</b> 재류카드 대신 <b>여권</b>을 들고 가면 돼요. 창구에서 「在留カードは後日交付です」라고 말하고, 같이 <b>住民票の写し</b>도 떼 두세요 — 카드가 오기 전 은행·휴대폰에 쓸 수 있어요.</li>
+                  <li><b>신고한 주소로 카드 도착</b> 출입국재류관리청(出入国在留管理局)이 주소가 인쇄된 카드를 <b>簡易書留(간이등기)</b>로 보내줘요. 보통 1~2주, 수수료는 없어요.</li>
+                </ol>
+                <p class="zc-warn">알바할 예정이라면 — 카드를 못 받는 공항에서 자격외활동 허가를 같이 받을 수 있는지 심사관에게 물어보세요. 못 받았다면 주소 등록 뒤 관할 출입국재류관리청에 신청이고, <b>2주~2개월 걸리며 허가 전엔 알바 금지</b>예요.</p>
+              </div>
             </div>
           </div>
 
@@ -2160,7 +2178,7 @@
           <span class="st-when">STEP 1 · 입국 당일, 공항</span>
           <h3 class="st-title">재류카드 받고, 알바 허가까지 그 자리에서</h3>
           <ul class="st-items">
-            <li><b>在留カード(재류카드) 받기</b><small>新千歳·仙台·成田·羽田·中部·関西·神戸·広島·福岡·那覇 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「추후 우송」 표시 → 주소 등록 후 우편으로 와요.</small></li>
+            <li><b>在留カード(재류카드) 받기</b><small>新千歳·仙台·成田·羽田·中部·関西·神戸·広島·福岡·那覇 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
             <li><b>資格外活動許可申請書(자격외활동 허가 신청서)를 여권에 끼워 같이 내기</b><small>공항용 양식이 따로 있어요. 재류카드 뒷면에 「許可：原則週28時間以内」이 찍히면 끝. 수수료 없음 · 즉시.</small></li>
             <li><b>임시 유심·eSIM / 와이파이</b> 챙기기<small>집 주소가 정해지기 전에도 데이터는 필요해요.</small></li>
           </ul>
@@ -2172,7 +2190,7 @@
           <span class="st-when">STEP 2 · 입국 후 14일 이내</span>
           <h3 class="st-title">市役所·区役所(시청·구청)에서 전입신고, 그리고 건강보험</h3>
           <ul class="st-items">
-            <li><b>転入届(전입신고)</b><small>주소를 정한 날부터 <b>14일 이내</b>, 재류카드를 들고 창구로. 재류카드 뒷면에 주소가 인쇄돼요.</small></li>
+            <li><b>転入届(전입신고)</b><small>주소를 정한 날부터 <b>14일 이내</b>, 재류카드를 들고 창구로. 재류카드 뒷면에 주소가 인쇄돼요. 공항에서 카드를 못 받았으면 재류카드 대신 여권을 들고 가면 되고, 주소가 인쇄된 카드는 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
             <li><b>国民健康保険(국민건강보험) 가입</b><small>같은 창구에서. 유학생은 보험료 감면 대상인 경우가 많아요 — 「学生ですが、保険料の減額はありますか？」</small></li>
             <li><b>国民年金 学生納付特例(국민연금 학생납부특례)</b> 신청<small>20세 이상이면 대상이에요. 안 하면 납부 안내가 와요.</small></li>
             <li><b>마이넘버 통지서·마이넘버카드 신청은 주소 등록할 때 같이 문의하기</b><small>보통 2~3주 뒤 우편으로 통지서가 오지만, 말하지 않으면 따로 안내해 주지 않는 곳도 있어요. 마이넘버카드가 있으면 여러모로 편하니, 필요한 분은 전입신고할 때 창구에서 같이 물어보고 신청해 보세요.</small></li>
@@ -3109,7 +3127,7 @@
 
         <ol class="dv-steps">
           <li><b>창구 찾기</b> — 시청·구청의 <b>転入届</b> 창구(住民課·市民課). 평일 9:00~17:00이에요.</li>
-          <li><b>준비물</b> — 재류카드, 여권(요구될 때), 집 계약서(주소 확인용). 신고서는 창구에 있어요.</li>
+          <li><b>준비물</b> — 재류카드(공항에서 못 받았으면 여권), 집 계약서(주소 확인용). 신고서는 창구에 있어요.</li>
           <li><b>신고서 작성</b> — 새 주소·이름·생년월일·전 주소. 일본어 주소는 계약서에 적힌 그대로 옮겨 적어요.</li>
           <li><b>재류카드 뒷면에 주소 기재</b> — 창구에서 바로 찍어줘요. 이게 끝나야 폰·계좌가 열려요.</li>
           <li><b>같이 신청</b> — 国民健康保険(학생 감면), 国民年金 学生納付特例(국민연금 학생납부특례). 마이넘버카드 신청도 이때 창구에서 같이 물어봐요 — 통지서는 보통 2~3주 뒤 우편으로 와요.</li>
@@ -3120,9 +3138,11 @@
           <p class="jp-line">「転入届をお願いします。留学生です。」</p>
           <p class="jp-line">「国民健康保険の加入も一緒にできますか。」</p>
           <p class="jp-line">「保険料の減額はありますか。」</p>
+          <p class="jp-line">「在留カードは後日交付です。」</p>
         </div>
 
         <div class="note danger">14일을 넘기면 과태료 대상이 될 수 있어요(최대 20만 엔). 이사로 주소가 바뀔 때도 14일 이내예요.</div>
+        <div class="note"><b>공항에서 카드를 못 받았다면(「在留カード後日交付」).</b> 창구에는 재류카드 대신 <b>여권</b>을 내고, 같이 <b>住民票の写し</b>를 떼 두세요 — 카드가 오기 전 은행·휴대폰에서 필요해요. 주소가 인쇄된 카드는 보통 1~2주 뒤 신고한 주소로 簡易書留 우편으로 와요.</div>
         <p class="fine">「재류카드 뒷면 주소」가 폰·계좌의 열쇠예요. 이 단계를 건너뛰면 어디서도 막혀요.</p>
       </div>
 
@@ -5822,8 +5842,8 @@
     qAdd('💼', '입국', '자격외활동허가 (알바 28시간)', '공항 입국심사에서 신청서 내고 바로 받기',
       '자격외활동 資格外活動 알바 아르바이트 28시간 주28시간 신청서 공항 입국심사 재류카드 뒷면',
       function(){ showTab('p1'); setStage('1', true); });
-    qAdd('🪪', '입국', '재류카드 공항에서 즉시 발급', '成田·羽田·関西 등 주요 공항',
-      '재류카드 在留カード 공항 즉시 발급 나리타 하네다 간사이 주소 등록 우편 後日郵送',
+    qAdd('🪪', '입국', '재류카드 공항 즉시 발급', '주요 10곳 즉시 발급 · 못 받으면 전입신고 후 우편',
+      '재류카드 在留カード 공항 즉시 발급 나리타 하네다 간사이 주소 등록 우편 後日交付 후일교부 簡易書留 전입신고',
       function(){ showTab('p1'); setStage('2', true); });
     qAdd('📶', '입국', '공항 유심·eSIM · 첫날 교통·현금', '도착층 통신 카운터 · 교통카드 · ATM',
       '유심 eSIM 공항 개통 데이터 교통카드 스이카 Suica ICOCA 현금 ATM 리무진 버스 듀얼SIM',
