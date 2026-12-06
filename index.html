@@ -431,7 +431,7 @@
   .flow-wrap h2{font-size:15px;margin:0 0 3px;font-weight:700;letter-spacing:-0.02em}
   .flow-wrap h2 .em{font-size:17px;margin-right:6px}
   .flow-wrap .sub{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55}
-  .flow-rule{font-size:13.5px;font-weight:650;line-height:1.55;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin:12px 0 16px}
+  .flow-rule{font-size:13.5px;font-weight:650;line-height:1.55;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin:12px 0 16px;word-break:keep-all}
   @media (prefers-color-scheme: dark){.flow-rule{color:var(--text)}}
   .flow-rule b{font-weight:800}
   .flow{list-style:none;margin:0;padding:0}
@@ -1033,6 +1033,7 @@
   .air-set{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
   .air-set > span{font-size:12.5px;font-weight:700;line-height:1.3;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;white-space:nowrap}
   .air-set em{font-style:normal;font-weight:600;font-size:11px;color:var(--muted);margin-left:2px}
+  .an{white-space:nowrap}
 
   /* 재류카드 후일교부 안내 */
   .zc{margin:13px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
@@ -1966,7 +1967,7 @@
         <button class="stage-btn" type="button" role="tab" id="stBtn3" data-stage="3" aria-selected="false" aria-controls="stPanel3" tabindex="-1">
           <span class="sb-n" aria-hidden="true">3</span>
           <span class="sb-t">일본 3대장 처리</span>
-          <span class="sb-s">폰 · 주소 · 통장</span>
+          <span class="sb-s">주소 · 폰 · 통장</span>
         </button>
       </div>
       <p class="stage-hint" id="stageHint">👇 단계를 누르면 그때 할 일만 모아서 보여드려요</p>
@@ -2180,22 +2181,22 @@
         </div>
         <p class="p1sec-sub">주소 등록이 먼저, 그다음 폰·통장. 순서를 바꾸면 막혀요.</p>
 
-        <div class="flow-rule">🔑 <span><b>순서 — ② 주소 등록 → ① 폰 · ③ 통장.</b> 재류카드 뒷면에 주소가 올라가기 전엔 본인 명의 번호도, 계좌도 만들 수 없어요.</span></div>
+        <div class="flow-rule">🔑 <span><b>순서 — ① 주소 등록 → ② 폰 · ③ 통장.</b> 재류카드 뒷면에 주소가 올라가기 전엔 본인 명의 번호도, 계좌도 만들 수 없어요.</span></div>
 
         <div class="triple">
-          <button class="three-card" type="button" data-p1="carriers">
+          <button class="three-card" type="button" data-p1="address">
             <span class="tc-num" aria-hidden="true">①</span>
-            <span class="tc-tb"><b>폰 번호 만들기</b><small>라쿠텐 · povo · LINEMO 비교 → 개통 과정</small></span>
+            <span class="tc-tb"><b>주소 등록</b><small>시청·구청 전입신고 · 14일 이내 → 5단계</small></span>
             <span class="tc-go" aria-hidden="true">›</span>
           </button>
-          <button class="three-card" type="button" data-p1="address">
+          <button class="three-card" type="button" data-p1="carriers">
             <span class="tc-num" aria-hidden="true">②</span>
-            <span class="tc-tb"><b>주소 등록</b><small>시청·구청 전입신고 · 14일 이내 → 5단계</small></span>
+            <span class="tc-tb"><b>폰 번호 만들기</b><small>라쿠텐 · povo · LINEMO 비교 → 개통 과정</small></span>
             <span class="tc-go" aria-hidden="true">›</span>
           </button>
           <button class="three-card" type="button" data-p1="banks">
             <span class="tc-num" aria-hidden="true">③</span>
-            <span class="tc-tb"><b>통장 개설</b><small>유초 · 미쓰비시UFJ · 미즈호 비교 → 계좌 만들기</small></span>
+            <span class="tc-tb"><b>통장 계좌 만들기</b><small>유초 · 미쓰비시UFJ · 미즈호 비교 → 통장 계좌 만들기</small></span>
             <span class="tc-go" aria-hidden="true">›</span>
           </button>
         </div>
@@ -2216,7 +2217,7 @@
           <span class="st-when">STEP 1 · 입국 당일, 공항</span>
           <h3 class="st-title">재류카드 받고, 알바 허가까지 그 자리에서</h3>
           <ul class="st-items">
-            <li><b>在留カード(재류카드) 받기</b><small>나리타(成田)·하네다(羽田)·간사이(関西)·고베(神戸)·주부(中部)·히로시마(広島)·후쿠오카(福岡)·신치토세(新千歳)·센다이(仙台)·나하(那覇) 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
+            <li><b>在留カード(재류카드) 받기</b><small><span class="an">나리타(成田)</span>·<span class="an">하네다(羽田)</span>·<span class="an">간사이(関西)</span>·<span class="an">고베(神戸)</span>·<span class="an">주부(中部)</span>·<span class="an">히로시마(広島)</span>·<span class="an">후쿠오카(福岡)</span>·<span class="an">신치토세(新千歳)</span>·<span class="an">센다이(仙台)</span>·<span class="an">나하(那覇)</span> 공항은 입국심사에서 바로 나와요. 그 외 공항은 여권에 「在留カード後日交付」 표시 → 14일 이내 전입신고 후 신고한 주소로 우편(簡易書留)으로 와요.</small></li>
             <li><b>資格外活動許可申請書(자격외활동 허가 신청서)를 여권에 끼워 같이 내기</b><small>공항용 양식이 따로 있어요 — <a class="st-link" href="https://www.moj.go.jp/isa/applications/procedures/16-8.html" target="_blank" rel="noopener noreferrer">공식 양식 내려받기 ↗</a>. 재류카드 뒷면에 「許可：原則週28時間以内」이 찍히면 끝. 수수료 없음 · 즉시.</small></li>
             <li><b>임시 유심·eSIM / 와이파이</b> 챙기기<small>집 주소가 정해지기 전에도 데이터는 필요해요.</small></li>
           </ul>
@@ -3158,9 +3159,9 @@
         <p class="fine">재류카드에 주소가 없거나 결제 카드가 해외 발행이면 온라인 개통(eKYC)에서 막혀요. 그래서 「임시 개통 → 갈아타기」 순서가 편해요.</p>
       </div>
 
-      <!-- ---------- ② 주소 등록 ---------- -->
+      <!-- ---------- ① 주소 등록 ---------- -->
       <div class="p1view" id="v-address" hidden>
-        <h2 class="dv-h">② 주소 등록 · 전입신고</h2>
+        <h2 class="dv-h">① 주소 등록 · 전입신고</h2>
         <p class="dv-lead">주소를 정한 날부터 <b>14일 이내</b>에 시청·구청에서 전입신고를 해요. 재류카드 뒷면에 주소가 인쇄되면, 그때부터 폰도 계좌도 열려요.</p>
 
         <ol class="dv-steps">
@@ -5684,7 +5685,7 @@
     'remit': '한국 → 일본 송금',
     'carriers': '📱 통신사 한눈에',
     'carriers-step': '통신사 개통 과정',
-    'address': '② 주소 등록',
+    'address': '① 주소 등록',
     'banks': '🏦 은행 한눈에',
     'banks-step': '계좌 만드는 과정'
   };
