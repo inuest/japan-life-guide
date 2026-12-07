@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inuest.github.io/japan-life-guide/sitemap.xml
