@@ -598,6 +598,44 @@
   .pass-fig figcaption{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
   .pass-fig figcaption b{color:var(--text);font-weight:750}
   .pass-fig figcaption span{display:inline-block;color:var(--muted);opacity:.85}
+
+  /* ===== 통학정기권 — 큰 글씨 + 강조 팁 박스 ===== */
+  #v-commuterPass .adf-b{padding:15px 14px 15px 47px}
+  #v-commuterPass .adf-b::before{left:12px;top:13px;width:25px;height:25px;font-size:12.5px}
+  #v-commuterPass .adf-t{font-size:16.5px;line-height:1.45}
+  #v-commuterPass .adf-l{margin-top:8px;gap:5px}
+  #v-commuterPass .adf-l > li{font-size:14px;line-height:1.72;padding-left:12px}
+  #v-commuterPass .adf-l > li b{font-weight:800}
+  #v-commuterPass .adf-ar{height:30px;font-size:16px}
+  #v-commuterPass .note{padding:13px 14px}
+  #v-commuterPass .note .n-h{font-size:14.5px;line-height:1.45}
+  #v-commuterPass .note .n-ul{margin-top:8px;gap:5px}
+  #v-commuterPass .note .n-ul > li{font-size:13.4px;line-height:1.7}
+  #v-commuterPass .jp-say{padding:16px 14px 14px}
+  #v-commuterPass .jp-line{font-size:15px;line-height:2.35}
+  #v-commuterPass .jp-item + .jp-item{margin-top:11px}
+  #v-commuterPass .jp-ko{font-size:13px;line-height:1.55}
+  #v-commuterPass .jp-item + .jp-item{margin-top:9px}
+  #v-commuterPass .fine{font-size:13.2px;line-height:1.65}
+  #v-commuterPass .pass-fig figcaption{font-size:12.2px;line-height:1.6}
+
+  .tip-box{margin:14px 0 16px;padding:13px 14px;border-radius:15px;background:var(--ok-bg);border:1.5px solid var(--ok-line)}
+  .tip-box .tb-h{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:15px;font-weight:900;line-height:1.4;letter-spacing:-.01em;color:var(--ok-text);word-break:keep-all}
+  .tip-box .tb-h .tb-em{flex:none;font-size:16px;line-height:1}
+  .tip-box ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .tip-box li{position:relative;padding-left:12px;font-size:13.4px;line-height:1.68;color:var(--ok-text);word-break:keep-all}
+  .tip-box li::before{content:"";position:absolute;left:2px;top:.66em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55}
+  .tip-box li b{font-weight:850;color:var(--ok-text)}
+  @media (prefers-color-scheme: dark){.tip-box{background:color-mix(in srgb,var(--ok) 16%, var(--surface));border-color:color-mix(in srgb,var(--ok) 42%, transparent)}
+    .tip-box .tb-h,.tip-box li,.tip-box li b{color:var(--ok)}}
+
+  .step-link.cta-link{margin-top:13px;padding:13px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 11%, var(--surface));border:1.5px solid var(--accent);box-shadow:0 3px 14px rgba(45,157,120,.18)}
+  .step-link.cta-link .sl-em{font-size:23px}
+  .step-link.cta-link .sl-tx b{font-size:15.5px;font-weight:900;line-height:1.38;color:var(--accent-2)}
+  .step-link.cta-link .sl-tx small{font-size:12px;font-weight:650;word-break:keep-all}
+  .step-link.cta-link .sl-go{font-size:20px;font-weight:900;color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.step-link.cta-link{background:color-mix(in srgb,var(--accent) 16%, var(--surface));box-shadow:none}
+    .step-link.cta-link .sl-tx b,.step-link.cta-link .sl-go{color:var(--accent)}}
   #careDetail .badges .badge{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 24%, transparent);color:var(--text);font-weight:750}
   #careDetail .mark{align-self:flex-start;margin-top:10px}
   #careDetail .d-body{font-size:13.5px;line-height:1.72;color:var(--text);margin:0}
@@ -1143,16 +1181,20 @@
   .dv-sub > li b{color:var(--text);font-weight:800}
 
   /* ===== 주소 등록 — 준비물 3칸 + ↓ 순서도 ===== */
-  .adp-req{margin:15px 0 16px}
-  .adp-req-t{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--accent-2)}
-  .adp-req-t::after{content:"";flex:1;height:1px;background:var(--line)}
-  @media (prefers-color-scheme: dark){.adp-req-t{color:var(--accent)}}
+  .adp-req{margin:15px 0 16px;padding:12px 12px 11px;border-radius:16px;background:var(--surface);border:1.5px solid color-mix(in srgb,var(--accent) 34%, var(--line));box-shadow:0 2px 12px rgba(45,157,120,.09)}
+  .adp-req-t{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15.5px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+  .adp-req-t::before{content:"";flex:none;width:4px;height:15px;border-radius:2px;background:var(--accent)}
+  .adp-req-t::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--accent) 22%, var(--line))}
   .adp-req-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .adp-req-g.four{grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:359px){.adp-req-g.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
-  .adp-req-b{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 5px 9px;text-align:center}
-  .adp-req-b b{display:block;font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
-  .adp-req-b span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;line-height:1.35;color:var(--muted);word-break:keep-all}
+  .adp-req-b{min-width:0;background:color-mix(in srgb,var(--accent) 8%, var(--surface));border:1px solid color-mix(in srgb,var(--accent) 26%, transparent);border-radius:12px;padding:10px 5px 9px;text-align:center}
+  .adp-req-b b{display:block;font-size:13px;font-weight:850;line-height:1.3;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+  .adp-req-b span{display:block;margin-top:3px;font-size:11px;font-weight:650;line-height:1.35;color:var(--muted);word-break:keep-all}
+  .adp-req-b span.must{color:var(--accent-2);font-weight:800}
+  @media (prefers-color-scheme: dark){.adp-req-b span.must{color:var(--accent)}}
+  .adp-req-note{margin:9px 0 0;font-size:12.5px;font-weight:550;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .adp-req-note b{color:var(--text);font-weight:800}
 
   .adf{list-style:none;margin:0 0 16px;padding:0;counter-reset:adfs}
   .adf > li{min-width:0}
@@ -2437,10 +2479,10 @@
             <li><b>알바는 주 28시간 이내</b><small>여러 곳을 합쳐서 28시간이에요. 장기휴업 기간엔 1일 8시간까지. 유흥업종은 불가.</small></li>
             <li>재류기간을 갱신하면 <b>자격외활동 허가도 다시 신청</b><small>자동으로 연장되지 않아요.</small></li>
           </ul>
-          <button class="step-link" type="button" data-p1="commuterPass">
+          <button class="step-link cta-link" type="button" data-p1="commuterPass">
             <span class="sl-em" aria-hidden="true">🚆</span>
-            <span class="sl-tx"><b>통학정기권(通学定期券) 발급 가이드</b><small>준비물 · 창구/모바일 순서 · 창구 일본어</small></span>
-            <span class="sl-go" aria-hidden="true">›</span>
+            <span class="sl-tx"><b>통학정기권 발급 가이드 보기</b><small>준비물 · 발급 순서 · 창구 일본어</small></span>
+            <span class="sl-go" aria-hidden="true">→</span>
           </button>
           <p class="st-warn">⚠️ 주 28시간을 넘기면 불법 취업이에요. 재류 갱신·영주 심사에 바로 영향이 갑니다.</p>
         </li>
@@ -3613,18 +3655,27 @@
         <p class="dv-lead">집 최근역 ↔ 학교 최근역을 <b>매일 왕복하면 1~3개월이면 본전</b>이에요. 학생만 살 수 있는 정기권이라 <b>통학증명서</b>가 먼저예요. 역 창구는 그 자리에서, 모바일 앱은 증명서 확인이 한 번 붙어요.</p>
 
         <figure class="pass-fig">
-          <img src="commuter-pass-sample.png" alt="통학정기권 예시 카드 — 通学定期券, 高円寺 ↔ 新宿, 유효기간 2026.12.10~2027.06.09, 이름" loading="lazy">
+          <img src="commuter-pass-sample.png" alt="통학정기권 예시 카드 — 通学1か月, 新宿 ⇔ 早稲田, 유효기간 0000.00.00, 니혼 메이트" loading="lazy">
           <figcaption>이런 모양이에요. 실제 정기권은 <b>통학(通学)</b> 표시와 집·학교 최근역, 유효기간, 이름이 찍혀 나와요. <span>(안내용 예시 · 실제로 쓸 수 없는 카드예요)</span></figcaption>
         </figure>
+
+        <div class="tip-box">
+          <p class="tb-h"><span class="tb-em" aria-hidden="true">💡</span>정기권 구간 안 중간 역은 다 무료예요</p>
+          <ul>
+            <li>新宿 ⇔ 早稲田 정기권이면 그 사이 <b>高田馬場·西早稲田 같은 중간 역</b>에서 몇 번을 내렸다 타도 <b>추가 요금이 없어요</b>. 구간 안이면 어디서든 승하차 자유예요.</li>
+            <li>구간 <b>밖</b>으로 나갈 때만, 나간 구간만큼의 요금이 IC 잔액에서 <b>자동 정산</b>돼요. 잔액이 0이면 개찰구에서 막히니 조금은 남겨 두세요.</li>
+          </ul>
+        </div>
 
         <div class="adp-req">
           <p class="adp-req-t">준비물</p>
           <div class="adp-req-g four">
-            <div class="adp-req-b"><b>통학증명서</b><span>+ 학생증</span></div>
+            <div class="adp-req-b"><b>통학증명서</b><span class="must">필수</span></div>
+            <div class="adp-req-b"><b>재류카드</b><span class="must">필수</span></div>
             <div class="adp-req-b"><b>교통카드</b><span>Suica·PASMO</span></div>
-            <div class="adp-req-b"><b>재류카드</b><span>여권도 같이</span></div>
             <div class="adp-req-b"><b>결제수단</b><span>현금·카드</span></div>
           </div>
+          <p class="adp-req-note"><b>＋학생증</b> — 통학증명서와 함께 챙기기 (필수)<br><b>여권</b> — 꼭 필요하진 않지만 <b>혹시 모르니 함께 챙기기</b> (권장)</p>
           <p class="fine" style="margin-top:9px">通学証明書(통학증명서)는 <b>학교 학생과·교무과</b>에서 발급해요. 학생증 뒷면에 통학구간 스티커를 붙여 주는 학교도 있어요. 학생증 겸용 증명서(通学定期乗車券購入兼用証明書)면 그것 하나로 돼요.</p>
         </div>
 
@@ -3701,10 +3752,6 @@
           <div class="jp-item">
             <p class="jp-line"><ruby>通学定期券<rt>つうがくていきけん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りたいです。</p>
             <p class="jp-ko">통학정기권을 만들고 싶습니다.</p>
-          </div>
-          <div class="jp-item">
-            <p class="jp-line"><ruby>通学証明書<rt>つうがくしょうめいしょ</rt></ruby>は これです。</p>
-            <p class="jp-ko">통학증명서는 이거예요. (증명서를 내며)</p>
           </div>
           <div class="jp-item">
             <p class="jp-line"><ruby>6<rt>ろく</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>で お<ruby>願<rt>ねが</rt></ruby>いします。</p>
