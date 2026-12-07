@@ -1306,9 +1306,6 @@
   .bug-send:active{transform:scale(.985)}
   .bug-st{font-size:11.5px;font-weight:750;color:var(--ok);opacity:0;transition:opacity .2s;line-height:1.4}
   .bug-st.on{opacity:1}
-  .bug-gh{margin:12px 0 0;padding:11px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--surface-2);font-size:13px;line-height:1.5;color:var(--muted)}
-  .bug-gh a{color:var(--accent);font-weight:750;text-decoration:none}
-  .bug-gh span{display:block;margin-top:3px;font-size:12px}
   .bug-n{font-weight:800;color:var(--accent-2)}
   @media (prefers-color-scheme: dark){.bug-n{color:var(--accent)}}
   .bug-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
@@ -3966,11 +3963,6 @@
       <button class="bug-send" type="button" id="bugSend">제보 보내기</button>
       <span class="bug-st" id="bugSt" role="status" aria-live="polite"></span>
     </div>
-
-    <p class="bug-gh">
-      <a id="bugGh" href="https://github.com/inuest/japan-life-guide/issues/new" target="_blank" rel="noopener noreferrer">GitHub 이슈로 바로 전달하기 ↗</a>
-      <span>웹에서는 제보가 이 브라우저에만 저장돼요. GitHub 이슈로도 남기면 확인이 빨라요.</span>
-    </p>
 
     <p class="bug-lbl">내가 보낸 제보 <span class="bug-n" id="bugN">0</span></p>
     <ul class="bug-list" id="bugList"><li class="bug-empty">아직 보낸 제보가 없어요.</li></ul>
@@ -7782,7 +7774,6 @@
   var bugTextEl = document.getElementById('bugText');
   var bugPageEl = document.getElementById('bugPage');
   var bugStEl = document.getElementById('bugSt');
-  var bugGhEl = document.getElementById('bugGh');
   var bugCat = 'info';
   var bugStTimer = null;
 
@@ -7832,23 +7823,11 @@
     clearTimeout(bugStTimer);
     bugStTimer = setTimeout(function(){ bugStEl.classList.remove('on'); }, 2600);
   }
-  function bugGhHref(){
-    var page = bugPageEl ? bugPageEl.value : '';
-    var text = bugTextEl ? bugTextEl.value.trim() : '';
-    var title = '[제보] ' + (BUG_CATS[bugCat] || '제보') + ' · ' + page;
-    var body = '## 화면\n' + page +
-      '\n\n## 종류\n' + (BUG_CATS[bugCat] || '') +
-      '\n\n## 내용\n' + (text || '(내용을 적어주세요)') +
-      '\n\n---\n니혼메이트 웹에서 보낸 제보예요.';
-    return 'https://github.com/inuest/japan-life-guide/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-  }
-  function syncBugGh(){ if(bugGhEl){ bugGhEl.setAttribute('href', bugGhHref()); } }
   function openBug(){
     if(!bugModal) return;
     bugModal.hidden = false;
     document.body.classList.add('bug-open');
     paintBugList();
-    syncBugGh();
   }
   function closeBug(){
     if(!bugModal) return;
@@ -7863,7 +7842,6 @@
     LS.set(bugKey(), JSON.stringify(rec));
     bugTextEl.value = '';
     paintBugList();
-    syncBugGh();
     bugStatus('제보가 기록됐어요!');
     showToast('제보가 기록됐어요. 고마워요!');
   }
@@ -7879,7 +7857,6 @@
       Array.prototype.forEach.call(document.querySelectorAll('#bugModal .bug-chip'), function(c){
         c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
       });
-      syncBugGh();
       return;
     }
     var del = t.closest('[data-bug-del]');
@@ -7903,9 +7880,6 @@
       return;
     }
   });
-  if(bugTextEl){ bugTextEl.addEventListener('input', syncBugGh); }
-  if(bugPageEl){ bugPageEl.addEventListener('change', syncBugGh); }
-  if(bugGhEl){ bugGhEl.addEventListener('click', syncBugGh); }
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && bugModal && !bugModal.hidden){ closeBug(); }
   });
