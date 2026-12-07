@@ -391,11 +391,18 @@
   table.hj td:first-child em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-left:2px;letter-spacing:0}
   table.hj td:last-child{color:var(--muted)}
   .hjlist{margin:0}
-  .hjrow{padding:8px 2px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .hjrow{display:grid;grid-template-columns:106px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line)}
   .hjrow:last-child{border-bottom:0}
-  .hjrow b{font-size:14px;font-weight:700;color:var(--text);margin-right:2px;word-break:keep-all}
-  .hjrow b em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
-  .hjrow span{word-break:keep-all}
+  .hjterm{margin:0;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--text);letter-spacing:-0.01em;word-break:keep-all}
+  .hjterm em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+  .hjexp{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted);letter-spacing:-0.005em;word-break:keep-all}
+  .hjexp .q{font-weight:800;color:#111827;letter-spacing:0}
+  @media (prefers-color-scheme: dark){.hjexp .q{color:#F8FAFC}}
+  @media (max-width:389px){.hjexp{font-size:11px}}
+  @media (max-width:359px){
+    .hjrow{grid-template-columns:minmax(0,1fr)}
+    .hjexp{font-size:12px;margin-top:1px}
+  }
 
   /* community */
   .compose-toggle{
@@ -2616,12 +2623,12 @@
     <div class="card">
       <h2><span class="em">🔎</span>헷갈리는 한자 한눈에</h2>
       <div class="hjlist">
-        <div class="hjrow"><b>洗濯<em>(세탁)</em></b><span>「洗濯用(세탁용)」이면 빨래 세제. 「洗たく用(세탁용)」도 같은 뜻이에요.</span></div>
-        <div class="hjrow"><b>柔軟剤<em>(섬유유연제)</em></b><span>「ふんわり(포근함)」「香り(향기)」「消臭(탈취)」가 같이 붙어요.</span></div>
-        <div class="hjrow"><b>漂白剤<em>(표백제)</em></b><span>「酸素系(산소계)」는 색 있는 옷에도 OK. 「塩素系(염소계)」는 흰 옷만.</span></div>
-        <div class="hjrow"><b>食器用<em>(식기용)</em></b><span>「台所用(주방용)」「キッチン(키친)」도 같은 뜻이에요.</span></div>
-        <div class="hjrow"><b>浴室<em>(욕실)</em> · お風呂用<em>(욕실용)</em></b><span>욕실 세제. 곰팡이 제거는 대부분 塩素系(염소계)예요.</span></div>
-        <div class="hjrow"><b>トイレ用<em>(화장실용)</em> · 便器用<em>(변기용)</em></b><span>화장실 세제. 변기 안쪽은 「便器(변기)」로 표시돼요.</span></div>
+        <div class="hjrow"><p class="hjterm">洗濯 <em>(세탁)</em></p><p class="hjexp"><b class="q">「洗濯用(세탁용)」</b>이면 빨래 세제</p></div>
+        <div class="hjrow"><p class="hjterm">柔軟剤 <em>(섬유유연제)</em></p><p class="hjexp"><b class="q">「ふんわり(포근함)」</b><b class="q">「香り」</b>가 붙어요</p></div>
+        <div class="hjrow"><p class="hjterm">漂白剤 <em>(표백제)</em></p><p class="hjexp"><b class="q">「酸素系」</b> 색옷 · <b class="q">「塩素系」</b> 흰옷만</p></div>
+        <div class="hjrow"><p class="hjterm">食器用 <em>(식기용)</em></p><p class="hjexp"><b class="q">「台所用」</b><b class="q">「キッチン」</b>도 같은 뜻</p></div>
+        <div class="hjrow"><p class="hjterm">浴室・お風呂用 <em>(욕실용)</em></p><p class="hjexp">곰팡이 제거는 <b class="q">「塩素系(염소계)」</b></p></div>
+        <div class="hjrow"><p class="hjterm">トイレ用・便器用 <em>(화장실·변기용)</em></p><p class="hjexp">변기 안쪽은 <b class="q">「便器(변기)」</b>로 표시</p></div>
       </div>
       <p class="fine">제품 이름과 표기는 2026-12 기준으로 흔히 보이는 것들이에요. 리뉴얼로 용기 디자인이 바뀌어도 한자 키워드는 그대로예요.</p>
     </div>
