@@ -5071,7 +5071,8 @@
   var krChip = document.querySelector('#p2 .chip[data-f="korea"]');
 
   var KR_BAN_COUNT = MEDS.filter(function(m){ return m.korea && m.korea.s !== 'ok'; }).length;
-  if(krChip){ krChip.textContent = '🚫 반입 금지 ' + KR_BAN_COUNT; }
+  var KR_WARN_COUNT = MEDS.filter(function(m){ return m.korea && m.korea.s === 'warn'; }).length;
+  if(krChip){ krChip.textContent = KR_WARN_COUNT ? ('🚫 반입 금지·주의 ' + KR_BAN_COUNT) : ('🚫 반입 금지 ' + KR_BAN_COUNT); }
 
   function openKrBanner(){
     if(!krToggle || !krBody) return;
