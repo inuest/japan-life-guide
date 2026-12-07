@@ -329,10 +329,12 @@
   .prod .pn small{display:block;font-size:11px;color:var(--muted);font-weight:500}
   .prod .pgo{flex:none;font-size:15px;line-height:1;color:var(--muted);padding-left:2px}
   .mark{
-    flex:none;font-family:inherit;font-size:11.5px;font-weight:650;
+    flex:none;font-family:inherit;font-size:16px;line-height:1;font-weight:650;
     border:1px solid var(--line);background:var(--surface);color:var(--muted);
-    border-radius:999px;padding:5px 9px;cursor:pointer;transition:.15s;white-space:nowrap;
+    border-radius:999px;width:32px;height:32px;padding:0;display:inline-grid;place-items:center;
+    cursor:pointer;transition:.15s;white-space:nowrap;
   }
+  .mark:active{transform:scale(.94)}
   .mark[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
   .tip{font-size:12.5px;color:var(--muted);margin:11px 0 0;padding-left:15px;position:relative}
   .tip::before{content:"·";position:absolute;left:5px;top:0;font-weight:900}
@@ -5467,7 +5469,7 @@
           '<p class="d-ko">'+p.ko+'</p>'+
           '<div class="badges"><span class="badge">'+c.ico+' '+c.ja+' · '+c.ko+'</span></div>'+
           '<p class="d-when">'+p.note+'</p>'+
-          '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false">☆ 내 것</button>'+
+          '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
         '</div>'+
       '</div>'+
       '<div class="d-cols">'+
@@ -5507,8 +5509,7 @@
     var sb = careBody.querySelector('.mark[data-mk]');
     if(sb){
       var on = isCareStar(mk);
-      sb.setAttribute('aria-pressed', on ? 'true' : 'false');
-      sb.textContent = on ? '★ 내 것' : '☆ 내 것';
+      paintCareMark(sb, on);
     }
   }
 
@@ -5852,7 +5853,7 @@
           return '<div class="prod" role="button" tabindex="0" data-care-open="'+mk+'" aria-label="'+p.name+' 상세 보기">'+
                    (p.img ? '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' 제품 사진" loading="lazy"></div>' : '')+
                    '<span class="pn">'+p.name+'<small>'+p.note+'</small></span>'+
-                   '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false">☆ 내 것</button>'+
+                   '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
                    '<span class="pgo" aria-hidden="true">›</span></div>';
         }).join('')+
       '</div>'+
@@ -6000,8 +6001,7 @@
   marks.forEach(function(b){
     var mk = b.dataset.mk;
     if(isCareStar(mk)){
-      b.setAttribute('aria-pressed','true');
-      b.textContent = '★ 내 것';
+      paintCareMark(b, true);
     }
   });
 
@@ -7077,14 +7077,21 @@
     showToast(on ? '★ ' + item.p.name + ' 찜했어요' : '찜을 풀었어요');
   }
 
+  function paintCareMark(b, on){
+    if(!b) return;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '★' : '☆';
+    var lb = on ? '내 것 찜 해제' : '내 것 찜하기';
+    b.setAttribute('aria-label', lb);
+    b.title = lb;
+  }
+
   function refreshStars(){
     document.querySelectorAll('[data-star-med]').forEach(function(b){
       paintStarBtn(b, isMedStar(b.getAttribute('data-star-med')));
     });
     document.querySelectorAll('.mark[data-mk]').forEach(function(b){
-      var on = isCareStar(b.getAttribute('data-mk'));
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? '★ 내 것' : '☆ 내 것';
+      paintCareMark(b, isCareStar(b.getAttribute('data-mk')));
     });
     var n = starredMeds().length + starredCare().length;
     if(myPillN){
