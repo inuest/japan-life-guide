@@ -252,8 +252,15 @@
   .med .caution::before{content:"⚠";position:absolute;left:0;top:-1px;font-size:11px}
   .med .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
   .med .tags span{font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:3px 7px}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);margin-top:4px}
-  .legend b{font-weight:700;color:var(--text)}
+  .lg-h{font-size:17px;letter-spacing:-.02em}
+  .legend{display:grid;gap:6px;margin-top:9px}
+  .lg-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.55;color:#111827}
+  .lg-row b{flex:none;min-width:82px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#111827;white-space:nowrap}
+  .lg-row span{flex:1;min-width:0;word-break:keep-all;color:#111827}
+  @media (prefers-color-scheme: dark){
+    .lg-row,.lg-row b,.lg-row span{color:#F8FAFC}
+    .legend .lg-row{background:var(--surface-2);border-color:var(--line)}
+  }
   .badgekey{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 
   /* japanese phrase cards */
@@ -290,21 +297,26 @@
 
   /* care / detergent */
   .care-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;box-shadow:var(--shadow)}
-  .care-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
-  .care-head .ico{font-size:20px;line-height:1}
-  .care-head h3{font-size:16px;margin:0;font-weight:750;letter-spacing:-0.01em}
-  .care-head .ko{font-size:12px;color:var(--muted);margin-left:auto}
+  .care-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:2px}
+  .care-head .ico{font-size:20px;line-height:1.3}
+  .care-head h3{font-size:16px;margin:0;font-weight:750;letter-spacing:-0.01em;line-height:1.35;word-break:keep-all}
+  .care-head h3 .ko{font:inherit;color:inherit;letter-spacing:inherit}
   .kw-label{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}
   .kws{display:flex;flex-wrap:wrap;gap:6px}
-  .kw{font-size:13.5px;font-weight:700;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 9px;letter-spacing:.01em}
+  .kw{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;font-size:13.5px;font-weight:700;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 9px;letter-spacing:.01em;line-height:1.35}
+  .kw .k{white-space:nowrap}
+  .kw .ko{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
   @media (prefers-color-scheme: dark){.kw{color:var(--text)}}
   .kw.dim{background:var(--surface-2);color:var(--muted);font-weight:600}
   .prods{margin-top:10px;display:flex;flex-direction:column;gap:6px}
-  .prod{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:10px;background:var(--surface-2)}
+  .prod{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:10px;background:var(--surface-2);cursor:pointer;transition:background .15s, transform .1s}
+  .prod:active{transform:scale(.995);background:color-mix(in srgb, var(--surface-2) 82%, var(--accent-soft))}
+  .prod:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .prod .pimg{flex:none;width:44px;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
   .prod .pimg img{width:100%;height:100%;object-fit:contain;display:block}
   .prod .pn{font-size:13.5px;font-weight:650;flex:1;min-width:0;line-height:1.35}
   .prod .pn small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+  .prod .pgo{flex:none;font-size:15px;line-height:1;color:var(--muted);padding-left:2px}
   .mark{
     flex:none;font-family:inherit;font-size:11.5px;font-weight:650;
     border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -375,8 +387,15 @@
   table.hj{width:100%;border-collapse:collapse;font-size:12.5px}
   table.hj td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
   table.hj tr:last-child td{border-bottom:0}
-  table.hj td:first-child{font-weight:700;font-size:14px;width:38%;line-height:1.4;word-break:keep-all}
+  table.hj td:first-child{font-weight:700;font-size:14px;width:38%;line-height:1.45;word-break:normal}
+  table.hj td:first-child em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-left:2px;letter-spacing:0}
   table.hj td:last-child{color:var(--muted)}
+  .hjlist{margin:0}
+  .hjrow{padding:8px 2px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .hjrow:last-child{border-bottom:0}
+  .hjrow b{font-size:14px;font-weight:700;color:var(--text);margin-right:2px;word-break:keep-all}
+  .hjrow b em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .hjrow span{word-break:keep-all}
 
   /* community */
   .compose-toggle{
@@ -490,6 +509,15 @@
   .st-items li small{color:var(--muted);display:block;font-size:13px;line-height:1.55;margin-top:1px}
   .step.done .st-items{opacity:.72}
   .st-warn{margin:9px 0 0;font-size:13px;line-height:1.55;color:var(--warn-text);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:9px;padding:7px 9px}
+  .step-link{display:flex;align-items:center;gap:9px;width:100%;margin:9px 0 0;padding:10px 11px;border-radius:11px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 26%, transparent);font-family:inherit;color:var(--text);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:transform .12s}
+  .step-link:active{transform:scale(.995)}
+  .step-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .step-link .sl-em{flex:none;font-size:16px;line-height:1}
+  .step-link .sl-tx{flex:1;min-width:0}
+  .step-link .sl-tx b{display:block;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+  .step-link .sl-tx small{display:block;margin-top:1px;font-size:11.5px;font-weight:600;line-height:1.4;color:var(--muted)}
+  .step-link .sl-go{flex:none;font-size:17px;line-height:1;color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.step-link .sl-go{color:var(--accent)}}
 
   /* ===== 한국 반입 금지·주의 배너 ===== */
   .kr-banner{background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:var(--radius);padding:15px;margin:0 0 14px}
@@ -535,6 +563,26 @@
   body.detail-open header.top{display:none}
   body.detail-open nav.tabs{display:none}
   body.detail-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+  /* ===== 세제 상세 페이지 ===== */
+  #careDetail{display:none}
+  body.care-open #careDetail{display:block}
+  body.care-open #medDetail{display:none !important}
+  body.care-open main > .panel{display:none !important}
+  body.care-open header.top{display:none}
+  body.care-open nav.tabs{display:none}
+  body.care-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .c-forms{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+  .c-forms > li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--text);word-break:keep-all}
+  .c-forms > li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+  .pass-fig{margin:13px 0 15px}
+  .pass-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  .pass-fig figcaption{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .pass-fig figcaption b{color:var(--text);font-weight:750}
+  .pass-fig figcaption span{display:inline-block;color:var(--muted);opacity:.85}
+  #careDetail .badges .badge{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 24%, transparent);color:var(--text);font-weight:750}
+  #careDetail .mark{align-self:flex-start;margin-top:10px}
+  #careDetail .d-body{font-size:13.5px;line-height:1.72;color:var(--text);margin:0}
   .detail-bar{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:10px;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);background:color-mix(in srgb, var(--bg) 92%, transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
   .back-btn{flex:none;font-family:inherit;font-size:13px;font-weight:750;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer}
   .back-btn:active{transform:scale(.97)}
@@ -1101,6 +1149,15 @@
   .adf-l > li::before{content:"";position:absolute;left:1px;top:.64em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
   .adf-l > li b{color:var(--text);font-weight:800}
   .adf-ar{display:flex;align-items:center;justify-content:center;height:27px;font-size:15px;font-weight:700;line-height:1;color:var(--muted);opacity:.6}
+  .adf-b.expand{padding:38px 13px 13px}
+  .adf-b.expand::before{top:11px}
+  .adf-ins{margin:9px 0 0;padding:9px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+  .adf-ins:first-of-type{margin-top:10px}
+  .adf-ins-h{margin:0;font-size:12px;font-weight:800;line-height:1.45;color:var(--text);letter-spacing:-.01em;word-break:keep-all}
+  .adf-ins-l{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:2px}
+  .adf-ins-l > li{position:relative;padding-left:9px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .adf-ins-l > li::before{content:"";position:absolute;left:1px;top:.64em;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+  .adf-ins-l > li b{color:var(--text);font-weight:750}
 
   .dv-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .dv-checks li{font-size:12.5px;line-height:1.55;color:var(--text);padding-left:18px;position:relative;word-break:keep-all}
@@ -2362,6 +2419,11 @@
             <li><b>알바는 주 28시간 이내</b><small>여러 곳을 합쳐서 28시간이에요. 장기휴업 기간엔 1일 8시간까지. 유흥업종은 불가.</small></li>
             <li>재류기간을 갱신하면 <b>자격외활동 허가도 다시 신청</b><small>자동으로 연장되지 않아요.</small></li>
           </ul>
+          <button class="step-link" type="button" data-p1="commuterPass">
+            <span class="sl-em" aria-hidden="true">🚆</span>
+            <span class="sl-tx"><b>통학정기권(通学定期券) 발급 가이드</b><small>준비물 · 창구/모바일 순서 · 창구 일본어</small></span>
+            <span class="sl-go" aria-hidden="true">›</span>
+          </button>
           <p class="st-warn">⚠️ 주 28시간을 넘기면 불법 취업이에요. 재류 갱신·영주 심사에 바로 영향이 갑니다.</p>
         </li>
 
@@ -2452,13 +2514,13 @@
 
     <!-- 등급 안내: 목록 바로 위로 이동 -->
     <div class="card">
-      <h2><span class="em">🏷️</span>등급 표시, 이렇게 읽어요</h2>
+      <h2 class="lg-h"><span class="em">🏷️</span>등급 표시, 이렇게 읽어요</h2>
       <div class="legend">
-        <span><b>第1類</b> 약사 설명 필요 · 카운터에서</span>
-        <span><b>第2類</b> 주의사항 설명 · 대부분 매대에</span>
-        <span><b>指定第2類</b> 2類 중 주의가 큰 것 · 상담 권장</span>
-        <span><b>第3類</b> 비교적 부담 적음</span>
-        <span><b>医薬部外品</b> 정장제 등 · 매대에서</span>
+        <div class="lg-row"><b>第1類</b><span>약사 설명 필요 — 카운터에서 받아요</span></div>
+        <div class="lg-row"><b>指定第2類</b><span>2類 중 주의가 큰 것 — 상담 권장</span></div>
+        <div class="lg-row"><b>第2類</b><span>주의사항 설명 · 대부분 매대에</span></div>
+        <div class="lg-row"><b>第3類</b><span>비교적 부담이 적어요</span></div>
+        <div class="lg-row"><b>医薬部外品</b><span>정장제 등 · 매대에서 바로</span></div>
       </div>
       <div class="badgekey">
         <span class="badge drowsy">😴 졸음 성분 있음</span>
@@ -2547,20 +2609,20 @@
     <p class="lede"><b>같은 「세제」인데 완전히 다른 것들.</b> 병에 적힌 한자만 보면 3초에 구별돼요. 내가 쓰는 제품은 별표 해두세요.</p>
 
     <div class="note danger">
-      <b>먼저 이것만:</b> 塩素系(염소계 · ハイター/カビキラー)는 酸性 세제나 アンモニア와 <b>절대 섞지 마세요.</b> 유독가스가 나요. 다른 세제끼리도 섞지 않는 게 기본이에요.
+      <b>먼저 이것만:</b> <b>塩素系(염소계)</b> — ハイター(하이터)·カビキラー(카비킬러) 같은 표백·곰팡이 제거제는 <b>酸性(산성) 세제</b>나 <b>アンモニア(암모니아)</b>와 <b>절대 섞지 마세요.</b> 유독가스가 나요. 표백제는 <b>酸素系(산소계)</b>와 <b>塩素系(염소계)</b> 두 가지인데, 섞으면 위험한 건 塩素系(염소계) 쪽이에요. 다른 세제끼리도 섞지 않는 게 기본이에요.
     </div>
 
     <!-- 분류표: 상세 카드 위로 이동 -->
     <div class="card">
       <h2><span class="em">🔎</span>헷갈리는 한자 한눈에</h2>
-      <table class="hj">
-        <tr><td>洗濯</td><td>세탁 — 「洗濯用」이면 빨래용</td></tr>
-        <tr><td>柔軟剤</td><td>섬유유연제 — 「ふんわり」「香り」가 같이 붙어요</td></tr>
-        <tr><td>漂白剤</td><td>표백제 — 「酸素系」는 색물 있는 옷에도 OK</td></tr>
-        <tr><td>食器用</td><td>식기용 — 「台所用」「キッチン」도 같은 뜻</td></tr>
-        <tr><td>浴室 · お風呂用</td><td>욕실용 — 곰팡이 제거는 대부분 塩素系</td></tr>
-        <tr><td>トイレ用 · 便器用</td><td>화장실 · 변기용</td></tr>
-      </table>
+      <div class="hjlist">
+        <div class="hjrow"><b>洗濯<em>(세탁)</em></b><span>「洗濯用(세탁용)」이면 빨래 세제. 「洗たく用(세탁용)」도 같은 뜻이에요.</span></div>
+        <div class="hjrow"><b>柔軟剤<em>(섬유유연제)</em></b><span>「ふんわり(포근함)」「香り(향기)」「消臭(탈취)」가 같이 붙어요.</span></div>
+        <div class="hjrow"><b>漂白剤<em>(표백제)</em></b><span>「酸素系(산소계)」는 색 있는 옷에도 OK. 「塩素系(염소계)」는 흰 옷만.</span></div>
+        <div class="hjrow"><b>食器用<em>(식기용)</em></b><span>「台所用(주방용)」「キッチン(키친)」도 같은 뜻이에요.</span></div>
+        <div class="hjrow"><b>浴室<em>(욕실)</em> · お風呂用<em>(욕실용)</em></b><span>욕실 세제. 곰팡이 제거는 대부분 塩素系(염소계)예요.</span></div>
+        <div class="hjrow"><b>トイレ用<em>(화장실용)</em> · 便器用<em>(변기용)</em></b><span>화장실 세제. 변기 안쪽은 「便器(변기)」로 표시돼요.</span></div>
+      </div>
       <p class="fine">제품 이름과 표기는 2026-12 기준으로 흔히 보이는 것들이에요. 리뉴얼로 용기 디자인이 바뀌어도 한자 키워드는 그대로예요.</p>
     </div>
 
@@ -2895,6 +2957,15 @@
       <span class="detail-bar-name" id="detailBarName"></span>
     </div>
     <div id="detailBody"></div>
+  </section>
+
+  <!-- ============ 세제 상세 페이지 ============ -->
+  <section id="careDetail" aria-label="세제 상세 정보">
+    <div class="detail-bar">
+      <button class="back-btn" type="button" id="careBack">← 세제 구별표</button>
+      <span class="detail-bar-name" id="careBarName"></span>
+    </div>
+    <div id="careBody"></div>
   </section>
 
   <!-- ============ ✈️ 입국 상세 (출국 전 할 일 · 일본 3대장) ============ -->
@@ -3443,33 +3514,36 @@
           </li>
           <li class="adf-ar" aria-hidden="true">↓</li>
           <li>
-            <div class="adf-b">
+            <div class="adf-b expand">
               <p class="adf-t">국민건강보험 · 국민연금 · 마이넘버카드</p>
               <ul class="adf-l">
-                <li>창구에서 같이 신청 · 문의</li>
-                <li>통지서는 보통 2~3주 뒤 우편으로</li>
+                <li>창구에서 같이 신청 · 문의할 수 있어요</li>
+                <li>마이넘버카드도 전입신고할 때 창구에서 <b>같이 문의</b>하세요</li>
+                <li>통지서는 보통 <b>2~3주 뒤 우편</b>으로 와요</li>
               </ul>
+
+              <div class="adf-ins">
+                <p class="adf-ins-h"><b>国民健康保険</b>(국민건강보험)</p>
+                <ul class="adf-ins-l">
+                  <li><b>3개월 이상</b> 체류하면 의무 가입</li>
+                  <li>병원·약국 진료비 본인 부담 <b>30%</b></li>
+                  <li>유학생은 전년도 소득이 없어 <b>보험료 감면(減額)</b> 대상이 많아요</li>
+                  <li>감면을 신청하지 않으면 월 수천~만 엔대 청구 → 창구에서 <b>감면 신청 꼭 확인</b></li>
+                </ul>
+              </div>
+
+              <div class="adf-ins">
+                <p class="adf-ins-h"><b>国民年金</b>(국민연금)</p>
+                <ul class="adf-ins-l">
+                  <li>주소를 둔 <b>만 20세 이상</b>이면 유학생도 가입 대상</li>
+                  <li>그대로 두면 매달 약 <b>1.7만 엔</b>대 납부 고지서가 와요</li>
+                  <li>창구에서 <b>「学生納付特例(학생납부특례)」</b> 신청 → 재학 중 <b>납부 유예</b></li>
+                  <li><b>학생증·재학증명서</b>가 필요할 수 있어요 · 당일 안 되면 추후 우편·창구 신청도 OK</li>
+                </ul>
+              </div>
             </div>
           </li>
         </ol>
-
-        <div class="note">
-          <p class="n-h"><b>国民健康保険</b> 국민건강보험 — <b>3개월 이상</b> 체류하면 의무 가입</p>
-          <ul class="n-ul">
-            <li>병원·약국 진료비 본인 부담 <b>30%</b></li>
-            <li>유학생은 전년도 소득이 없어 <b>보험료 감면(減額)</b> 대상이 많아요</li>
-            <li>감면을 신청하지 않으면 월 수천~만 엔대 청구 → 창구에서 <b>감면 신청 꼭 확인</b></li>
-          </ul>
-        </div>
-
-        <div class="note">
-          <p class="n-h"><b>国民年金</b> 국민연금 — 주소를 둔 <b>만 20세 이상</b>이면 유학생도 가입 대상</p>
-          <ul class="n-ul">
-            <li>그대로 두면 매달 약 <b>1.7만 엔</b>대 납부 고지서가 와요</li>
-            <li>창구에서 <b>「学生納付特例(학생납부특례)」</b> 신청 → 재학 중 <b>납부 유예</b></li>
-            <li><b>학생증·재학증명서</b>가 필요할 수 있어요 · 당일 안 되면 추후 우편·창구 신청도 OK</li>
-          </ul>
-        </div>
 
         <div class="jp-say">
           <p class="jp-t">창구에서 이렇게 말해요</p>
@@ -3513,6 +3587,118 @@
         </div>
 
         <p class="fine">폰·계좌의 열쇠는 <b>재류카드 뒷면 주소</b>. 이 단계를 건너뛰면 어디서도 막혀요.</p>
+      </div>
+
+      <!-- ---------- 🚆 통학정기권 ---------- -->
+      <div class="p1view" id="v-commuterPass" hidden>
+        <h2 class="dv-h">🚆 통학정기권(通学定期券) 발급</h2>
+        <p class="dv-lead">집 최근역 ↔ 학교 최근역을 <b>매일 왕복하면 1~3개월이면 본전</b>이에요. 학생만 살 수 있는 정기권이라 <b>통학증명서</b>가 먼저예요. 역 창구는 그 자리에서, 모바일 앱은 증명서 확인이 한 번 붙어요.</p>
+
+        <figure class="pass-fig">
+          <img src="commuter-pass-sample.png" alt="통학정기권 예시 카드 — 通学定期券, 高円寺 ↔ 新宿, 유효기간 2026.12.10~2027.06.09, 이름" loading="lazy">
+          <figcaption>이런 모양이에요. 실제 정기권은 <b>통학(通学)</b> 표시와 집·학교 최근역, 유효기간, 이름이 찍혀 나와요. <span>(안내용 예시 · 실제로 쓸 수 없는 카드예요)</span></figcaption>
+        </figure>
+
+        <div class="adp-req">
+          <p class="adp-req-t">준비물</p>
+          <div class="adp-req-g four">
+            <div class="adp-req-b"><b>통학증명서</b><span>+ 학생증</span></div>
+            <div class="adp-req-b"><b>교통카드</b><span>Suica·PASMO</span></div>
+            <div class="adp-req-b"><b>재류카드</b><span>여권도 같이</span></div>
+            <div class="adp-req-b"><b>결제수단</b><span>현금·카드</span></div>
+          </div>
+          <p class="fine" style="margin-top:9px">通学証明書(통학증명서)는 <b>학교 학생과·교무과</b>에서 발급해요. 학생증 뒷면에 통학구간 스티커를 붙여 주는 학교도 있어요. 학생증 겸용 증명서(通学定期乗車券購入兼用証明書)면 그것 하나로 돼요.</p>
+        </div>
+
+        <ol class="adf">
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">학교에서 통학증명서 받기</p>
+              <ul class="adf-l">
+                <li>학생과·교무과에 신청 — 보통 <b>발행에 1~3일</b>, 발행일로부터 <b>1개월</b> 안에 써야 해요</li>
+                <li>구간은 <b>집 최단거리 역 ↔ 학교 최단거리 역</b>만. 임의로 늘리거나 나눌 수 없어요</li>
+                <li>이름·주소·통학구간·<b>졸업예정일</b>이 적혀 있고 학교 인장이 찍혀 있어야 해요</li>
+                <li>학생증이 「일반용」이면 증명서로 못 써요 — <b>통학증명서를 따로</b> 받아야 해요</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">역 창구 또는 모바일 앱에 신청</p>
+              <ul class="adf-l">
+                <li><b>定期券うりば · みどりの窓口</b> — 증명서를 내면 그 자리에서 <b>당일 발급</b></li>
+                <li><b>多機能券売機</b> — 역 직원이 증명서를 확인한 뒤 발권 (역마다 가능 여부가 달라요)</li>
+                <li><b>モバイルSuica · PASMO 앱</b> — 증명서를 촬영해 올리고 심사 → 4월은 <b>12시</b>, 그 외 달은 <b>17시</b>까지 넣으면 원칙 당일, 넘기면 다음 날까지</li>
+                <li>JR + 지하철·사철 환승 구간은 <b>한 장으로 묶이는 경우가 많아요</b> — 창구에서 「通し」로 되는지 물어보세요</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">기간 고르고 결제 (1 · 3 · 6개월)</p>
+              <ul class="adf-l">
+                <li><b>6개월이 한 달당 제일 싸요</b> — 다만 방학·교환학기·재류기간을 보고 고르세요</li>
+                <li>사용 시작일 <b>14일 전</b>부터 살 수 있어요 (오늘부터 바로 쓸 수도 있어요)</li>
+                <li>신규는 증명서를 <b>역 직원이 회수</b>해요 — 사진을 찍어 두면 나중에 편해요</li>
+                <li>결제는 현금·신용카드 모두 돼요 (모바일 앱은 앱에 등록한 카드·잔액)</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">개찰구 통과 · 구간 밖은 자동 정산</p>
+              <ul class="adf-l">
+                <li>구간 안은 <b>무제한</b> — 같은 구간을 몇 번을 타도 추가 요금이 없어요</li>
+                <li>구간 밖으로 나가면 IC 잔액에서 <b>차액만 자동 차감</b>돼요 (잔액이 없으면 개찰구에서 막혀요)</li>
+                <li>탈 때는 꼭 <b>학생증을 들고</b> 다니세요 — 검사할 때 필요해요</li>
+                <li>디지털 학생증은 JR에서 인정되지 않아요 — 카드형 학생증이나 증명서를 챙기세요</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="note danger">
+          <p class="n-h"><b>通勤(통근)이 아니라 通学(통학)!</b></p>
+          <ul class="n-ul">
+            <li>같은 구간이라도 <b>통학정기권이 더 싸요</b>. 창구에서 「通学」이라고 꼭 말하세요</li>
+            <li>어학원·전문학교는 <b>지정학교</b>인지 학교 사무실에 확인 — 지정이 아니면 통학할인이 안 돼요</li>
+          </ul>
+        </div>
+
+        <div class="note">
+          <p class="n-h">알아두면 돈·시간이 아껴요</p>
+          <ul class="n-ul">
+            <li>졸업예정일을 한 번 등록하면 <b>졸업까지 증명서 없이</b> 계속 구입할 수 있어요 (JR·PASMO)</li>
+            <li>이사·캠퍼스 변경으로 구간이 바뀌면 <b>새 증명서</b>로 다시 사야 해요</li>
+            <li>1개월권으로 먼저 써 보고, 다닐 것 같으면 3·6개월로 갈아타도 돼요</li>
+            <li>정기권 구간 안이라도 <b>特急·新幹線·グリーン車</b>는 별도 요금이에요</li>
+          </ul>
+        </div>
+
+        <div class="jp-say">
+          <p class="jp-t">창구에서 이렇게 말해요</p>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>通学定期券<rt>つうがくていきけん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>りたいです。</p>
+            <p class="jp-ko">통학정기권을 만들고 싶습니다.</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>通学証明書<rt>つうがくしょうめいしょ</rt></ruby>は これです。</p>
+            <p class="jp-ko">통학증명서는 이거예요. (증명서를 내며)</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>6<rt>ろく</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>で お<ruby>願<rt>ねが</rt></ruby>いします。</p>
+            <p class="jp-ko">6개월로 부탁합니다. (1개월은 「1か月」)</p>
+          </div>
+          <div class="jp-item">
+            <p class="jp-line"><ruby>JR<rt>ジェイアール</rt></ruby>と<ruby>地下鉄<rt>ちかてつ</rt></ruby>、<ruby>一枚<rt>いちまい</rt></ruby>に できますか。</p>
+            <p class="jp-ko">JR과 지하철을 한 장으로 할 수 있나요?</p>
+          </div>
+        </div>
+
+        <p class="fine">2026-12 확인. JR東日本「通学定期券に関するご案内」·東京メトロ「通勤・通学定期券」·モバイルSuica 안내 기준이에요. 지정학교 여부·증명서 서식·모바일 심사 시간은 학교와 역에 따라 달라질 수 있어요.</p>
       </div>
 
       <!-- ---------- 🏦 은행 한눈에 ---------- -->
@@ -3798,7 +3984,7 @@
     if(id){ navTab = id; }
     var hd = document.querySelector('header.top');
     var onMy = document.body.classList.contains('mypage-open');
-    var inDetail = document.body.classList.contains('p1-open') || document.body.classList.contains('detail-open');
+    var inDetail = document.body.classList.contains('p1-open') || document.body.classList.contains('detail-open') || document.body.classList.contains('care-open');
     var atHome = navTab === 'p0' && !onMy && !inDetail;
     if(hd){ hd.classList.toggle('at-home', atHome); }
     var bc = document.getElementById('backChip');
@@ -3816,6 +4002,7 @@
 
   function goBackPanel(){
     if(document.body.classList.contains('p1-open')){ closeP1Detail(); return; }
+    if(document.body.classList.contains('care-open')){ closeCareDetail(); return; }
     if(document.body.classList.contains('detail-open')){ closeDetail(); return; }
     if(document.body.classList.contains('mypage-open')){ closeMyPage(); return; }
     var prev = null;
@@ -3840,12 +4027,14 @@
     document.body.classList.remove('mypage-open');
     document.body.classList.remove('p1-open');
     document.body.classList.remove('detail-open');
+    document.body.classList.remove('care-open');
     p1Stack = [];
     showTab('pSearch');
     renderSearch();
   }
   function openTips(){
     document.body.classList.remove('mypage-open');
+    document.body.classList.remove('care-open');
     showTab('p4');
   }
   function openWrite(){
@@ -3874,6 +4063,7 @@
   if(backChipEl){
     backChipEl.addEventListener('click', function(){
       if(document.body.classList.contains('p1-open')){ closeP1Detail(); return; }
+      if(document.body.classList.contains('care-open')){ closeCareDetail(); return; }
       if(document.body.classList.contains('detail-open')){ closeDetail(); return; }
       if(document.body.classList.contains('mypage-open')){ closeMyPage(); return; }
       goHome();
@@ -3890,6 +4080,7 @@
   function goHome(keep){
     document.body.classList.remove('mypage-open');
     document.body.classList.remove('p1-open');
+    document.body.classList.remove('care-open');
     p1Stack = [];
     showTab('p0', keep);
     paintHome();
@@ -3897,6 +4088,7 @@
   function goMenu(tab, sub){
     if(!tab || !document.getElementById(tab)) return;
     document.body.classList.remove('mypage-open');
+    document.body.classList.remove('care-open');
     showTab(tab);
     if(sub){ showSub(sub); }
   }
@@ -4765,6 +4957,99 @@
     });
   }
 
+  /* ---------- detergent detail page ---------- */
+  var careDetail = document.getElementById('careDetail');
+  var careBody = document.getElementById('careBody');
+  var careBarName = document.getElementById('careBarName');
+  var careBack = document.getElementById('careBack');
+  var careFrom = 'list';
+  var careScroll = 0;
+
+  function careChipsHTML(c){
+    return '<div class="kws">'+c.kws.map(function(k){
+      return '<span class="kw dim"><span class="k">'+k.ja+'</span><span class="ko">('+k.ko+')</span></span>';
+    }).join('')+'</div>';
+  }
+
+  function buildCareDetail(it){
+    var c = it.c, p = it.p, mk = c.key+'.'+p.id;
+    return ''+
+      '<div class="d-top">'+
+        '<div class="d-photo"><img src="'+p.img+'" alt="'+p.name+' 제품 사진"></div>'+
+        '<div class="d-head">'+
+          '<h2 class="d-name">'+p.name+'</h2>'+
+          '<p class="d-ko">'+p.ko+'</p>'+
+          '<div class="badges"><span class="badge">'+c.ico+' '+c.ja+' · '+c.ko+'</span></div>'+
+          '<p class="d-when">'+p.note+'</p>'+
+          '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false">☆ 내 것</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="d-cols">'+
+        '<div class="d-sec">'+
+          '<h3>📦 출시 형태</h3>'+
+          '<ul class="c-forms">'+p.forms.map(function(f){ return '<li>'+f+'</li>'; }).join('')+'</ul>'+
+        '</div>'+
+        '<div class="d-sec">'+
+          '<h3>🧭 어떤 제품인지 · 추천 상황</h3>'+
+          '<p class="d-body">'+p.who+'</p>'+
+        '</div>'+
+        '<div class="d-sec">'+
+          '<h3>💡 사용 팁 · 주의사항</h3>'+
+          '<p class="d-body">'+p.tip+'</p>'+
+        '</div>'+
+        '<div class="d-sec">'+
+          '<h3>🔠 병에서 이 글자를 찾으세요</h3>'+ careChipsHTML(c) +
+        '</div>'+
+      '</div>'+
+      '<button class="d-back-big" type="button" id="cBack2">← 세제 구별표로 돌아가기</button>';
+  }
+
+  function openCareDetail(mk, from){
+    var it = findCareProd(mk);
+    if(!it || !careDetail || !careBody) return;
+    careFrom = (from === 'mypage') ? 'mypage' : 'list';
+    if(careFrom === 'mypage'){ document.body.classList.remove('mypage-open'); }
+    if(careBack){ careBack.textContent = careFrom === 'mypage' ? '← 마이페이지로' : '← 세제 구별표'; }
+    if(!document.body.classList.contains('care-open')){
+      careScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+    careBody.innerHTML = buildCareDetail(it);
+    if(careBarName){ careBarName.textContent = it.p.name; }
+    document.body.classList.remove('detail-open');
+    document.body.classList.add('care-open');
+    window.scrollTo(0, 0);
+    var sb = careBody.querySelector('.mark[data-mk]');
+    if(sb){
+      var on = isCareStar(mk);
+      sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      sb.textContent = on ? '★ 내 것' : '☆ 내 것';
+    }
+  }
+
+  function closeCareDetail(skipRestore){
+    document.body.classList.remove('care-open');
+    if(careFrom === 'mypage'){
+      careFrom = 'list';
+      if(careBack){ careBack.textContent = '← 세제 구별표'; }
+      openMyPage(true);
+      return;
+    }
+    showTab('p3', true);
+    showSub('care');
+    if(!skipRestore){ window.scrollTo(0, careScroll); }
+  }
+
+  if(careBack){ careBack.addEventListener('click', function(){ closeCareDetail(); }); }
+  if(careBody){
+    careBody.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var st = t.closest('[data-mk]');
+      if(st){ toggleCareStar(st.getAttribute('data-mk')); return; }
+      if(t.closest('#cBack2')){ closeCareDetail(); }
+    });
+  }
+
   /* ---------- 입국 → 첫 주 정착 흐름 (단계 완료 표시) ---------- */
   var stepBtns = document.querySelectorAll('.stepnum');
   Array.prototype.forEach.call(stepBtns, function(b){
@@ -4859,69 +5144,133 @@
     LS.set('med.note', note.value);
   });
 
-  /* ---------- detergent / care (2026-12：花王·ライオン·P&G公式商品画像) ---------- */
+  /* ---------- detergent / care (2026-12：花王·ライオン·P&G·ジョンソン·ネイチャーラボ公式で確認) ---------- */
   var CARE = [
     {
-      key:'wash', ico:'🫧', ja:'洗濯用洗剤', ko:'세탁세제',
-      kws:['洗濯用','洗たく用','部屋干し','ジェルボール'],
+      key:'wash', ico:'🫧', ja:'洗濯用洗剤', ko:'세탁용 세제',
+      kws:[{ja:'洗濯用',ko:'세탁용'},{ja:'洗たく用',ko:'세탁용'},{ja:'部屋干し',ko:'실내건조'},{ja:'ジェルボール',ko:'캡슐형'}],
       dims:['柔軟剤','食器用'],
       prods:[
-        { id:'attack-zero', name:'アタックZERO', note:'액체 380g · 드럼·통돌이 · 기름때에 강한 기본', img:'det-attack-zero.jpg' },
-        { id:'attack-ex', name:'アタック抗菌EX', note:'액체 720g · 냄새·세균까지 잡는 타입', img:'det-attack-ex.jpg' },
-        { id:'ariel-gelball', name:'アリエール ジェルボール', note:'자르는 젤볼 · 통에 넣기만 하면 끝', img:'det-ariel-gelball.jpg' },
-        { id:'nanox-one', name:'NANOX one', note:'초농축 액체 · 헹굼 1회 · 항균', img:'det-nanox-one.jpg' },
-        { id:'emal', name:'エマール', note:'중성 · 울·니트·손세탁용', img:'det-emal.jpg' }
+        { id:'attack-zero', name:'アタックZERO', ko:'아타쿠 제로 (농축 액체 세제)',
+          note:'액체 380g · 드럼·통돌이 · 기름때에 강한 기본', img:'det-attack-zero.jpg',
+          forms:['액체(농축) — 本体 · つめかえ 1,070g','ワンハンドタイプ (한 손으로 짜서 계량)','ドラム式専用 액체','パーフェクトスティック — 스틱형 분말 (같은 이름, 다른 제형)'],
+          who:'하루 입은 옷의 피지·기름때 냄새를 잡는 기본 세제. 드럼·통돌이 둘 다 되고 향이 세지 않아서 향에 예민하면 무난해요. 세제통 자동투입이 되는 세탁기면 액체를 넣어두고 쓰면 편해요.',
+          tip:'パーフェクトスティック은 스틱을 세탁조 바닥에 먼저 넣고 빨래를 그 위에 넣어요. 스피드·お急ぎ 코스는 필름이 덜 녹을 수 있어요. 「ドラム式専用」을 통돌이에 쓰면 거품이 과해져요.' },
+        { id:'attack-ex', name:'アタック抗菌EX', ko:'아타쿠 항균EX (액체 세제)',
+          note:'액체 720g · 냄새·세균까지 잡는 타입', img:'det-attack-ex.jpg',
+          forms:['액체 — 本体 720g · つめかえ (여러 용량)','部屋干し用 (초록 패키지)','ラク干しプラス (シワ 펴짐)','除菌アドバンス (산성 타입)','消臭ストロングジェル — 모두 액체, 분말·젤볼은 없어요'],
+          who:'땀·진흙때와 냄새, 세균까지 같이 잡고 싶을 때. 弱알칼리성 액체라 드럼·통돌이 모두 되고, 노란 얼룩 제거 성분이 들어간 2025년 이후 리뉴얼품이에요.',
+          tip:'같은 이름의 「除菌アドバンス」는 산성이라 ハイター(염소계)와 섞으면 안 돼요 — 병에 「まぜるな危険」이 붙어 있어요. 산소계 표백제·섬유유연제는 같이 써도 돼요.' },
+        { id:'ariel-gelball', name:'アリエール ジェルボール', ko:'아리에루 젤볼 (캡슐 세제)',
+          note:'자르는 젤볼 · 통에 넣기만 하면 끝', img:'det-ariel-gelball.jpg',
+          forms:['ジェルボール(4층 캡슐) — 本体 14개 · つめかえ 28~89개','라인업: 漂白剤つけおき級洗浄 / 部屋干し&スポーツ / 99%抗菌+防カビ / 微香 / シワ防止プラス','같은 브랜드에 액체(漂白剤レベル洗浄 등)와 초농축 MiRAi도 있어요'],
+          who:'계량이 귀찮고 손이 젖는 게 싫을 때. 1알(빨래 6kg까지) 넣으면 끝이고, 2알 쓰면 糸くずフィルター·배수구 냄새까지 잡아요. 실내건조가 많으면 部屋干し&スポーツ.',
+          tip:'반드시 세탁조 바닥에 먼저 넣고 빨래를 그 위에. 필름이 물에 닿아야 녹아요. 손이 젖은 채로 만지면 필름이 먼저 녹으니 마지막에 꺼내세요. 드럼·통돌이 공용.' },
+        { id:'nanox-one', name:'NANOX one', ko:'나녹스 원 (초농축 젤 세제)',
+          note:'초농축 액체 · 헹굼 1회 · 항균', img:'det-nanox-one.jpg',
+          forms:['액체(젤) — 本体 600g · つめかえ 765g / 1,080g / 1,530g','3가지: 洗浄プラス(흰) · ニオイ専用(보라) · PRO(청록) — 전부 액체'],
+          who:'냄새가 주 고민이면 보라색 ニオイ専用. 누런 얼룩·음식때·피가 고민이면 흰색 洗浄プラス. 둘 다 중성이라 색 옷이 걱정될 때도 무난해요.',
+          tip:'사용량이 10g(10mL)/물 30L로 아주 적어요. 액이 묽어서 캡 눈금을 꼭 보고 넣으세요. 원액이 세탁기 뚜껑·바닥에 묻으면 바로 물로 닦아야 해요(방치하면 플라스틱이 상해요).' },
+        { id:'emal', name:'エマール', ko:'에마루 (옷 전용 중성 세제)',
+          note:'중성 · 울·니트·손세탁용', img:'det-emal.jpg',
+          forms:['액체(중성) — 本体 460g · つめかえ 360g / 810g','향 2가지: リフレッシュグリーン / アロマティックブーケ (제형은 하나)'],
+          who:'울·니트·실크, 셔츠·원피스·다운까지. おしゃれ着 코스나 손세탁에 쓰는 중성 세제예요. 형광증백제·표백제 무첨가라 색 옷·니트가 걱정될 때 안전해요.',
+          tip:'세탁기는 おしゃれ着 코스(약한 물살), 손세탁은 물 30L에 약 40mL. 마지막 헹굼은 짧게. 표백이 필요한 얼룩엔 산소계 표백제만 쓰고 염소계는 절대 안 돼요.' }
       ],
       tip:'드럼식(ドラム式)은 「ドラム式専用」 표시를 확인하세요. 액체·젤볼은 드럼·통돌이 공용이 많은데, 분말은 통돌이 전용이 많아요. ジェルボール는 물을 적게 쓰는 드럼에서도 많이 써요.'
     },
     {
       key:'soft', ico:'🌸', ja:'柔軟剤', ko:'섬유유연제',
-      kws:['柔軟剤','ふんわり','香り','消臭'],
+      kws:[{ja:'柔軟剤',ko:'섬유유연제'},{ja:'ふんわり',ko:'포근함'},{ja:'香り',ko:'향기'},{ja:'消臭',ko:'탈취'}],
       dims:['洗濯用','漂白剤'],
       prods:[
-        { id:'soflan-premium', name:'ソフラン プレミアム消臭', note:'480mL · 실내건조·생건조 냄새에', img:'det-soflan.jpg' },
-        { id:'humming-flair', name:'ハミング フレア', note:'520mL · 향 12시간 · 향이 부드러움', img:'det-humming-flair.jpg' },
-        { id:'laundrin', name:'ランドリン 柔軟剤', note:'600mL · 향 좋은 프리미엄 타입', img:'det-laundrin.jpg' }
+        { id:'soflan-premium', name:'ソフラン プレミアム消臭', ko:'소후란 프리미엄 탈취 (섬유유연제)',
+          note:'480mL · 실내건조·생건조 냄새에', img:'det-soflan.jpg',
+          forms:['액체 — 本体 480mL · つめかえ 750mL / 1,300mL','향 3가지: フローラルアロマ / アロマソープ / フレッシュグリーンアロマ','계열: 汗臭ブロック(시트러스 소프) · ウルトラゼロ(무취 지향)'],
+          who:'방 안 건조·밤 건조로 생기는 냄새가 싫을 때. 항균 성분에 속건 효과까지 있어서 실내건조가 많은 집에 맞아요. 향은 세지 않고 비누 같은 쪽이에요.',
+          tip:'마지막 헹굼 물에 들어가는 제품이라 세제와 섞지 마세요. 자동투입구가 있으면 거기에 넣어요. 수건은 흡수력이 떨어질 수 있으니 조금만.' },
+        { id:'humming-flair', name:'ハミング フレア', ko:'하밍 플레어 (향 섬유유연제)',
+          note:'520mL · 향 12시간 · 향이 부드러움', img:'det-humming-flair.jpg',
+          forms:['액체 — 本体 520g · つめかえ 350g / 900g / 1,400g','향 5가지: アールグレイ&ピーチ · フローラルスウィート · アーバンフローラル · サボン デ サボン · フラワーハーモニー','같은 브랜드에 향 부스터(アロマビーズ)·ミスト도 있어요'],
+          who:'향이 12시간 남는 걸 노린 제품. 옷을 입고 움직일 때 향이 퍼지는 걸 원하면 이쪽이에요. 향이 있으니 학교·면접처럼 향이 부담되는 날엔 양을 줄이세요.',
+          tip:'향이 세서 빨래 양 대비 조금만 넣어요. アロマビーズ를 같이 쓰면 향이 과해질 수 있어요. 수건엔 적게.' },
+        { id:'laundrin', name:'ランドリン 柔軟剤', ko:'란드린 (프리미엄 향 유연제)',
+          note:'600mL · 향 좋은 프리미엄 타입', img:'det-laundrin.jpg',
+          forms:['액체 — 本体 600mL · つめかえ 480mL / 1,300mL','향: クラシックフローラル(대표) 외 티 라인(アールグレイ·ホワイトティー·ミルクティー 등)'],
+          who:'향 자체를 즐기고 싶을 때. クラシックフロラル은 2019년부터 향별 판매 1위인 대표 향이에요. 유연·정전기 방지도 기본으로 돼요.',
+          tip:'향이 진한 편이라 빨래 1.5kg에 10mL부터 시작해 보세요. 한국에서 쓰던 유연제와 냄새가 달라서 처음엔 조금만 넣는 게 좋아요.' }
       ],
       tip:'마지막 헹굼에 들어가는 제품이에요. 수건은 흡수력이 떨어질 수 있어서 자주 쓰는 건 조금만. 드럼은 자동투입구에 넣으면 돼요.'
     },
     {
       key:'oxygen', ico:'✨', ja:'漂白剤', ko:'표백제',
-      kws:['酸素系','色柄物にも','つけおき','ワイドハイター'],
+      kws:[{ja:'酸素系',ko:'산소계'},{ja:'色柄物にも',ko:'색·무늬 옷에도'},{ja:'つけおき',ko:'불리기'},{ja:'ワイドハイター',ko:'제품명'}],
       dims:['塩素系','キッチン用'],
       prods:[
-        { id:'widehaiter', name:'ワイドハイター EXパワー', note:'산소계 액체 · 색물 있는 옷에도', img:'det-widehaiter.jpg' },
-        { id:'haiter', name:'ハイター', note:'염소계 · 흰 옷·행주만 · 산성과 섞기 금지', img:'det-haiter.jpg' }
+        { id:'widehaiter', name:'ワイドハイター EXパワー', ko:'와이드하이터 EX파워 (산소계 표백제)',
+          note:'산소계 액체 · 색물 있는 옷에도', img:'det-widehaiter.jpg',
+          forms:['액체(농축) — 本体 · つめかえ','같은 시리즈: ワイドハイター(비농축 액체) · PROリキッド(抗菌·部屋干し) · PRO 粉末(분말)'],
+          who:'색 있는 옷을 흰옷처럼 만들지 않고 얼룩·누런 기운·냄새만 빼고 싶을 때. 산소계라 色柄物에도 쓸 수 있어요. 흰 무지 옷이라면 염소계(ハイター)가 더 강해요.',
+          tip:'세제와 함께 세탁조에 넣으면 끝. 얼룩엔 원액을 직접 바르고, 불리기는 30분(최대 2시간)까지 — 그 이상은 옷이 상해요. 분말 타입은 울·실크에 못 쓰고 액체는 돼요.' },
+        { id:'haiter', name:'ハイター', ko:'하이터 (염소계 표백제)',
+          note:'염소계 · 흰 옷·행주만 · 산성과 섞기 금지', img:'det-haiter.jpg',
+          forms:['액체(염소계) — 400mL / 650mL / 1,500mL','시리즈: キッチンハイター(주방) · 強力カビハイター(곰팡이) · トイレハイター — 전부 塩素系'],
+          who:'흰 무지 옷을 새것처럼 만들거나 행주·수건을 소독할 때. 표백·살균력이 산소계보다 훨씬 강해요. 대신 색·무늬 옷에는 절대 안 돼요.',
+          tip:'흰 무지(목·마·폴리에스테르·아크릴)만. 색·무늬, 울·실크·나일론·아세테이트·폴리우레탄은 못 써요. 산성 세제·식초·알코올·암모니아와 섞으면 유독가스 — 반드시 단독, 환기 필수, 고무장갑. 헹굼은 2회.' }
       ],
       tip:'「酸素系」는 색이 있는 옷에도 괜찮고, 「塩素系」(ハイター·カビキラー)는 흰 것만 + 반드시 단독으로. 염소계는 산성 세제·식초·トイレハイター와 섞으면 유독가스가 나요.'
     },
     {
-      key:'dish', ico:'🍽️', ja:'食器用洗剤', ko:'식기세제',
-      kws:['食器用','台所用','キッチン用','手肌にやさしい'],
+      key:'dish', ico:'🍽️', ja:'食器用洗剤', ko:'주방 세제',
+      kws:[{ja:'食器用',ko:'식기용'},{ja:'台所用',ko:'주방용'},{ja:'キッチン用',ko:'주방용'},{ja:'手肌にやさしい',ko:'손에 순함'}],
       dims:['洗濯用','浴室用'],
       prods:[
-        { id:'cucute', name:'キュキュット', note:'220mL · 향 선택 · 거품 잘 헹궈짐', img:'det-cucute.jpg' },
-        { id:'mama-lemon', name:'ママレモン', note:'레몬 향 클래식 · 가성비 좋은 대용량', img:'det-mama-lemon.jpg' }
+        { id:'cucute', name:'キュキュット', ko:'큐큐트 (주방 세제)',
+          note:'220mL · 향 선택 · 거품 잘 헹궈짐', img:'det-cucute.jpg',
+          forms:['액체 — 本体 240mL · つめかえ 1,250mL · 폼프 타입','같은 이름: 泡パック(거품 팩) · CLEAR泡スプレー · 食洗機用(식기세척기)'],
+          who:'기름때가 많은 일상 식기용. 거품이 오래가고 헹굴 때 확 빠지는 게 특징이에요. 스펀지·도마 소독도 되고, 손이 트면 ハンドマイルド 타입으로.',
+          tip:'1~2mL면 충분해요. 스펀지 소독은 원액 약 8mL를 골고루 묻혀 두면 되고, 도마는 원액 8mL 바른 뒤 20분 두었다 헹궈요. 흐르는 물에 식기는 5초 이상 헹구세요.' },
+        { id:'mama-lemon', name:'ママレモン', ko:'마마레몬 (주방 세제)',
+          note:'레몬 향 클래식 · 가성비 좋은 대용량', img:'det-mama-lemon.jpg',
+          forms:['액체 — 중 800mL · 특대 2,150mL (대용량 2종)'],
+          who:'가성비 좋은 대용량 레몬향. 1966년부터 나온 롱셀러로 플라스틱 식기의 기름때에 강해요. 야채·과일 씻는 용도로도 표기돼 있어요.',
+          tip:'야채·과일은 5분 이상 담가두지 말고 흐르는 물에 30초 이상 헹궈요. 식기는 5초 이상. 손이 건조하면 장갑을 끼세요.' }
       ],
       tip:'손이 트는 편이면 「手肌にやさしい」 표시를 찾아보세요. 상처 난 손에는 원액이 닿지 않게. 희석해서 쓰는 타입은 병 표기의 물 비율을 꼭 지키세요.'
     },
     {
-      key:'bath', ico:'🛁', ja:'お風呂用 · 浴室用', ko:'욕실 세제',
-      kws:['お風呂用','浴室用','ユニットバス用','水垢','カビ取り'],
+      key:'bath', ico:'🛁', ja:'浴室用洗剤', ko:'욕실 세제',
+      kws:[{ja:'お風呂用',ko:'욕실용'},{ja:'浴室用',ko:'욕실용'},{ja:'ユニットバス用',ko:'유닛바스용'},{ja:'水垢',ko:'물때'},{ja:'カビ取り',ko:'곰팡이 제거'}],
       dims:['トイレ用','食器用'],
       prods:[
-        { id:'bath-magiclin', name:'バスマジックリン', note:'485mL · 욕조·타일·바닥', img:'det-bath-magiclin.jpg' },
-        { id:'kabikiller', name:'カビキラー', note:'곰팡이 제거 · 염소계 · 환기 필수', img:'det-kabikiller.jpg' }
+        { id:'bath-magiclin', name:'バスマジックリン', ko:'바스매지크린 (욕실 세제)',
+          note:'485mL · 욕조·타일·바닥', img:'det-bath-magiclin.jpg',
+          forms:['スプレー — 泡立ちスプレー / パワフル泡洗浄(향 3종) / エアジェット(연속 분사) / エアジェット除菌EX'],
+          who:'욕조의 물때·바닥 미끈거림·비누때. エアジェット는 뿌리고 30초 뒤 물로 헹구면 문지르지 않아도 돼요. 핑크 물때·검은 곰팡이 예방까지면 パワフル泡洗浄.',
+          tip:'헹굼이 필요한 타입이라 마지막에 물로 충분히. 검은 곰팡이 제거는 이게 아니라 カビキラー(염소계)예요 — 물때엔 이거, 곰팡이엔 염소계로 나눠 쓰세요.' },
+        { id:'kabikiller', name:'カビキラー', ko:'카비킬러 (곰팡이 제거제)',
+          note:'곰팡이 제거 · 염소계 · 환기 필수', img:'det-kabikiller.jpg',
+          forms:['스프레이 — 400g / 650g / 1,000g','ラクラク連射ジェット · 電動スプレー · PRO最強ジェル(펜 타입 100g)','お風呂に置くだけ 防カビジェル — 예방용(제거 아님)'],
+          who:'욕실 고무패킹·타일 줄눈의 검은 곰팡이. 15cm 거리에서 뿌리고 수 분(심하면 20~30분) 두었다 물로 헹구면 돼요. 이미 핀 곰팡이엔 이거, 예방엔 置くだけジェル.',
+          tip:'塩素系 — 산성 세제·식초·알코올·암모니아와 절대 혼합 금지. 창·문 2곳 이상 열어 환기, 고무장갑·마스크·보안경 착용, 목욕 중 사용 금지. 천장엔 직접 뿌리지 말고 스펀지에 묻혀 바르세요. 금속 부속·울·실크엔 쓰지 마세요.' }
       ],
       tip:'カビキラー 같은 塩素系 곰팡이 제거제는 酸性 세제와 섞으면 위험해요. 반드시 환기하고, 장갑을 끼고 쓰세요. 퇴실 전 청소할 때도 같아요.'
     },
     {
-      key:'toilet', ico:'🚽', ja:'トイレ用', ko:'화장실 세제',
-      kws:['トイレ用','便器用','便器','消臭'],
+      key:'toilet', ico:'🚽', ja:'トイレ用洗剤', ko:'화장실 세제',
+      kws:[{ja:'トイレ用',ko:'화장실용'},{ja:'便器用',ko:'변기용'},{ja:'便器',ko:'변기'},{ja:'消臭',ko:'탈취'}],
       dims:['お風呂用','キッチン用'],
       prods:[
-        { id:'toilet-magiclin', name:'トイレマジックリン', note:'350mL · 변기 안쪽·바닥 스프레이', img:'det-toilet-magiclin.jpg' },
-        { id:'look-toilet', name:'ルックプラス トイレクレンジング', note:'300mL · 60초 뿌리고 물로만', img:'det-look-toilet.jpg' }
+        { id:'toilet-magiclin', name:'トイレマジックリン', ko:'토이레매지크린 (화장실 세제)',
+          note:'350mL · 변기 안쪽·바닥 스프레이', img:'det-toilet-magiclin.jpg',
+          forms:['消臭・洗浄スプレー (스프레이 — ミント·ローズ·シトラス 등)','こすらずスッキリ泡パック (거품 타입)','流すだけで勝手にキレイ (탱크 위 설치형)'],
+          who:'변기 안쪽 얼룩 + 사용 후 냄새 + 변좌·바닥 닦기까지 한 병. 거품 팩은 뿌려두고 5분 뒤 물만 내리면 돼요. 매일 쓰기엔 스프레이가 편해요.',
+          tip:'흰 나무처럼 물이 스며드는 재질과 대리석엔 쓰지 마세요. 브러시 소독은 스프레이 약 10회 뿌려 5분 두고 헹궈요 — 1시간 이상 방치하면 브러시 금속부품이 상해요.' },
+        { id:'look-toilet', name:'ルックプラス トイレクレンジング', ko:'룩플러스 토이레크렌징',
+          note:'300mL · 60초 뿌리고 물로만', img:'det-look-toilet.jpg',
+          forms:['거품 스프레이 — クールシトラス / ミンティフレッシュ (2향)'],
+          who:'평소 청소용. 변기 안쪽에 뿌리고 60초 뒤 물만 내리면 문지르지 않아도 돼요. 변좌·바닥도 이 한 병으로 닦을 수 있고 중성이라 부담이 적어요.',
+          tip:'이미 붙은 검은 때·요석은 이걸로 안 지워져요. 그건 산성 세제나 브러시로 먼저 떼고, 이건 매일 청소용으로 쓰세요. 일주일에 2회면 약 2개월 써요.' }
       ],
       tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽. ルックプラス는 거품을 내어 60초 두고 물을 내리면 돼서 브러시 없이 쓸 수 있어요.'
     }
@@ -4933,21 +5282,42 @@
     card.className = 'care-card';
     card.setAttribute('data-care-key', c.key);
     card.innerHTML =
-      '<div class="care-head"><span class="ico">'+c.ico+'</span><h3>'+c.ja+'</h3><span class="ko">'+c.ko+'</span></div>'+
+      '<div class="care-head"><span class="ico">'+c.ico+'</span><h3>'+c.ja+'<span class="ko"> · '+c.ko+'</span></h3></div>'+
       '<p class="kw-label">병에서 이 글자를 찾으세요</p>'+
-      '<div class="kws">'+c.kws.map(function(k){return '<span class="kw">'+k+'</span>';}).join('')+'</div>'+
+      '<div class="kws">'+c.kws.map(function(k){return '<span class="kw"><span class="k">'+k.ja+'</span><span class="ko">('+k.ko+')</span></span>';}).join('')+'</div>'+
       '<div class="prods">'+
         c.prods.map(function(p){
-          return '<div class="prod">'+
+          var mk = c.key+'.'+p.id;
+          return '<div class="prod" role="button" tabindex="0" data-care-open="'+mk+'" aria-label="'+p.name+' 상세 보기">'+
                    (p.img ? '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' 제품 사진" loading="lazy"></div>' : '')+
                    '<span class="pn">'+p.name+'<small>'+p.note+'</small></span>'+
-                   '<button class="mark" type="button" data-mk="'+c.key+'.'+p.id+'" aria-pressed="false">☆ 내 것</button></div>';
+                   '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false">☆ 내 것</button>'+
+                   '<span class="pgo" aria-hidden="true">›</span></div>';
         }).join('')+
       '</div>'+
       '<p class="tip">'+c.tip+'</p>';
     careList.appendChild(card);
   });
 
+  /* 카드 안 별표는 별 토글, 나머지는 상세 열기 */
+  if(careList){
+    careList.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var st = t.closest('[data-mk]');
+      if(st){ e.preventDefault(); e.stopPropagation(); toggleCareStar(st.getAttribute('data-mk')); return; }
+      var pr = t.closest('[data-care-open]');
+      if(pr){ openCareDetail(pr.getAttribute('data-care-open')); }
+    });
+    careList.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t.closest('[data-mk]')) return;
+      var pr = t.closest('[data-care-open]');
+      if(pr){ e.preventDefault(); openCareDetail(pr.getAttribute('data-care-open')); }
+    });
+  }
   var marks = document.querySelectorAll('.mark');
   marks.forEach(function(b){
     var mk = b.dataset.mk;
@@ -4955,7 +5325,6 @@
       b.setAttribute('aria-pressed','true');
       b.textContent = '★ 내 것';
     }
-    b.addEventListener('click', function(){ toggleCareStar(mk); });
   });
 
   /* ---------- 입주 초기 필수템 (2026-12 확인) ---------- */
@@ -6113,14 +6482,14 @@
 
   function careItemHTML(it){
     var on = isCareStar(it.mk);
-    return '<div class="mp-item">' +
+    return '<div class="mp-item" data-open-care="' + esc(it.mk) + '">' +
       '<div class="mp-ico" aria-hidden="true">' + it.c.ico + '</div>' +
       '<div class="mp-body">' +
-        '<div class="mp-nm">' + esc(it.p.name) + '<small>' + esc(it.c.ko) + '</small></div>' +
+        '<div class="mp-nm">' + esc(it.p.name) + '<small>' + esc(it.p.ko) + '</small></div>' +
         '<div class="mp-when">' + esc(it.c.ja) + ' · ' + esc(it.p.note) + '</div>' +
       '</div>' +
       '<div class="mp-acts">' +
-        '<button class="mp-open" type="button" data-goto-care="' + esc(it.c.key) + '">구별표 ›</button>' +
+        '<button class="mp-open" type="button" data-open-care="' + esc(it.mk) + '">자세히 ›</button>' +
         starBtnHTML(on, 'data-star-care', it.mk, false) +
       '</div>' +
     '</div>';
@@ -6214,6 +6583,7 @@
   function openMyPage(restore){
     if(!restore){ myScroll = window.pageYOffset || document.documentElement.scrollTop || 0; }
     document.body.classList.remove('detail-open');
+    document.body.classList.remove('care-open');
     document.body.classList.remove('p1-open');
     document.body.classList.add('mypage-open');
     renderMyPage();
@@ -6288,6 +6658,8 @@
       if(sc){ e.stopPropagation(); toggleCareStar(sc.getAttribute('data-star-care')); return; }
       var om = t.closest('[data-open-med]');
       if(om){ openDetail(om.getAttribute('data-open-med'), 'mypage'); return; }
+      var oc = t.closest('[data-open-care]');
+      if(oc){ closeMyPage(); openCareDetail(oc.getAttribute('data-open-care'), 'mypage'); return; }
       var gc = t.closest('[data-goto-care]');
       if(gc){ closeMyPage(); showTab('p3'); goToCareCard(gc.getAttribute('data-goto-care')); return; }
       var jp = t.closest('[data-jump]');
@@ -6311,6 +6683,7 @@
     'carriers': '📱 통신사 한눈에',
     'carriers-step': '통신사 개통 과정',
     'address': '① 주소 등록',
+    'commuterPass': '🚆 통학정기권',
     'banks': '🏦 은행 한눈에',
     'banks-step': '계좌 만드는 과정'
   };
@@ -6489,10 +6862,16 @@
         function(){ showTab('p2'); openDetail(m.id, 'list'); });
     });
     CARE.forEach(function(c){
-      var names = c.prods.map(function(pr){ return pr.name + ' ' + pr.note; }).join(' · ');
+      var names = c.prods.map(function(pr){ return pr.name + ' ' + pr.ko; }).join(' · ');
+      var kwstr = (c.kws || []).map(function(k){ return k.ja + ' ' + k.ko; }).join(' ');
       qAdd(c.ico, '세제', c.ko + ' · ' + c.ja, names,
-        ['세제', '생활용품', c.ja, (c.kws || []).join(' '), (c.dims || []).join(' '), c.tip].join(' '),
+        ['세제', '생활용품', c.ja, c.ko, kwstr, (c.dims || []).join(' '), c.tip].join(' '),
         function(){ showTab('p3'); goToCareCard(c.key); });
+      c.prods.forEach(function(pr){
+        qAdd(c.ico, '세제', pr.name + ' · ' + pr.ko, pr.note,
+          ['세제', '생활용품', c.ja, c.ko, pr.name, pr.ko, pr.note, pr.who, pr.forms.join(' '), kwstr].join(' '),
+          function(){ showTab('p3'); showSub('care'); openCareDetail(c.key + '.' + pr.id); });
+      });
     });
     MV.forEach(function(v){
       qAdd(v.em || '🏡', '입주템', v.ko + ' · ' + v.ja, v.kr + ' · ' + v.where.join(', '),
@@ -6545,6 +6924,9 @@
     qAdd('🏛️', '입국', '주소 등록 · 전입신고', '14일 이내 · 시청·구청 5단계',
       '주소 등록 전입신고 転入届 시청 구청 14일 과태료 재류카드 뒷면 마이넘버 건강보험',
       function(){ goP1View('address', '3'); });
+    qAdd('🚆', '입국', '통학정기권 발급 (通学定期券)', '통학증명서 · 역 창구/모바일 Suica · 1·3·6개월',
+      '통학정기권 通学定期券 定期券 通学証明書 통학증명서 학생증 교통카드 Suica PASMO モバイルSuica みどりの窓口 定期券うりば 通勤定期券 1ヶ月 3ヶ月 6ヶ月 개찰구',
+      function(){ goP1View('commuterPass', '4'); });
     qAdd('🏦', '입국', '은행 한눈에 (유초·미쓰비시UFJ·미즈호)', '통장 개설 조건 비교',
       '은행 통장 계좌 유초 ゆうちょ 유초은행 유초은행계좌 미쓰비시UFJ 미즈호 재류기간 6개월 학생증 개설',
       function(){ goP1View('banks', '3'); });
