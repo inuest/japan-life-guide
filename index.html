@@ -37,6 +37,12 @@
     --rec-solid:#B45309; --rec-solid-text:#FFFFFF;
     --type-bg:#EEF2F7; --type-text:#3F4E5F; --type-line:#D6DFE9;
     --sky-bg:#E0F2FE;  --sky-text:#0369A1;  --sky-line:#BAE6FD;
+    /* 통신사 4분류 뱃지 — 대형 · 온라인 · 계열 · 저가 */
+    --cat-mno:#1E3A8A;  --cat-mno-fg:#FFFFFF;
+    --cat-on:#0F766E;   --cat-on-fg:#FFFFFF;
+    --cat-sub:#B45309;  --cat-sub-fg:#FFFFFF;
+    --cat-mvno:#6D28D9; --cat-mvno-fg:#FFFFFF;
+    --cat-tbl-text:#111827;
     --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
     --radius:18px;
   }
@@ -70,6 +76,11 @@
       --rec-solid:#F59E0B; --rec-solid-text:#2A1A00;
       --type-bg:#1D2A33; --type-text:#C3D0DC; --type-line:#2F404D;
       --sky-bg:#0C2C3F;  --sky-text:#7DD3FC;  --sky-line:#17475F;
+      --cat-mno:#8BA9F7;  --cat-mno-fg:#0B1733;
+      --cat-on:#5FD9C8;   --cat-on-fg:#04241F;
+      --cat-sub:#F5C26B;  --cat-sub-fg:#2A1A00;
+      --cat-mvno:#C9B6FA; --cat-mvno-fg:#1D1140;
+      --cat-tbl-text:#F8FAFC;
       --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
     }
   }
@@ -884,7 +895,7 @@
   body.p1-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   .p1view{animation:fade .18s ease}
   .dv-h{font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;margin:2px 0 0;word-break:keep-all}
-  .dv-lead{font-size:14px;line-height:1.65;color:var(--muted);margin:7px 0 14px}
+  .dv-lead{font-size:14px;line-height:1.65;color:var(--muted);margin:7px 0 14px;word-break:keep-all}
   .dv-lead b{color:var(--text);font-weight:750}
 
   .pick-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;margin:0 0 10px}
@@ -921,22 +932,33 @@
   .pg.rec{color:var(--rec-solid-text);background:var(--rec-solid);border-color:var(--rec-solid);font-weight:850}
 
   /* ===== 통신사: 4분류 표 · 7곳 카드 ===== */
-  .cat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:2px 12px;margin:0 0 10px}
-  .cat-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+  .cat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:4px 14px;margin:0 0 10px}
+  .cat-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:11px;align-items:start;padding:13px 0;border-top:1px solid var(--line)}
   .cat-row:first-child{border-top:0}
-  .cat-k{font-size:11.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--text);word-break:keep-all}
-  .cat-k span{display:block;margin-top:2px;font-size:8.5px;font-weight:800;letter-spacing:.05em;color:var(--muted)}
-  .cat-v{font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all;min-width:0}
-  .cat-v b{color:var(--text);font-weight:750}
+  .cat-k{font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--cat-tbl-text);word-break:keep-all}
+  .cat-k span{display:block;margin-top:3px;font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--cat-tbl-text)}
+  .cat-k.mno,.cat-k.on,.cat-k.sub,.cat-k.mvno{position:relative;padding-left:12px}
+  .cat-k.mno::before,.cat-k.on::before,.cat-k.sub::before,.cat-k.mvno::before{content:"";position:absolute;left:0;top:.32em;width:7px;height:7px;border-radius:2px}
+  .cat-k.mno::before{background:var(--cat-mno)}
+  .cat-k.on::before{background:var(--cat-on)}
+  .cat-k.sub::before{background:var(--cat-sub)}
+  .cat-k.mvno::before{background:var(--cat-mvno)}
+  .cat-v{font-size:13.5px;line-height:1.6;color:var(--cat-tbl-text);word-break:keep-all;min-width:0}
   .cr-hint{display:grid;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 4px;font-size:12px;line-height:1.55;color:var(--text);word-break:keep-all}
   .cr-hint b{color:var(--accent-2);font-weight:800}
   @media (prefers-color-scheme: dark){.cr-hint b{color:var(--accent)}}
-  /* 통신사 종류 뱃지 — 의미 뱃지와 경쟁하지 않게 슬레이트·스카이 계열 */
-  .cr-badge{flex:none;font-size:9.5px;font-weight:800;letter-spacing:.01em;line-height:1.6;border-radius:999px;padding:1px 7px;white-space:nowrap;color:var(--type-text);background:var(--type-bg);border:1px solid var(--type-line)}
-  .cr-badge.mno{color:var(--type-text);background:var(--type-bg);border-color:color-mix(in srgb,var(--type-text) 34%, transparent);font-weight:850}
-  .cr-badge.on{color:var(--sky-text);background:var(--sky-bg);border-color:var(--sky-line)}
-  .cr-badge.sub{color:var(--type-text);background:var(--surface-2);border:1px solid var(--type-line)}
-  .cr-badge.mvno{color:var(--type-text);background:var(--type-bg);border-color:var(--type-line)}
+  /* 통신사 종류 뱃지 — 4분류마다 다른 색, 장점·단점·유학생(파스텔)과 구분되는 진한 채움 */
+  .cr-badge{flex:none;font-size:10px;font-weight:800;letter-spacing:.01em;line-height:1.7;border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--type-text);background:var(--type-bg);border:1px solid var(--type-line)}
+  .cr-badge.mno{color:var(--cat-mno-fg);background:var(--cat-mno);border-color:var(--cat-mno);font-weight:850}
+  .cr-badge.on{color:var(--cat-on-fg);background:var(--cat-on);border-color:var(--cat-on);font-weight:850}
+  .cr-badge.sub{color:var(--cat-sub-fg);background:var(--cat-sub);border-color:var(--cat-sub);font-weight:850}
+  .cr-badge.mvno{color:var(--cat-mvno-fg);background:var(--cat-mvno);border-color:var(--cat-mvno);font-weight:850}
+  /* 분류가 아닌 조건 표시 — 점선 테두리로 구분 */
+  .cr-badge.pre{color:var(--warn-text);background:var(--warn-bg);border:1px dashed var(--warn-line);font-weight:750}
+  /* 추천 — 분류 색과 겹치지 않는 검정(다크: 흰색) 알약 */
+  .cr-pick{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:850;letter-spacing:.01em;line-height:1.7;border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--ink-text);background:var(--ink);border:1px solid var(--ink)}
+  .cr-pick::before{content:"\2605";font-size:8.5px;line-height:1}
+  .cr-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 11px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--muted);word-break:keep-all}
   .cr-rows{display:grid;gap:6px;margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
   .cr-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start}
   .cr-k{font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1.9;border-radius:6px;text-align:center;white-space:nowrap}
@@ -953,8 +975,8 @@
     .cr-k{justify-self:start;padding:0 6px;margin-top:1px}
   }
   @media (min-width:560px){
-    .cat-row{grid-template-columns:96px;gap:12px;padding:11px 0}
-    .cat-v{font-size:13px}
+    .cat-row{grid-template-columns:104px;gap:13px;padding:14px 0}
+    .cat-v{font-size:14px}
   }
 
   /* ===== 전화번호: 한눈에 비교표 ===== */
@@ -1053,6 +1075,32 @@
   .dv-sub > li{position:relative;padding-left:11px;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
   .dv-sub > li::before{content:"";position:absolute;left:2px;top:.64em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
   .dv-sub > li b{color:var(--text);font-weight:800}
+
+  /* ===== 주소 등록 — 준비물 3칸 + ↓ 순서도 ===== */
+  .adp-req{margin:15px 0 16px}
+  .adp-req-t{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--accent-2)}
+  .adp-req-t::after{content:"";flex:1;height:1px;background:var(--line)}
+  @media (prefers-color-scheme: dark){.adp-req-t{color:var(--accent)}}
+  .adp-req-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .adp-req-g.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:359px){.adp-req-g.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+  .adp-req-b{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 5px 9px;text-align:center}
+  .adp-req-b b{display:block;font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+  .adp-req-b span{display:block;margin-top:3px;font-size:10.5px;font-weight:600;line-height:1.35;color:var(--muted);word-break:keep-all}
+
+  .adf{list-style:none;margin:0 0 16px;padding:0;counter-reset:adfs}
+  .adf > li{min-width:0}
+  .adf-b{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px 12px 45px}
+  .adf-b::before{counter-increment:adfs;content:counter(adfs);position:absolute;left:12px;top:12px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;line-height:1;color:var(--ink-text);background:var(--ink)}
+  @media (prefers-color-scheme: dark){
+    .adf-b::before{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 38%, transparent)}
+  }
+  .adf-t{margin:0;font-size:14px;font-weight:800;line-height:1.42;letter-spacing:-.02em;color:var(--text);word-break:keep-all}
+  .adf-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+  .adf-l > li{position:relative;padding-left:10px;font-size:12px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .adf-l > li::before{content:"";position:absolute;left:1px;top:.64em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+  .adf-l > li b{color:var(--text);font-weight:800}
+  .adf-ar{display:flex;align-items:center;justify-content:center;height:27px;font-size:15px;font-weight:700;line-height:1;color:var(--muted);opacity:.6}
 
   .dv-checks{list-style:none;margin:0;padding:0;display:grid;gap:7px}
   .dv-checks li{font-size:12.5px;line-height:1.55;color:var(--text);padding-left:18px;position:relative;word-break:keep-all}
@@ -3069,19 +3117,19 @@
 
         <div class="cat-card">
           <div class="cat-row">
-            <div class="cat-k">대형 통신사<span>MNO</span></div>
-            <div class="cat-v">docomo · au · SoftBank · <b>Rakuten Mobile</b></div>
+            <div class="cat-k mno">대형 통신사<span>MNO</span></div>
+            <div class="cat-v">docomo · au · SoftBank · Rakuten Mobile</div>
           </div>
           <div class="cat-row">
-            <div class="cat-k">온라인 전용 요금제<span>ONLINE</span></div>
+            <div class="cat-k on">온라인 전용 요금제<span>ONLINE</span></div>
             <div class="cat-v">ahamo · povo · LINEMO</div>
           </div>
           <div class="cat-row">
-            <div class="cat-k">계열 저가 브랜드<span>SUB BRAND</span></div>
+            <div class="cat-k sub">계열 저가 브랜드<span>SUB BRAND</span></div>
             <div class="cat-v">UQ mobile · Y!mobile</div>
           </div>
           <div class="cat-row">
-            <div class="cat-k">저가 SIM<span>MVNO</span></div>
+            <div class="cat-k mvno">저가 SIM<span>MVNO</span></div>
             <div class="cat-v">IIJmio · mineo · 日本通信SIM · NUROモバイル · HISモバイル · イオンモバイル 등</div>
           </div>
         </div>
@@ -3099,10 +3147,13 @@
           </div>
         </div>
 
+        <p class="cr-legend"><span class="cr-pick">추천</span>한국 유학생·재일 한국인에게 가장 많이 권해지는 4곳</p>
+
         <div class="pick-card">
           <div class="pc-top">
             <span class="cr-badge mno">대형 통신사</span>
             <span class="pc-name">라쿠텐 모바일</span>
+            <span class="cr-pick">추천</span>
             <span class="pc-ja">楽天モバイル</span>
           </div>
           <p class="pc-price">3GB 1,078엔 · 20GB 2,178엔 · 무제한 3,278엔 <small class="cr-sub">/ 월 · 세금 포함 · 테더링 무료</small></p>
@@ -3159,6 +3210,7 @@
           <div class="pc-top">
             <span class="cr-badge on">온라인 전용</span>
             <span class="pc-name">ahamo</span>
+            <span class="cr-pick">추천</span>
             <span class="pc-ja">ドコモ 망</span>
           </div>
           <p class="pc-price">40GB 3,135엔 · 60GB 4,125엔 <small class="cr-sub">120GB 5,115엔 · 5분 통화 무료 포함</small></p>
@@ -3173,6 +3225,7 @@
           <div class="pc-top">
             <span class="cr-badge on">온라인 전용</span>
             <span class="pc-name">라인모</span>
+            <span class="cr-pick">추천</span>
             <span class="pc-ja">LINEMO · SoftBank 망</span>
           </div>
           <p class="pc-price">3GB 990엔 · 10GB 2,090엔 · 30GB 2,970엔 <small class="cr-sub">/ 월 · 세금 포함</small></p>
@@ -3187,6 +3240,7 @@
           <div class="pc-top">
             <span class="cr-badge on">온라인 전용</span>
             <span class="pc-name">povo 2.0</span>
+            <span class="cr-pick">추천</span>
             <span class="pc-ja">au 망</span>
           </div>
           <p class="pc-price">기본료 0엔 + 토핑 <small class="cr-sub">30GB/30일 2,780엔</small></p>
@@ -3248,7 +3302,7 @@
 
         <div class="pick-card">
           <div class="pc-top">
-            <span class="cr-badge sub">주소 등록 전</span>
+            <span class="cr-badge pre">주소 등록 전</span>
             <span class="pc-name">Sakura Mobile · GTN Mobile</span>
             <span class="pc-badge">한국어 · 영어</span>
           </div>
@@ -3270,16 +3324,73 @@
         <h2 class="dv-h">통신사 개통하는 과정</h2>
         <p class="dv-lead">순서만 지키면 어렵지 않아요. <b>임시 회선 → 주소 등록 → 본인 명의 개통</b> 순서가 핵심이에요.</p>
 
-        <ol class="dv-steps">
-          <li><b>출국 전</b> — <b>핸드폰 설정</b>에서 SIM 잠금이 풀려 있는지 확인하세요(아이폰은 설정 › 일반 › 정보 › SIM 잠금, 안드로이드는 설정 › 휴대전화 정보 › SIM 상태 — 기기마다 이름이 조금 달라요). eSIM 지원 기종인지 보고, 한국 번호로 오는 인증문자를 받을 수 있게 열어두세요.</li>
-          <li><b>입국 직후 (주소 등록 전)</b> — 공항에서 유심·eSIM을 받거나 Sakura·GTN에 온라인 신청. 이 단계는 데이터만 있으면 되니 싼 걸로 버티면 돼요.</li>
-          <li><b>전입신고 + 계좌 개설 후</b> — 재류카드 뒷면에 주소가 찍히면 楽天モバイル·ahamo·LINEMO·povo로 갈아타요. 번호를 유지하려면 <b>MNP 예약번호</b>(유효 15일)를 먼저 받아야 해요. <b>매장에서 개통</b>하려면 고른 통신사의 단독 매장(ドコモショップ·auショップ·SoftBankショップ 등)이나 <b>ビックカメラ</b>처럼 여러 통신사 카운터가 한곳에 모인 가전양판점이 비교·개통에 편해요.</li>
-          <li><b>갈아탄 뒤</b> — 한국 번호는 지우지 말고 <b>듀얼 SIM</b>으로 남겨두세요. 은행·본인인증 문자가 한국 번호로 오는 경우가 많아요.</li>
-        </ol>
-
-        <div class="prep-chips">
-          <span>여권</span><span>재류카드 (뒷면 주소)</span><span>결제수단 (일본 카드/계좌)</span><span>한국 번호</span><span>마이넘버 (일부)</span>
+        <div class="adp-req">
+          <p class="adp-req-t">준비물</p>
+          <div class="adp-req-g four">
+            <div class="adp-req-b"><b>재류카드</b><span>뒷면 주소</span></div>
+            <div class="adp-req-b"><b>여권</b><span>본인확인</span></div>
+            <div class="adp-req-b"><b>카드·통장</b><span>결제수단</span></div>
+            <div class="adp-req-b"><b>이메일·폰</b><span>인증번호</span></div>
+          </div>
         </div>
+
+        <ol class="adf">
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">출국 전 — 폰 설정부터</p>
+              <ul class="adf-l">
+                <li><b>SIM 잠금</b> 풀려 있는지 확인 — iPhone 설정 › 일반 › 정보 › SIM 잠금 / Android 설정 › 휴대전화 정보 › SIM 상태</li>
+                <li>eSIM 지원 기종인지 확인</li>
+                <li>한국 번호로 오는 <b>인증문자</b> 받을 수 있게 열어두기</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">입국 직후 — 임시 회선으로 버티기</p>
+              <ul class="adf-l">
+                <li>공항에서 유심·eSIM, 또는 <b>Sakura · GTN</b>에 온라인 신청</li>
+                <li>주소 등록 전엔 데이터만 되면 충분 — 싼 걸로</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">주소 등록 후 — 온라인 vs 매장</p>
+              <ul class="adf-l">
+                <li><b>온라인</b>: 楽天モバイル · ahamo · LINEMO · povo</li>
+                <li><b>매장</b>: ドコモショップ · auショップ · SoftBankショップ</li>
+                <li>여러 통신사 비교는 <b>ビックカメラ</b> 같은 가전양판점이 편해요</li>
+                <li>번호 유지면 <b>MNP 예약번호</b>(유효 15일) 먼저</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">본인확인 · 신청</p>
+              <ul class="adf-l">
+                <li>재류카드(뒷면 주소) + 여권</li>
+                <li>결제 카드·통장은 <b>본인 명의</b></li>
+                <li>온라인은 eKYC, 매장은 창구에서 접수</li>
+                <li>마이넘버카드는 일부 절차에서만</li>
+              </ul>
+            </div>
+          </li>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">유심·eSIM 받고 첫 통화</p>
+              <ul class="adf-l">
+                <li>유심은 우편·매장 수령, eSIM은 QR로 바로</li>
+                <li>APN 설정 후 데이터·통화 확인</li>
+                <li>한국 번호는 지우지 말고 <b>듀얼 SIM</b> — 은행·본인인증 문자가 와요</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
 
         <div class="note">20세 이상이면 부모 동의 없이 본인 명의로 개통돼요. 계약 명의는 반드시 <b>본인</b>으로 — 나중에 계좌·집 계약 때 이름이 맞아야 해요.</div>
         <p class="fine">재류카드에 주소가 없거나 결제 카드가 해외 발행이면 온라인 개통(eKYC)에서 막혀요. 그래서 「임시 개통 → 갈아타기」 순서가 편해요.</p>
@@ -3290,35 +3401,55 @@
         <h2 class="dv-h">① 주소 등록 · 전입신고</h2>
         <p class="dv-lead">주소를 정한 날부터 <b>14일 이내</b>, 시청·구청에서 전입신고.<br>재류카드 뒷면에 주소가 찍히면 그때부터 <b>폰·계좌</b>가 열려요.</p>
 
-        <ol class="dv-steps">
-          <li><b>창구 찾기</b> — 시청·구청의 <b>転入届</b> 창구(住民課·市民課)
-            <ul class="dv-sub">
-              <li>운영 시간은 지자체마다 달라요 → <b>구청·시청 홈페이지</b>에서 확인</li>
-              <li><b>3월 이사철</b>(중순~말)엔 주말(토·일) <b>임시 개청</b>하는 곳도 있어요</li>
-            </ul>
+        <div class="adp-req">
+          <p class="adp-req-t">준비물</p>
+          <div class="adp-req-g">
+            <div class="adp-req-b"><b>재류카드</b><span>미발급 시 여권</span></div>
+            <div class="adp-req-b"><b>여권</b><span>건강보험·연금용</span></div>
+            <div class="adp-req-b"><b>학생증</b><span>또는 재학증명서</span></div>
+          </div>
+        </div>
+
+        <ol class="adf">
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">장소 — 구야쿠쇼(区役所) · 시야쿠쇼(市役所)</p>
+              <ul class="adf-l">
+                <li><b>転入届</b> 창구 · 住民課 / 市民課</li>
+                <li>운영 시간은 지자체 홈페이지에서 확인</li>
+                <li>3월 이사철엔 주말(토·일) 임시 개청하는 곳도</li>
+              </ul>
+            </div>
           </li>
-          <li><b>준비물</b> — <b>재류카드</b> (공항에서 못 받았으면 <b>여권</b>)
-            <ul class="dv-sub">
-              <li>건강보험·연금 신청에 쓸 <b>여권</b>과 <b>학생증(재학증명서)</b>도 챙기기</li>
-              <li>신고서는 창구에 있어요</li>
-            </ul>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">신고서 창구에서 작성</p>
+              <ul class="adf-l">
+                <li>창구 비치 양식에 새 주소 · 이름 · 생년월일 · 전 주소</li>
+                <li>일본어 주소는 계약서·안내문 표기 그대로</li>
+              </ul>
+            </div>
           </li>
-          <li><b>신고서 작성</b> — 새 주소·이름·생년월일·전 주소
-            <ul class="dv-sub">
-              <li>일본어 주소는 계약서·안내문에 적힌 표기 그대로</li>
-            </ul>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">재류카드 뒷면에 주소 기재</p>
+              <ul class="adf-l">
+                <li>창구에서 바로 기재 → 폰·계좌 개통</li>
+                <li>공항에서 못 받았으면 카드가 우편으로</li>
+              </ul>
+            </div>
           </li>
-          <li><b>재류카드 뒷면에 주소 기재</b> — 창구에서 바로
-            <ul class="dv-sub">
-              <li>이게 끝나야 폰·계좌가 열려요</li>
-              <li>카드를 못 받았으면 이 단계는 없어요 → 주소가 찍힌 카드가 우편으로</li>
-            </ul>
-          </li>
-          <li><b>같이 신청</b> — <b>국민건강보험</b> · <b>국민연금 학생납부특례</b>
-            <ul class="dv-sub">
-              <li><b>마이넘버카드</b>도 이때 창구에서 같이 물어보기</li>
-              <li>통지서는 보통 <b>2~3주</b> 뒤 우편으로</li>
-            </ul>
+          <li class="adf-ar" aria-hidden="true">↓</li>
+          <li>
+            <div class="adf-b">
+              <p class="adf-t">국민건강보험 · 국민연금 · 마이넘버카드</p>
+              <ul class="adf-l">
+                <li>창구에서 같이 신청 · 문의</li>
+                <li>통지서는 보통 2~3주 뒤 우편으로</li>
+              </ul>
+            </div>
           </li>
         </ol>
 
