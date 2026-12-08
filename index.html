@@ -510,6 +510,39 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* ===== 삭제 확인 모달 ===== */
+  .dm-wrap{
+    position:fixed;inset:0;z-index:92;display:flex;align-items:center;justify-content:center;
+    padding:22px;background:rgba(10,14,22,.46);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .16s ease;
+  }
+  .dm-card{
+    position:relative;width:100%;max-width:318px;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:21px 17px 15px;box-shadow:0 18px 46px rgba(10,16,30,.26);
+    animation:dmIn .18s ease;
+  }
+  @keyframes dmIn{from{transform:translateY(10px) scale(.97);opacity:.35}to{transform:none;opacity:1}}
+  .dm-title{margin:0;font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-0.02em;color:var(--text);text-align:center;word-break:keep-all}
+  .dm-sub{margin:6px 0 0;font-size:12.5px;font-weight:500;line-height:1.55;color:var(--muted);text-align:center;word-break:keep-all}
+  .dm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0 0}
+  .dm-btn{
+    font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-0.01em;line-height:1.3;
+    padding:12px 8px;border-radius:13px;cursor:pointer;border:1px solid var(--line);
+    background:var(--surface-2);color:var(--text);transition:.14s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .dm-btn:active{transform:scale(.98)}
+  .dm-btn.cancel{color:var(--muted)}
+  .dm-btn.danger{background:#D5483F;border-color:#D5483F;color:#fff;box-shadow:0 5px 14px rgba(213,72,63,.22)}
+  .dm-btn.danger[disabled]{opacity:.6;cursor:default;box-shadow:none}
+  @media (prefers-color-scheme: dark){
+    .dm-wrap{background:rgba(4,8,8,.62)}
+    .dm-btn.danger{background:#E2695F;border-color:#E2695F;color:#2A0E0B;box-shadow:0 5px 14px rgba(226,105,95,.16)}
+    .dm-btn.danger[disabled]{opacity:.62}
+  }
+  body.dm-open{overflow:hidden}
+
   /* 꿀팁 답글 */
   .p4-note{font-size:11.5px;line-height:1.5;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px;word-break:keep-all}
   .rp-toggle{
@@ -4065,6 +4098,18 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ============ 삭제 확인 ============ -->
+<div class="dm-wrap" id="delModal" hidden>
+  <div class="dm-card" role="dialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="delSub">
+    <p class="dm-title" id="delTitle">정말로 삭제하시겠습니까?</p>
+    <p class="dm-sub" id="delSub">삭제한 글과 답글은 되돌릴 수 없어요.</p>
+    <div class="dm-btns">
+      <button class="dm-btn cancel" type="button" id="delCancel">취소</button>
+      <button class="dm-btn danger" type="button" id="delOk">삭제</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 용어 설명: SWIFT 코드 ============ -->
 <div class="swift-wrap" id="swiftModal" hidden>
   <div class="swift-scrim" data-swift-close aria-hidden="true"></div>
@@ -6870,93 +6915,133 @@
     if(rdelBtn){ onDeleteReply(rdelBtn); }
   });
 
-  /* 앱 화면에는 확인 창이 없어서, 두 번 누르면 지워져요 */
-  function armConfirm(btn){
-    if(btn.getAttribute('data-armed') === '1') return true;
-    if(!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
-    btn.setAttribute('data-armed','1');
-    btn.classList.add('confirm');
-    btn.textContent = '정말 삭제?';
-    clearTimeout(btn._armT);
-    btn._armT = setTimeout(function(){
-      btn.setAttribute('data-armed','0');
-      btn.classList.remove('confirm');
-      btn.textContent = btn.getAttribute('data-orig') || '삭제';
-    }, 6000);
-    return false;
+  /* ---------- 삭제 확인 모달 (앱 화면에는 확인 창이 없어서 직접 그립니다) ---------- */
+  var delModal = document.getElementById('delModal');
+  var delSubEl = document.getElementById('delSub');
+  var delOkBtn = document.getElementById('delOk');
+  var delCancelBtn = document.getElementById('delCancel');
+  var delJob = null;
+
+  function deleteModalOpen(){
+    return !!(delModal && !delModal.hasAttribute('hidden'));
+  }
+
+  function openDeleteModal(sub, job){
+    if(!delModal){ job(function(){}); return; }
+    if(delSubEl) delSubEl.textContent = sub || '삭제한 글과 답글은 되돌릴 수 없어요.';
+    delOkBtn.disabled = false;
+    delOkBtn.textContent = '삭제';
+    delJob = job;
+    delModal.removeAttribute('hidden');
+    document.body.classList.add('dm-open');
+    try { delCancelBtn.focus(); } catch(e){}
+  }
+
+  function closeDeleteModal(){
+    if(!delModal) return;
+    delModal.setAttribute('hidden','');
+    document.body.classList.remove('dm-open');
+    delOkBtn.disabled = false;
+    delOkBtn.textContent = '삭제';
+    delJob = null;
+  }
+
+  if(delModal){
+    delCancelBtn.addEventListener('click', function(){
+      if(delOkBtn.disabled) return;   /* 지우는 중에는 닫지 않아요 */
+      closeDeleteModal();
+    });
+    delModal.addEventListener('click', function(e){
+      /* 바깥(어두운 배경)을 누르면 취소 */
+      if(e.target === delModal && !delOkBtn.disabled) closeDeleteModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(!deleteModalOpen() || delOkBtn.disabled) return;
+      if(e.key === 'Escape' || e.keyCode === 27) closeDeleteModal();
+    });
+    delOkBtn.addEventListener('click', function(){
+      if(delOkBtn.disabled || !delJob) return;
+      var job = delJob;
+      delOkBtn.disabled = true;
+      delOkBtn.textContent = '지우는 중…';
+      job(function(){ closeDeleteModal(); });
+    });
   }
 
   function onDeletePost(btn){
     var id = btn.getAttribute('data-del');
-    if(!armConfirm(btn)) return;
+    if(!id) return;
     var p = postById(id);
 
-    if(p && p.shared && API_BASE !== null){
-      btn.disabled = true;
-      apiCall('api/tips/' + encodeURIComponent(id), {
-        method:'DELETE',
-        body:JSON.stringify({ token:authorToken() })
-      }).then(function(res){
-        btn.disabled = false;
-        if(res.body && res.body.ok){
-          shared.tips = shared.tips.filter(function(t){ return t.id !== id; });
-          dropMine(MY_TIPS, id);
-          delete openThreads[id];
+    openDeleteModal('삭제한 글과 답글은 되돌릴 수 없어요.', function(done){
+      if(p && p.shared && API_BASE !== null){
+        apiCall('api/tips/' + encodeURIComponent(id), {
+          method:'DELETE',
+          body:JSON.stringify({ token:authorToken() })
+        }).then(function(res){
+          done();
+          if(res.body && res.body.ok){
+            shared.tips = shared.tips.filter(function(t){ return t.id !== id; });
+            dropMine(MY_TIPS, id);
+            delete openThreads[id];
+            renderPosts();
+            showToast('글을 지웠어요');
+          } else {
+            showToast(apiMessage(res.body, '글을 지우지 못했어요.'));
+            renderPosts();
+          }
+        }).catch(function(){
+          done();
+          showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
           renderPosts();
-          showToast('글을 지웠어요');
-        } else {
-          showToast(apiMessage(res.body, '글을 지우지 못했어요.'));
-          renderPosts();
-        }
-      }).catch(function(){
-        btn.disabled = false;
-        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
-        renderPosts();
-      });
-      return;
-    }
+        });
+        return;
+      }
 
-    /* 이 기기에만 있는 글 */
-    LS.remove(POST_PREFIX + id);
-    delete openThreads[id];
-    renderPosts();
-    showToast('글을 지웠어요');
+      /* 이 기기에만 있는 글 */
+      LS.remove(POST_PREFIX + id);
+      delete openThreads[id];
+      renderPosts();
+      showToast('글을 지웠어요');
+      done();
+    });
   }
 
   function onDeleteReply(btn){
     var rid = btn.getAttribute('data-rdel');
     var tipId = btn.getAttribute('data-tip');
     if(!rid || !tipId) return;
-    if(!armConfirm(btn)) return;
     if(API_BASE === null){
       showToast('이 화면에서는 지울 수 없어요.');
       return;
     }
-    btn.disabled = true;
-    apiCall('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
-      method:'DELETE',
-      body:JSON.stringify({ token:authorToken() })
-    }).then(function(res){
-      btn.disabled = false;
-      if(res.body && res.body.ok){
-        for(var i=0;i<shared.tips.length;i++){
-          if(shared.tips[i].id === tipId){
-            shared.tips[i].replies = (shared.tips[i].replies || []).filter(function(r){ return r.id !== rid; });
-            break;
+
+    openDeleteModal('삭제한 답글은 되돌릴 수 없어요.', function(done){
+      apiCall('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
+        method:'DELETE',
+        body:JSON.stringify({ token:authorToken() })
+      }).then(function(res){
+        done();
+        if(res.body && res.body.ok){
+          for(var i=0;i<shared.tips.length;i++){
+            if(shared.tips[i].id === tipId){
+              shared.tips[i].replies = (shared.tips[i].replies || []).filter(function(r){ return r.id !== rid; });
+              break;
+            }
           }
+          dropMine(MY_REPLIES, rid);
+          openThreads[tipId] = true;
+          renderPosts();
+          showToast('답글을 지웠어요');
+        } else {
+          showToast(apiMessage(res.body, '답글을 지우지 못했어요.'));
+          renderPosts();
         }
-        dropMine(MY_REPLIES, rid);
-        openThreads[tipId] = true;
+      }).catch(function(){
+        done();
+        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
         renderPosts();
-        showToast('답글을 지웠어요');
-      } else {
-        showToast(apiMessage(res.body, '답글을 지우지 못했어요.'));
-        renderPosts();
-      }
-    }).catch(function(){
-      btn.disabled = false;
-      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
-      renderPosts();
+      });
     });
   }
 
