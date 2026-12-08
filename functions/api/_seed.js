@@ -21,7 +21,11 @@ export async function onRequestDelete(context) {
     await ensureSchema(db);
     const payload = (await readJson(context.request)) || {};
     const ids = Array.isArray(payload.ids) ? payload.ids.map((v) => clean(v, 80)).filter(Boolean) : [];
+    const replyIds = Array.isArray(payload.reply_ids) ? payload.reply_ids.map((v) => clean(v, 80)).filter(Boolean) : [];
     let deleted = 0;
+    for (const rid of replyIds) {
+      await db.prepare('DELETE FROM tip_replies WHERE id = ?').bind(rid).run();
+    }
     for (const id of ids) {
       await db.prepare('DELETE FROM tip_replies WHERE tip_id = ?').bind(id).run();
       const res = await db.prepare('DELETE FROM tips WHERE id = ?').bind(id).run();

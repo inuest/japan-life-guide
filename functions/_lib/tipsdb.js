@@ -269,15 +269,15 @@ export const LIMITS = {
 };
 
 export function tooFast(retryAfter) {
-  return json(
-    {
-      ok: false,
-      error: 'rate_limited',
-      retry_after: retryAfter,
-      message: retryAfter > 1 ? `너무 빨라요. ${retryAfter}초 뒤에 다시 시도해 주세요.` : '잠시 후 다시 시도해 주세요.'
-    },
-    429
-  );
+  var message;
+  if (retryAfter >= 60) {
+    message = '잠시 후 다시 시도해 주세요 (약 ' + Math.ceil(retryAfter / 60) + '분 뒤)';
+  } else if (retryAfter > 1) {
+    message = '너무 빨라요. ' + retryAfter + '초 뒤에 다시 시도해 주세요.';
+  } else {
+    message = '잠시 후 다시 시도해 주세요.';
+  }
+  return json({ ok: false, error: 'rate_limited', retry_after: retryAfter, message: message }, 429);
 }
 
 export function spamRejected() {
