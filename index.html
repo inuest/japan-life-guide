@@ -6472,21 +6472,29 @@
   var REPLY_PREFIX = 'rp.v1.';
 
   /* 공유 꿀팁 서버 (Cloudflare Pages Functions + D1).
-     - 사이트(nihonmate.pages.dev)와 피클 미니앱: 페이지 기준 상대 주소 `api/tips`
-       (미니앱 페이지는 바깥 네트워크를 못 써서, 미니앱 백엔드(app.py)가 이 주소를 사이트로 넘겨줘요)
-     - 예전 주소(inuest.github.io): 사이트 주소로 직접 요청
-     - 파일로 연 경우(file:): 이 기기 저장만 써요 */
-  var API_BASE = (function(){
+     1순위: 지금 주소를 기준으로 한 상대 주소 `api/tips`
+       — 사이트(nihonmate.pages.dev)는 같은 주소의 함수로, 피클 미니앱은 자기 백엔드(app.py)로 가요.
+     2순위: 사이트 주소로 직접 (파일로 열었거나 미니앱 백엔드가 없을 때)
+     둘 다 안 되면 이 기기 저장만 씁니다. */
+  var API_SOURCES = (function(){
     try {
-      if(location.protocol === 'file:'){ return null; }
-      var h = location.hostname || '';
-      if(/\.github\.io$/i.test(h)){ return 'https://nihonmate.pages.dev'; }
-      return '';
-    } catch(e){ return null; }
+      if(/\.github\.io$/i.test(location.hostname || '')){ return ['https://nihonmate.pages.dev']; }
+    } catch(e){}
+    return ['', 'https://nihonmate.pages.dev'];
   })();
+  var apiIndex = 0;
+  var API_BASE = API_SOURCES[apiIndex];
   function apiUrl(path){
     var p = String(path || '').replace(/^\/+/, '');
     return API_BASE ? API_BASE + '/' + p : p;
+  }
+  function nextApiSource(){
+    if(apiIndex + 1 < API_SOURCES.length){
+      apiIndex++;
+      API_BASE = API_SOURCES[apiIndex];
+      return true;
+    }
+    return false;
   }
 
   /* ---------- 내가 쓴 글 표시용 익명 토큰 (로그인 없이 내 글만 지우기) ---------- */
@@ -6546,6 +6554,18 @@
   function apiMessage(j, fallback){
     if(j && j.message) return j.message;
     return fallback || '잠시 뒤 다시 시도해 주세요.';
+  }
+
+  /* 한 주소가 안 통하면 다음 주소로 한 번 더 (미니앱 → 사이트 직접) */
+  function apiCall(path, opts){
+    return apiFetch(path, opts).then(function(res){
+      var unusable = !res.body || (res.status >= 400 && res.body.error === undefined);
+      if(unusable && nextApiSource()) return apiFetch(path, opts);
+      return res;
+    }).catch(function(err){
+      if(nextApiSource()) return apiFetch(path, opts);
+      throw err;
+    });
   }
 
   var shared = { state:'idle', tips:[] };   /* state: idle | d1 | unbound | error */
@@ -6792,7 +6812,7 @@
       var c = cachedTips();
       if(c){ shared.state = 'cache'; shared.tips = c.tips; renderPosts(); }
     }
-    apiFetch('api/tips')
+    apiCall('api/tips')
       .then(function(res){
         var j = res.body;
         if(j && j.ok && Array.isArray(j.tips)){
@@ -6843,7 +6863,7 @@
     if(rdelBtn){ onDeleteReply(rdelBtn); }
   });
 
-  /* confirm() 창이 없는 화면(미니앱)에서도 쓸 수 있게, 두 번 누르면 지워져요 */
+  /* 앱 화면에는 확인 창이 없어서, 두 번 누르면 지워져요 */
   function armConfirm(btn){
     if(btn.getAttribute('data-armed') === '1') return true;
     if(!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
@@ -6866,7 +6886,7 @@
 
     if(p && p.shared && API_BASE !== null){
       btn.disabled = true;
-      apiFetch('api/tips/' + encodeURIComponent(id), {
+      apiCall('api/tips/' + encodeURIComponent(id), {
         method:'DELETE',
         body:JSON.stringify({ token:authorToken() })
       }).then(function(res){
@@ -6906,7 +6926,7 @@
       return;
     }
     btn.disabled = true;
-    apiFetch('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
+    apiCall('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
       method:'DELETE',
       body:JSON.stringify({ token:authorToken() })
     }).then(function(res){
@@ -6957,7 +6977,7 @@
 
     if(p && p.shared && API_BASE !== null){
       btn.disabled = true;
-      apiFetch('api/tips/' + encodeURIComponent(id) + '/like', {
+      apiCall('api/tips/' + encodeURIComponent(id) + '/like', {
         method:'POST',
         body:JSON.stringify({ delta: on ? 1 : -1 })
       }).then(function(res){
@@ -7013,7 +7033,7 @@
 
     if(p && p.shared && API_BASE !== null){
       if(btn){ btn.disabled = true; btn.textContent = '…'; }
-      apiFetch('api/tips/' + encodeURIComponent(id) + '/replies', {
+      apiCall('api/tips/' + encodeURIComponent(id) + '/replies', {
         method:'POST',
         body:JSON.stringify({ body:body, author:author, token:authorToken(), website:(hpEl && hpEl.value) || '' })
       }).then(function(res){
@@ -7150,7 +7170,7 @@
       var btn = composer.querySelector('.submit-btn');
       var cHp = document.getElementById('cWebsite');
       if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
-      apiFetch('api/tips', {
+      apiCall('api/tips', {
         method:'POST',
         body:JSON.stringify({
           title:rec.ti, body:rec.b, author:author, cat:rec.c, tag:rec.t,
