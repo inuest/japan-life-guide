@@ -510,6 +510,40 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* 꿀팁 답글 */
+  .p4-note{font-size:11.5px;line-height:1.5;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px;word-break:keep-all}
+  .rp-toggle{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;cursor:pointer;transition:.15s;font-variant-numeric:tabular-nums;
+  }
+  .rp-toggle[aria-expanded="true"]{color:var(--accent-2);border-color:var(--accent);background:var(--accent-soft)}
+  @media (prefers-color-scheme: dark){.rp-toggle[aria-expanded="true"]{color:var(--accent)}}
+  .rp-toggle b{font-weight:800}
+  .thread{border-top:1px dashed var(--line);margin-top:11px;padding-top:11px}
+  .reply-list{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:7px}
+  .reply{background:var(--surface-2);border-radius:11px;padding:8px 10px}
+  .reply-top{display:flex;align-items:baseline;gap:6px}
+  .reply-top b{font-size:11.5px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .reply-at{margin-left:auto;flex:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .reply-body{margin:3px 0 0;font-size:12.5px;line-height:1.58;color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .reply-empty{font-size:12px;color:var(--muted);margin:0 0 9px}
+  .reply-form{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px}
+  .reply-nick,.reply-input{
+    width:100%;min-width:0;font-family:inherit;font-size:12.5px;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 9px;outline:none;
+  }
+  .reply-nick:focus,.reply-input:focus{border-color:var(--accent);background:var(--surface)}
+  .reply-send{
+    font-family:inherit;font-size:12px;font-weight:800;color:#fff;background:var(--accent);
+    border:0;border-radius:9px;padding:0 11px;cursor:pointer;white-space:nowrap;
+  }
+  .reply-send:disabled{opacity:.6}
+  @media (max-width:359px){
+    .reply-form{grid-template-columns:minmax(0,1fr) auto}
+    .reply-nick{grid-column:1 / -1}
+  }
+
   /* ===== 입국 → 첫 주 정착 흐름 (stepper) ===== */
   .flow-sep{display:flex;align-items:center;gap:10px;margin:32px 0 0}
   .flow-sep::before,.flow-sep::after{content:"";flex:1;border-top:2px dashed var(--line)}
@@ -3052,11 +3086,12 @@
       <button class="chip" data-c="life" aria-pressed="false">🍙 생활꿀팁</button>
     </div>
 
+    <p class="p4-note" id="p4Note" hidden></p>
     <div class="post-list" id="postList"></div>
 
     <footer class="end">
       <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
-      <p class="credit">글은 이 미니앱에 저장되고, 앱을 같이 쓰는 사람에게 보여요.<br>약·병원 글은 경험이지 진단이 아니에요. 서로 존중하는 말로 남겨주세요.</p>
+      <p class="credit">글은 이 사이트에 남고, 다른 사람에게도 보여요.<br>약·병원 글은 경험일 뿐 진단이 아니에요. 서로 존중하는 말로 남겨주세요.</p>
     </footer>
   </section>
 
@@ -6416,6 +6451,24 @@
   };
   var POST_PREFIX = 'post.v1.';
   var LIKE_PREFIX = 'like.v1.';
+  var REPLY_PREFIX = 'rp.v1.';
+
+  /* 공유 꿀팁 서버 (Cloudflare Pages Functions + D1).
+     주소를 아는 곳에서만 요청하고, 그 밖(미니앱·파일 열기)에서는 이 기기 저장만 써요. */
+  var API_BASE = (function(){
+    try {
+      if(location.protocol !== 'http:' && location.protocol !== 'https:'){ return null; }
+      var h = location.hostname;
+      if(h === 'nihonmate.pages.dev' || h === 'localhost' || h === '127.0.0.1'){ return ''; }
+      if(/\.github\.io$/.test(h)){ return 'https://nihonmate.pages.dev'; }
+      return null;
+    } catch(e){ return null; }
+  })();
+  function apiUrl(path){ return (API_BASE || '') + path; }
+
+  var shared = { state:'idle', tips:[] };   /* state: idle | d1 | unbound | error */
+  var openThreads = {};
+  var lastList = [];
 
   var EXAMPLES = [
     { id:'ex-airport', nick:'공항에서 5분컷한 사람', cat:'airport', tag:'good', date:'12.01', likes:12,
@@ -6432,6 +6485,30 @@
       body:'도시락 살 때 「お弁当、温めますか？」라고 물어봐요. 따뜻하게 원하면 「お願いします」, 아니면 「大丈夫です」. 이거 모르고 그냥 서 있으면 줄이 밀려요 ㅋㅋ' }
   ];
 
+  var postList = document.getElementById('postList');
+  var p4Note = document.getElementById('p4Note');
+  var communityFilter = 'all';
+
+  function up(el, sel){
+    while(el && el !== document){
+      if(el.nodeType === 1 && el.matches && el.matches(sel)){ return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function setNote(text){
+    if(!p4Note) return;
+    if(text && API_BASE === ''){
+      p4Note.textContent = text;
+      p4Note.removeAttribute('hidden');
+    } else {
+      p4Note.textContent = '';
+      p4Note.setAttribute('hidden','');
+    }
+  }
+
+  /* ---------- 이 기기에 저장한 글 · 답글 ---------- */
   function readPosts(){
     var out = [];
     LS.keys().forEach(function(k){
@@ -6456,6 +6533,49 @@
     return out;
   }
 
+  function localReplies(id){
+    var raw = LS.get(REPLY_PREFIX + id);
+    if(!raw) return [];
+    try {
+      var a = JSON.parse(raw);
+      return Array.isArray(a) ? a : [];
+    } catch(e){ return []; }
+  }
+
+  function repliesOf(p){
+    return (p.replies || []).concat(localReplies(p.id));
+  }
+
+  /* ---------- 서버에서 받은 공유 글 ---------- */
+  function sharedPosts(){
+    return shared.tips.map(function(t){
+      return {
+        id:t.id,
+        nick:t.author || '익명',
+        cat:CATS[t.cat] ? t.cat : 'life',
+        tag:TAGS[t.tag] ? t.tag : 'good',
+        at:Date.parse(t.created_at) || 0,
+        title:t.title || '', body:t.body || '',
+        likes:t.likes || 0,
+        replies:(t.replies || []).map(function(r){
+          return { n:r.author || '익명', b:r.body || '', at:Date.parse(r.created_at) || 0 };
+        }),
+        shared:true
+      };
+    });
+  }
+
+  function feedPosts(){
+    var mine = sharedPosts().concat(readPosts());
+    mine.sort(function(a,b){ return (b.at||0) - (a.at||0); });
+    return mine.concat(EXAMPLES);
+  }
+
+  function postById(id){
+    for(var i=0;i<lastList.length;i++){ if(lastList[i].id === id){ return lastList[i]; } }
+    return null;
+  }
+
   function dateLabel(p){
     if(p.at){
       var d = new Date(p.at);
@@ -6468,53 +6588,121 @@
     return p.date || '';
   }
 
-  var postList = document.getElementById('postList');
-  var communityFilter = 'all';
+  function relTime(at){
+    if(!at) return '';
+    var d = new Date(at);
+    if(isNaN(d.getTime())) return '';
+    var diff = Date.now() - d.getTime();
+    if(diff < 0) diff = 0;
+    var m = Math.floor(diff / 60000);
+    if(m < 1) return '방금';
+    if(m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if(h < 24) return h + '시간 전';
+    var dd = Math.floor(h / 24);
+    if(dd < 7) return dd + '일 전';
+    return ('0'+(d.getMonth()+1)).slice(-2) + '.' + ('0'+d.getDate()).slice(-2);
+  }
 
   function likeCount(p){
-    var liked = LS.get(LIKE_PREFIX + p.id) === '1' ? 1 : 0;
-    return { n:(p.likes||0) + liked, liked:!!liked };
+    var liked = LS.get(LIKE_PREFIX + p.id) === '1';
+    if(p.shared){ return { n:(p.likes||0), liked:!!liked }; }
+    return { n:(p.likes||0) + (liked ? 1 : 0), liked:!!liked };
+  }
+
+  /* ---------- 그리기 ---------- */
+  function replyListHTML(list){
+    if(!list.length){ return '<p class="reply-empty">아직 답글이 없어요. 첫 답글을 남겨보세요.</p>'; }
+    return '<ul class="reply-list">' + list.map(function(r){
+      return '<li class="reply">'+
+        '<div class="reply-top"><b>'+esc(r.n || '익명')+'</b><span class="reply-at">'+esc(relTime(r.at))+'</span></div>'+
+        '<p class="reply-body">'+esc(r.b)+'</p>'+
+      '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderPostHTML(p){
+    var c = CATS[p.cat] || CATS.life;
+    var t = TAGS[p.tag] || TAGS.good;
+    var lk = likeCount(p);
+    var rp = repliesOf(p);
+    var open = !!openThreads[p.id];
+    var id = esc(p.id);
+    return '<article class="post" data-tip="'+id+'">'+
+      '<div class="post-top">'+
+        '<span class="pill '+c.cls+'">'+c.label+'</span>'+
+        '<span class="pill '+t.cls+'">'+t.label+'</span>'+
+        '<span class="post-date">'+esc(dateLabel(p))+'</span>'+
+      '</div>'+
+      '<h3 class="post-title">'+esc(p.title)+'</h3>'+
+      '<p class="post-body">'+esc(p.body)+'</p>'+
+      '<div class="post-foot">'+
+        '<span class="post-nick">'+esc(p.nick || '익명')+'</span>'+
+        '<button class="like" type="button" data-like="'+id+'" aria-pressed="'+(lk.liked?'true':'false')+'">👍 도움돼요 <b>'+lk.n+'</b></button>'+
+        '<button class="rp-toggle" type="button" data-thread="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span aria-hidden="true">💬</span> 답글 <b>'+rp.length+'</b></button>'+
+      '</div>'+
+      '<div class="thread" id="thread-'+id+'"'+(open?'':' hidden')+'>'+
+        replyListHTML(rp)+
+        '<form class="reply-form" data-tip="'+id+'">'+
+          '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)">'+
+          '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
+          '<button class="reply-send" type="submit">등록</button>'+
+        '</form>'+
+      '</div>'+
+    '</article>';
   }
 
   function renderPosts(){
-    var all = readPosts().concat(EXAMPLES);
-    var list = communityFilter === 'all' ? all : all.filter(function(p){ return p.cat === communityFilter; });
-    if(!list.length){
+    var all = feedPosts();
+    lastList = communityFilter === 'all' ? all : all.filter(function(p){ return p.cat === communityFilter; });
+    if(!lastList.length){
       postList.innerHTML = '<div class="empty">아직 이 분류에 글이 없어요. 첫 번째로 남겨보세요!</div>';
       return;
     }
-    postList.innerHTML = list.map(function(p){
-      var c = CATS[p.cat] || CATS.life;
-      var t = TAGS[p.tag] || TAGS.good;
-      var lk = likeCount(p);
-      return '<article class="post">'+
-        '<div class="post-top">'+
-          '<span class="pill '+c.cls+'">'+c.label+'</span>'+
-          '<span class="pill '+t.cls+'">'+t.label+'</span>'+
-          '<span class="post-date">'+esc(dateLabel(p))+'</span>'+
-        '</div>'+
-        '<h3 class="post-title">'+esc(p.title)+'</h3>'+
-        '<p class="post-body">'+esc(p.body)+'</p>'+
-        '<div class="post-foot">'+
-          '<span class="post-nick">'+esc(p.nick || '익명 유학생')+'</span>'+
-          '<button class="like" type="button" data-like="'+esc(p.id)+'" aria-pressed="'+(lk.liked?'true':'false')+'">👍 도움돼요 <b>'+lk.n+'</b></button>'+
-        '</div>'+
-      '</article>';
-    }).join('');
-
-    postList.querySelectorAll('.like').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var id = btn.dataset.like;
-        var on = btn.getAttribute('aria-pressed') !== 'true';
-        LS.set(LIKE_PREFIX + id, on ? '1' : '0');
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        var b = btn.querySelector('b');
-        var cur = parseInt(b.textContent, 10) || 0;
-        b.textContent = Math.max(0, cur + (on ? 1 : -1));
-      });
+    postList.innerHTML = lastList.map(renderPostHTML).join('');
+    var arts = postList.querySelectorAll('article.post');
+    lastList.forEach(function(p, i){
+      if(!openThreads[p.id] || !arts[i]) return;
+      var th = arts[i].querySelector('.thread');
+      var btn = arts[i].querySelector('.rp-toggle');
+      if(th) th.removeAttribute('hidden');
+      if(btn) btn.setAttribute('aria-expanded','true');
     });
   }
 
+  /* ---------- 공유 글 불러오기 ---------- */
+  function loadShared(){
+    if(API_BASE === null) return;
+    fetch(apiUrl('/api/tips'), { headers:{ 'accept':'application/json' } })
+      .then(function(r){
+        return r.json().then(function(j){ return { status:r.status, body:j }; }, function(){ return { status:r.status, body:null }; });
+      })
+      .then(function(res){
+        var j = res.body;
+        if(j && j.ok && Array.isArray(j.tips)){
+          shared.state = 'd1';
+          shared.tips = j.tips;
+          setNote('');
+        } else if(j && j.error === 'db_not_bound'){
+          shared.state = 'unbound';
+          shared.tips = [];
+          setNote('공유 서버를 아직 연결하지 않았어요 — 지금 남긴 글은 이 기기에만 저장돼요.');
+        } else {
+          shared.state = 'error';
+          shared.tips = [];
+          setNote('공유 글을 불러오지 못했어요 — 이 기기에 남긴 글만 보여드려요.');
+        }
+        renderPosts();
+      })
+      .catch(function(){
+        shared.state = 'error';
+        shared.tips = [];
+        setNote('오프라인이에요 — 이 기기에 남긴 글만 보여드려요.');
+        renderPosts();
+      });
+  }
+
+  /* ---------- 분류 칩 ---------- */
   var cchips = document.querySelectorAll('#p4 .chip');
   cchips.forEach(function(c){
     c.addEventListener('click', function(){
@@ -6525,7 +6713,132 @@
     });
   });
 
-  /* composer */
+  /* ---------- 글 카드: 도움돼요 · 답글 ---------- */
+  postList.addEventListener('click', function(e){
+    var likeBtn = up(e.target, '.like');
+    if(likeBtn){ onLike(likeBtn); return; }
+    var rpBtn = up(e.target, '.rp-toggle');
+    if(rpBtn){ toggleThread(rpBtn); }
+  });
+
+  function toggleThread(btn){
+    var id = btn.getAttribute('data-thread');
+    var art = up(btn, 'article.post');
+    var th = art ? art.querySelector('.thread') : null;
+    if(!th) return;
+    if(th.hasAttribute('hidden')){
+      th.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded','true');
+      openThreads[id] = true;
+    } else {
+      th.setAttribute('hidden','');
+      btn.setAttribute('aria-expanded','false');
+      openThreads[id] = false;
+    }
+  }
+
+  function onLike(btn){
+    var id = btn.getAttribute('data-like');
+    var p = postById(id);
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    var bEl = btn.querySelector('b');
+
+    if(p && p.shared && API_BASE !== null){
+      btn.disabled = true;
+      fetch(apiUrl('/api/tips/' + encodeURIComponent(id) + '/like'), {
+        method:'POST',
+        headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ delta: on ? 1 : -1 })
+      }).then(function(r){ return r.json(); }).then(function(j){
+        btn.disabled = false;
+        if(j && j.ok && typeof j.likes === 'number'){
+          p.likes = j.likes;
+          for(var i=0;i<shared.tips.length;i++){
+            if(shared.tips[i].id === id){ shared.tips[i].likes = j.likes; break; }
+          }
+          LS.set(LIKE_PREFIX + id, on ? '1' : '0');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if(bEl) bEl.textContent = j.likes;
+        } else {
+          showToast('잠시 뒤 다시 눌러주세요.');
+        }
+      }).catch(function(){
+        btn.disabled = false;
+        showToast('연결이 안 돼요. 잠시 뒤 다시 눌러주세요.');
+      });
+      return;
+    }
+
+    LS.set(LIKE_PREFIX + id, on ? '1' : '0');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if(bEl){
+      var cur = parseInt(bEl.textContent, 10) || 0;
+      bEl.textContent = Math.max(0, cur + (on ? 1 : -1));
+    }
+  }
+
+  postList.addEventListener('submit', function(e){
+    var form = up(e.target, '.reply-form');
+    if(!form) return;
+    e.preventDefault();
+    sendReply(form);
+  });
+
+  function sendReply(form){
+    var id = form.getAttribute('data-tip');
+    var nickEl = form.querySelector('.reply-nick');
+    var bodyEl = form.querySelector('.reply-input');
+    var btn = form.querySelector('.reply-send');
+    var body = ((bodyEl && bodyEl.value) || '').trim();
+    var author = ((nickEl && nickEl.value) || '').trim().slice(0,24);
+    if(!body){
+      showToast('답글 내용을 적어주세요.');
+      if(bodyEl) bodyEl.focus();
+      return;
+    }
+    var p = postById(id);
+
+    if(p && p.shared && API_BASE !== null){
+      if(btn){ btn.disabled = true; btn.textContent = '…'; }
+      fetch(apiUrl('/api/tips/' + encodeURIComponent(id) + '/replies'), {
+        method:'POST',
+        headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ body:body, author:author })
+      }).then(function(r){ return r.json(); }).then(function(j){
+        if(btn){ btn.disabled = false; btn.textContent = '등록'; }
+        if(j && j.ok && j.reply){
+          for(var i=0;i<shared.tips.length;i++){
+            if(shared.tips[i].id === id){
+              if(!Array.isArray(shared.tips[i].replies)) shared.tips[i].replies = [];
+              shared.tips[i].replies.push(j.reply);
+              break;
+            }
+          }
+          openThreads[id] = true;
+          renderPosts();
+          showToast('답글을 남겼어요');
+        } else {
+          showToast('답글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        }
+      }).catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = '등록'; }
+        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      });
+      return;
+    }
+
+    var list = localReplies(id);
+    list.push({ n:author || '익명', b:body.slice(0,300), at:Date.now() });
+    if(!LS.set(REPLY_PREFIX + id, JSON.stringify(list))){
+      showToast('저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.');
+      return;
+    }
+    openThreads[id] = true;
+    renderPosts();
+    showToast('답글을 남겼어요');
+  }
+
+  /* ---------- 새 글 쓰기 ---------- */
   var composer = document.getElementById('composer');
   var composeToggle = document.getElementById('composeToggle');
   var composeCancel = document.getElementById('composeCancel');
@@ -6563,9 +6876,37 @@
   });
 
   function showToast(msg){
+    if(!toast) return;
     toast.textContent = msg;
     toast.classList.add('on');
     setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+
+  function afterPost(rec){
+    cTitle.value = '';
+    cBody.value = '';
+    cNick.value = '';
+    cTag = 'good';
+    document.querySelectorAll('#cTagSeg button').forEach(function(x){
+      x.setAttribute('aria-pressed', x.dataset.tag === 'good' ? 'true' : 'false');
+    });
+    composer.setAttribute('hidden','');
+    composeToggle.textContent = '＋ 글 남기기';
+    if(communityFilter !== 'all' && communityFilter !== rec.c){
+      communityFilter = 'all';
+      cchips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.c === 'all' ? 'true' : 'false'); });
+    }
+    renderPosts();
+  }
+
+  function saveLocal(rec){
+    var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    if(!LS.set(POST_PREFIX + id, JSON.stringify(rec))){
+      showToast('저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.');
+      return false;
+    }
+    afterPost(rec);
+    return true;
   }
 
   composer.addEventListener('submit', function(e){
@@ -6579,40 +6920,52 @@
     }
     cStatus.classList.remove('on');
 
-    var id = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    var author = cNick.value.trim().slice(0,24);
     var rec = {
-      n:(cNick.value.trim() || '익명 유학생').slice(0,20),
+      n:author || '익명 유학생',
       c:cCat.value,
       t:cTag,
       ti:title.slice(0,60),
       b:body.slice(0,600),
       at:Date.now()
     };
-    var saved = LS.set(POST_PREFIX + id, JSON.stringify(rec));
-    if(!saved){
-      showToast('저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.');
+
+    if(API_BASE !== null){
+      var btn = composer.querySelector('.submit-btn');
+      if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+      fetch(apiUrl('/api/tips'), {
+        method:'POST',
+        headers:{ 'content-type':'application/json' },
+        body:JSON.stringify({ title:rec.ti, body:rec.b, author:author, cat:rec.c, tag:rec.t })
+      }).then(function(r){ return r.json(); }).then(function(j){
+        if(btn){ btn.disabled = false; btn.textContent = '올리기'; }
+        if(j && j.ok && j.tip){
+          shared.tips.unshift(j.tip);
+          if(shared.state !== 'd1') shared.state = 'd1';
+          afterPost(rec);
+          showToast('올렸어요! 고마워요 🙌');
+        } else if(j && j.error === 'db_not_bound'){
+          if(saveLocal(rec)){
+            setNote('공유 서버를 아직 연결하지 않았어요 — 지금 남긴 글은 이 기기에만 저장돼요.');
+            showToast('이 기기에만 저장했어요');
+          }
+        } else {
+          showToast('글을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+        }
+      }).catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = '올리기'; }
+        if(saveLocal(rec)){
+          showToast('연결이 안 돼서 이 기기에만 저장했어요');
+        }
+      });
       return;
     }
 
-    cTitle.value = '';
-    cBody.value = '';
-    cNick.value = '';
-    cTag = 'good';
-    document.querySelectorAll('#cTagSeg button').forEach(function(x){
-      x.setAttribute('aria-pressed', x.dataset.tag === 'good' ? 'true' : 'false');
-    });
-    composer.setAttribute('hidden','');
-    composeToggle.textContent = '＋ 글 남기기';
-
-    if(communityFilter !== 'all' && communityFilter !== rec.c){
-      communityFilter = 'all';
-      cchips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.c === 'all' ? 'true' : 'false'); });
-    }
-    renderPosts();
-    showToast('올렸어요! 고마워요 🙌');
+    if(saveLocal(rec)) showToast('올렸어요! 고마워요 🙌');
   });
 
   renderPosts();
+  loadShared();
 
   /* ---------- 생활비 계산기 (budget.v1.*) ---------- */
   (function(){
