@@ -6496,6 +6496,11 @@
     }
     return false;
   }
+  /* 끝까지 안 되면 다음 요청은 1순위부터 다시 시도해요 */
+  function resetApiSource(){
+    apiIndex = 0;
+    API_BASE = API_SOURCES[0];
+  }
 
   /* ---------- 내가 쓴 글 표시용 익명 토큰 (로그인 없이 내 글만 지우기) ---------- */
   var TOKEN_KEY = 'nihonmate.authorToken.v1';
@@ -6561,9 +6566,11 @@
     return apiFetch(path, opts).then(function(res){
       var unusable = !res.body || (res.status >= 400 && res.body.error === undefined);
       if(unusable && nextApiSource()) return apiFetch(path, opts);
+      if(unusable) resetApiSource();
       return res;
     }).catch(function(err){
       if(nextApiSource()) return apiFetch(path, opts);
+      resetApiSource();
       throw err;
     });
   }
@@ -7122,6 +7129,8 @@
     cTitle.value = '';
     cBody.value = '';
     cNick.value = '';
+    var hp = document.getElementById('cWebsite');
+    if(hp) hp.value = '';
     cTag = 'good';
     document.querySelectorAll('#cTagSeg button').forEach(function(x){
       x.setAttribute('aria-pressed', x.dataset.tag === 'good' ? 'true' : 'false');
