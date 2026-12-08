@@ -12,10 +12,28 @@
 | 경로 | 하는 일 |
 |---|---|
 | `GET /api/tips` | 공유 꿀팁 목록 (글마다 `replies` 배열 포함, 최신 글이 먼저) |
-| `POST /api/tips` | 새 글 — `{ title, body, author?, cat?, tag? }` |
-| `POST /api/tips/:id/replies` | 답글 — `{ body, author? }` |
+| `POST /api/tips` | 새 글 — `{ title, body, author?, cat?, tag?, token?, website? }` |
+| `POST /api/tips/:id/replies` | 답글 — `{ body, author?, token?, website? }` |
+| `DELETE /api/tips/:id` | 내가 쓴 글 지우기 (답글도 함께) — `x-author-token` 헤더 |
+| `DELETE /api/tips/:id/replies/:replyId` | 내가 쓴 답글 지우기 — `x-author-token` 헤더 |
 | `POST /api/tips/:id/like` | 도움돼요 — `{ delta: 1 \| -1 }` |
 
-- 표(`tips`, `tip_replies`)는 첫 요청 때 `functions/_lib/tipsdb.js`가 자동으로 만듭니다. 따로 SQL을 돌릴 필요가 없습니다.
+- 표(`tips`, `tip_replies`, `post_events`)는 첫 요청 때 `functions/_lib/tipsdb.js`가 자동으로 만듭니다. 따로 SQL을 돌릴 필요가 없습니다. `author_token` 칸은 이미 있는 표에도 `PRAGMA table_info` 확인 후 `ALTER TABLE`로 안전하게 더합니다.
 - Pages 프로젝트에 D1 데이터베이스를 **`DB`** 라는 이름으로 바인딩해야 합니다. 바인딩이 없으면 `GET /api/tips`가 `503 {"ok":false,"error":"db_not_bound"}`를 돌려주고, 화면은 자동으로 이 기기 저장(localStorage)으로 넘어갑니다.
 - 글·답글 본문은 저장할 때 그대로 두고 화면에서만 `esc()`로 이스케이프합니다. 길이 제한은 글 제목 80자·내용 2000자, 답글 1000자, 닉네임 24자입니다.
+- `author_token`은 응답에 절대 넣지 않습니다. 대신 요청에 `x-author-token`이 있으면 각 글·답글에 `mine: true/false`만 붙여 줍니다.
+
+### 로그인 없는 삭제
+
+브라우저마다 `localStorage`의 `nihonmate.authorToken.v1`에 무작위 토큰을 만들고, 글을 쓸 때 `author_token`으로 저장합니다. 그 토큰이 같은 요청만 지울 수 있어서(403 otherwise) 닉네임을 알아도 남의 글은 지울 수 없습니다. 화면에는 내가 쓴 글·답글에만 `삭제`가 보이고, `confirm()` 창이 없는 미니앱에서도 되도록 **두 번 누르면 지워지는** 방식입니다.
+
+### 스팸 방지
+
+- `post_events` 표에 IP(SHA-256 해시)와 시각을 남기고 확인합니다: 글 10분에 5개·연속 10초 쉼, 답글 10분에 15개·연속 5초 쉼. 넘으면 `429`와 함께 `retry_after`·한국어 `message`.
+- 같은 제목+내용(글) / 같은 내용(같은 글의 답글)이 5분 안에 또 오면 `409 duplicate`.
+- 화면에 보이지 않는 허니팟 칸(`website`)이 채워져 오면 `400 spam`.
+- 링크(`http(s)://`, `www.`)가 3개 이상이면 `400 too_many_links`.
+
+### 미니앱(피클) 쪽
+
+피클 미니앱 페이지는 바깥 네트워크를 못 쓰기 때문에 `work/miniapp/app.py`(원본 `tmp/miniapp_app.py`)가 `/api/tips` 계열을 이 사이트로 그대로 넘겨 줍니다. 그래서 미니앱에서 쓴 글·답글도 D1에 저장되어 사이트 방문자 모두에게 보입니다. 미니앱 목록은 마지막으로 받은 것을 `localStorage`(`nihonmate.tipsCache.v1`)에 캐시해 두고, 백엔드가 응답하지 않을 때(컴퓨터가 잠들었을 때) 그 목록을 보여 줍니다.
