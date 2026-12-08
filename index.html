@@ -539,6 +539,23 @@
     border:0;border-radius:9px;padding:0 11px;cursor:pointer;white-space:nowrap;
   }
   .reply-send:disabled{opacity:.6}
+  /* 글·답글 삭제 */
+  .del{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 10px;cursor:pointer;transition:.15s;
+  }
+  .del.confirm{color:var(--danger-text);border-color:var(--danger-text);background:transparent}
+  .del:disabled{opacity:.5}
+  .reply-del{
+    flex:none;font-family:inherit;font-size:10.5px;font-weight:700;color:var(--muted);
+    background:none;border:0;padding:1px 4px;margin-left:2px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .reply-del.confirm{color:var(--danger-text)}
+  .reply-del:disabled{opacity:.5}
+  /* 스팸 방지용 빈 칸(허니팟) — 사람에게는 보이지 않아요 */
+  .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
   @media (max-width:359px){
     .reply-form{grid-template-columns:minmax(0,1fr) auto}
     .reply-nick{grid-column:1 / -1}
@@ -3076,6 +3093,7 @@
         <button class="ghost-btn" type="button" id="composeCancel">닫기</button>
         <span class="cstatus" id="cStatus">제목과 내용을 적어주세요</span>
       </div>
+      <input class="hp" type="text" id="cWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">
     </form>
 
     <div class="chips" role="group" aria-label="커뮤니티 분류">
@@ -6454,17 +6472,81 @@
   var REPLY_PREFIX = 'rp.v1.';
 
   /* 공유 꿀팁 서버 (Cloudflare Pages Functions + D1).
-     주소를 아는 곳에서만 요청하고, 그 밖(미니앱·파일 열기)에서는 이 기기 저장만 써요. */
+     - 사이트(nihonmate.pages.dev)와 피클 미니앱: 페이지 기준 상대 주소 `api/tips`
+       (미니앱 페이지는 바깥 네트워크를 못 써서, 미니앱 백엔드(app.py)가 이 주소를 사이트로 넘겨줘요)
+     - 예전 주소(inuest.github.io): 사이트 주소로 직접 요청
+     - 파일로 연 경우(file:): 이 기기 저장만 써요 */
   var API_BASE = (function(){
     try {
-      if(location.protocol !== 'http:' && location.protocol !== 'https:'){ return null; }
-      var h = location.hostname;
-      if(h === 'nihonmate.pages.dev' || h === 'localhost' || h === '127.0.0.1'){ return ''; }
-      if(/\.github\.io$/.test(h)){ return 'https://nihonmate.pages.dev'; }
-      return null;
+      if(location.protocol === 'file:'){ return null; }
+      var h = location.hostname || '';
+      if(/\.github\.io$/i.test(h)){ return 'https://nihonmate.pages.dev'; }
+      return '';
     } catch(e){ return null; }
   })();
-  function apiUrl(path){ return (API_BASE || '') + path; }
+  function apiUrl(path){
+    var p = String(path || '').replace(/^\/+/, '');
+    return API_BASE ? API_BASE + '/' + p : p;
+  }
+
+  /* ---------- 내가 쓴 글 표시용 익명 토큰 (로그인 없이 내 글만 지우기) ---------- */
+  var TOKEN_KEY = 'nihonmate.authorToken.v1';
+  var MY_TIPS = 'nihonmate.myTips.v1';
+  var MY_REPLIES = 'nihonmate.myReplies.v1';
+  var SHARED_CACHE = 'nihonmate.tipsCache.v1';
+
+  function makeToken(){
+    try {
+      if(window.crypto && crypto.randomUUID){ return crypto.randomUUID().replace(/-/g,''); }
+    } catch(e){}
+    var s = '';
+    for(var i=0;i<4;i++){ s += Math.random().toString(36).slice(2,10); }
+    return s.slice(0,32);
+  }
+  function authorToken(){
+    var t = LS.get(TOKEN_KEY);
+    if(t && /^[A-Za-z0-9_-]{16,64}$/.test(t)) return t;
+    t = makeToken();
+    LS.set(TOKEN_KEY, t);
+    return t;
+  }
+  function myList(key){
+    var raw = LS.get(key);
+    if(!raw) return [];
+    try { var a = JSON.parse(raw); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+  }
+  function addMine(key, id){
+    if(!id) return;
+    var a = myList(key);
+    if(a.indexOf(id) >= 0) return;
+    a.unshift(id);
+    LS.set(key, JSON.stringify(a.slice(0, 200)));
+  }
+  function dropMine(key, id){
+    LS.set(key, JSON.stringify(myList(key).filter(function(x){ return x !== id; })));
+  }
+  function isMine(key, id){ return !!id && myList(key).indexOf(id) >= 0; }
+
+  /* 서버 요청 공통: 익명 토큰 헤더 + 캐시 금지 */
+  function apiFetch(path, opts){
+    opts = opts || {};
+    var headers = { 'accept':'application/json' };
+    try { headers['x-author-token'] = authorToken(); } catch(e){}
+    if(opts.body) headers['content-type'] = 'application/json';
+    return fetch(apiUrl(path), {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body,
+      cache: 'no-store',
+      credentials: 'omit'
+    }).then(function(r){
+      return r.json().then(function(j){ return { status:r.status, body:j }; }, function(){ return { status:r.status, body:null }; });
+    });
+  }
+  function apiMessage(j, fallback){
+    if(j && j.message) return j.message;
+    return fallback || '잠시 뒤 다시 시도해 주세요.';
+  }
 
   var shared = { state:'idle', tips:[] };   /* state: idle | d1 | unbound | error */
   var openThreads = {};
@@ -6499,7 +6581,7 @@
 
   function setNote(text){
     if(!p4Note) return;
-    if(text && API_BASE === ''){
+    if(text && API_BASE !== null){
       p4Note.textContent = text;
       p4Note.removeAttribute('hidden');
     } else {
@@ -6546,6 +6628,11 @@
     return (p.replies || []).concat(localReplies(p.id));
   }
 
+  /* 공백만 다른 같은 내용을 하나로 보기 위한 열쇠 */
+  function sameKey(title, body){
+    return String(title||'').replace(/\s+/g,' ').trim() + '\u0001' + String(body||'').replace(/\s+/g,' ').trim();
+  }
+
   /* ---------- 서버에서 받은 공유 글 ---------- */
   function sharedPosts(){
     return shared.tips.map(function(t){
@@ -6557,8 +6644,12 @@
         at:Date.parse(t.created_at) || 0,
         title:t.title || '', body:t.body || '',
         likes:t.likes || 0,
+        mine:!!t.mine || isMine(MY_TIPS, t.id),
         replies:(t.replies || []).map(function(r){
-          return { n:r.author || '익명', b:r.body || '', at:Date.parse(r.created_at) || 0 };
+          return {
+            id:r.id || '', n:r.author || '익명', b:r.body || '', at:Date.parse(r.created_at) || 0,
+            mine:!!r.mine || isMine(MY_REPLIES, r.id)
+          };
         }),
         shared:true
       };
@@ -6566,9 +6657,18 @@
   }
 
   function feedPosts(){
-    var mine = sharedPosts().concat(readPosts());
+    var sp = sharedPosts();
+    var seen = {};
+    sp.forEach(function(p){ seen[sameKey(p.title, p.body)] = 1; });
+    /* 서버에 같은 글이 올라가 있으면 이 기기 사본은 숨겨요
+       (미니앱에서만 저장됐던 글이 서버로 옮겨진 경우 중복으로 보이지 않게) */
+    var loc = readPosts().filter(function(p){ return !seen[sameKey(p.title, p.body)]; });
+    var mine = sp.concat(loc);
     mine.sort(function(a,b){ return (b.at||0) - (a.at||0); });
-    return mine.concat(EXAMPLES);
+    var have = {};
+    shared.tips.forEach(function(t){ have[t.id] = 1; });
+    /* 예시 4장은 서버에도 들어 있어요 — 서버 목록에 있으면 화면 코드의 사본은 숨깁니다 */
+    return mine.concat(EXAMPLES.filter(function(e){ return !have[e.id]; }));
   }
 
   function postById(id){
@@ -6611,11 +6711,14 @@
   }
 
   /* ---------- 그리기 ---------- */
-  function replyListHTML(list){
+  function replyListHTML(list, tipId){
     if(!list.length){ return '<p class="reply-empty">아직 답글이 없어요. 첫 답글을 남겨보세요.</p>'; }
     return '<ul class="reply-list">' + list.map(function(r){
+      var del = (r.id && r.mine)
+        ? '<button class="reply-del" type="button" data-rdel="'+esc(r.id)+'" data-tip="'+esc(tipId)+'" aria-label="답글 삭제">삭제</button>'
+        : '';
       return '<li class="reply">'+
-        '<div class="reply-top"><b>'+esc(r.n || '익명')+'</b><span class="reply-at">'+esc(relTime(r.at))+'</span></div>'+
+        '<div class="reply-top"><b>'+esc(r.n || '익명')+'</b>'+del+'<span class="reply-at">'+esc(relTime(r.at))+'</span></div>'+
         '<p class="reply-body">'+esc(r.b)+'</p>'+
       '</li>';
     }).join('') + '</ul>';
@@ -6640,13 +6743,15 @@
         '<span class="post-nick">'+esc(p.nick || '익명')+'</span>'+
         '<button class="like" type="button" data-like="'+id+'" aria-pressed="'+(lk.liked?'true':'false')+'">👍 도움돼요 <b>'+lk.n+'</b></button>'+
         '<button class="rp-toggle" type="button" data-thread="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span aria-hidden="true">💬</span> 답글 <b>'+rp.length+'</b></button>'+
+        (p.mine ? '<button class="del" type="button" data-del="'+id+'" aria-label="글 삭제">삭제</button>' : '')+
       '</div>'+
       '<div class="thread" id="thread-'+id+'"'+(open?'':' hidden')+'>'+
-        replyListHTML(rp)+
+        replyListHTML(rp, p.id)+
         '<form class="reply-form" data-tip="'+id+'">'+
           '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)">'+
           '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
           '<button class="reply-send" type="submit">등록</button>'+
+          '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
         '</form>'+
       '</div>'+
     '</article>';
@@ -6671,33 +6776,46 @@
   }
 
   /* ---------- 공유 글 불러오기 ---------- */
+  function cachedTips(){
+    var raw = LS.get(SHARED_CACHE);
+    if(!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      return o && Array.isArray(o.tips) ? o : null;
+    } catch(e){ return null; }
+  }
+
   function loadShared(){
     if(API_BASE === null) return;
-    fetch(apiUrl('/api/tips'), { headers:{ 'accept':'application/json' } })
-      .then(function(r){
-        return r.json().then(function(j){ return { status:r.status, body:j }; }, function(){ return { status:r.status, body:null }; });
-      })
+    /* 네트워크가 못 닿을 때(미니앱을 연 컴퓨터가 잠들었을 때)를 대비해 마지막 목록을 먼저 그려둡니다 */
+    if(!shared.tips.length){
+      var c = cachedTips();
+      if(c){ shared.state = 'cache'; shared.tips = c.tips; renderPosts(); }
+    }
+    apiFetch('api/tips')
       .then(function(res){
         var j = res.body;
         if(j && j.ok && Array.isArray(j.tips)){
           shared.state = 'd1';
           shared.tips = j.tips;
+          LS.set(SHARED_CACHE, JSON.stringify({ at: Date.now(), tips: j.tips }));
           setNote('');
         } else if(j && j.error === 'db_not_bound'){
           shared.state = 'unbound';
-          shared.tips = [];
           setNote('공유 서버를 아직 연결하지 않았어요 — 지금 남긴 글은 이 기기에만 저장돼요.');
         } else {
           shared.state = 'error';
-          shared.tips = [];
-          setNote('공유 글을 불러오지 못했어요 — 이 기기에 남긴 글만 보여드려요.');
+          setNote(shared.tips.length
+            ? '공유 글을 새로 고지 못했어요 — 마지막으로 받은 목록을 보여듦니다.'
+            : '공유 글을 불러오지 못했어요 — 이 기기에 남긴 글만 보여듦니다.');
         }
         renderPosts();
       })
       .catch(function(){
         shared.state = 'error';
-        shared.tips = [];
-        setNote('오프라인이에요 — 이 기기에 남긴 글만 보여드려요.');
+        setNote(shared.tips.length
+          ? '연결이 안 돼요 — 마지막으로 받은 목록을 보여듦니다.'
+          : '오프라인이에요 — 이 기기에 남긴 글만 보여듦니다.');
         renderPosts();
       });
   }
@@ -6713,13 +6831,107 @@
     });
   });
 
-  /* ---------- 글 카드: 도움돼요 · 답글 ---------- */
+  /* ---------- 글 카드: 도움돼요 · 답글 · 삭제 ---------- */
   postList.addEventListener('click', function(e){
     var likeBtn = up(e.target, '.like');
     if(likeBtn){ onLike(likeBtn); return; }
     var rpBtn = up(e.target, '.rp-toggle');
-    if(rpBtn){ toggleThread(rpBtn); }
+    if(rpBtn){ toggleThread(rpBtn); return; }
+    var delBtn = up(e.target, '.del');
+    if(delBtn){ onDeletePost(delBtn); return; }
+    var rdelBtn = up(e.target, '.reply-del');
+    if(rdelBtn){ onDeleteReply(rdelBtn); }
   });
+
+  /* confirm() 창이 없는 화면(미니앱)에서도 쓸 수 있게, 두 번 누르면 지워져요 */
+  function armConfirm(btn){
+    if(btn.getAttribute('data-armed') === '1') return true;
+    if(!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
+    btn.setAttribute('data-armed','1');
+    btn.classList.add('confirm');
+    btn.textContent = '정말 삭제?';
+    clearTimeout(btn._armT);
+    btn._armT = setTimeout(function(){
+      btn.setAttribute('data-armed','0');
+      btn.classList.remove('confirm');
+      btn.textContent = btn.getAttribute('data-orig') || '삭제';
+    }, 3000);
+    return false;
+  }
+
+  function onDeletePost(btn){
+    var id = btn.getAttribute('data-del');
+    if(!armConfirm(btn)) return;
+    var p = postById(id);
+
+    if(p && p.shared && API_BASE !== null){
+      btn.disabled = true;
+      apiFetch('api/tips/' + encodeURIComponent(id), {
+        method:'DELETE',
+        body:JSON.stringify({ token:authorToken() })
+      }).then(function(res){
+        btn.disabled = false;
+        if(res.body && res.body.ok){
+          shared.tips = shared.tips.filter(function(t){ return t.id !== id; });
+          dropMine(MY_TIPS, id);
+          delete openThreads[id];
+          renderPosts();
+          showToast('글을 지웠어요');
+        } else {
+          showToast(apiMessage(res.body, '글을 지우지 못했어요.'));
+          renderPosts();
+        }
+      }).catch(function(){
+        btn.disabled = false;
+        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+        renderPosts();
+      });
+      return;
+    }
+
+    /* 이 기기에만 있는 글 */
+    LS.remove(POST_PREFIX + id);
+    delete openThreads[id];
+    renderPosts();
+    showToast('글을 지웠어요');
+  }
+
+  function onDeleteReply(btn){
+    var rid = btn.getAttribute('data-rdel');
+    var tipId = btn.getAttribute('data-tip');
+    if(!rid || !tipId) return;
+    if(!armConfirm(btn)) return;
+    if(API_BASE === null){
+      showToast('이 화면에서는 지울 수 없어요.');
+      return;
+    }
+    btn.disabled = true;
+    apiFetch('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
+      method:'DELETE',
+      body:JSON.stringify({ token:authorToken() })
+    }).then(function(res){
+      btn.disabled = false;
+      if(res.body && res.body.ok){
+        for(var i=0;i<shared.tips.length;i++){
+          if(shared.tips[i].id === tipId){
+            shared.tips[i].replies = (shared.tips[i].replies || []).filter(function(r){ return r.id !== rid; });
+            break;
+          }
+        }
+        dropMine(MY_REPLIES, rid);
+        openThreads[tipId] = true;
+        renderPosts();
+        showToast('답글을 지웠어요');
+      } else {
+        showToast(apiMessage(res.body, '답글을 지우지 못했어요.'));
+        renderPosts();
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      renderPosts();
+    });
+  }
 
   function toggleThread(btn){
     var id = btn.getAttribute('data-thread');
@@ -6745,11 +6957,11 @@
 
     if(p && p.shared && API_BASE !== null){
       btn.disabled = true;
-      fetch(apiUrl('/api/tips/' + encodeURIComponent(id) + '/like'), {
+      apiFetch('api/tips/' + encodeURIComponent(id) + '/like', {
         method:'POST',
-        headers:{ 'content-type':'application/json' },
         body:JSON.stringify({ delta: on ? 1 : -1 })
-      }).then(function(r){ return r.json(); }).then(function(j){
+      }).then(function(res){
+        var j = res.body;
         btn.disabled = false;
         if(j && j.ok && typeof j.likes === 'number'){
           p.likes = j.likes;
@@ -6788,6 +7000,7 @@
     var id = form.getAttribute('data-tip');
     var nickEl = form.querySelector('.reply-nick');
     var bodyEl = form.querySelector('.reply-input');
+    var hpEl = form.querySelector('.hp');
     var btn = form.querySelector('.reply-send');
     var body = ((bodyEl && bodyEl.value) || '').trim();
     var author = ((nickEl && nickEl.value) || '').trim().slice(0,24);
@@ -6800,11 +7013,11 @@
 
     if(p && p.shared && API_BASE !== null){
       if(btn){ btn.disabled = true; btn.textContent = '…'; }
-      fetch(apiUrl('/api/tips/' + encodeURIComponent(id) + '/replies'), {
+      apiFetch('api/tips/' + encodeURIComponent(id) + '/replies', {
         method:'POST',
-        headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ body:body, author:author })
-      }).then(function(r){ return r.json(); }).then(function(j){
+        body:JSON.stringify({ body:body, author:author, token:authorToken(), website:(hpEl && hpEl.value) || '' })
+      }).then(function(res){
+        var j = res.body;
         if(btn){ btn.disabled = false; btn.textContent = '등록'; }
         if(j && j.ok && j.reply){
           for(var i=0;i<shared.tips.length;i++){
@@ -6814,15 +7027,18 @@
               break;
             }
           }
+          addMine(MY_REPLIES, j.reply.id);
           openThreads[id] = true;
           renderPosts();
           showToast('답글을 남겼어요');
         } else {
-          showToast('답글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+          showToast(apiMessage(j, '답글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+          renderPosts();
         }
       }).catch(function(){
         if(btn){ btn.disabled = false; btn.textContent = '등록'; }
         showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+        renderPosts();
       });
       return;
     }
@@ -6932,16 +7148,21 @@
 
     if(API_BASE !== null){
       var btn = composer.querySelector('.submit-btn');
+      var cHp = document.getElementById('cWebsite');
       if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
-      fetch(apiUrl('/api/tips'), {
+      apiFetch('api/tips', {
         method:'POST',
-        headers:{ 'content-type':'application/json' },
-        body:JSON.stringify({ title:rec.ti, body:rec.b, author:author, cat:rec.c, tag:rec.t })
-      }).then(function(r){ return r.json(); }).then(function(j){
+        body:JSON.stringify({
+          title:rec.ti, body:rec.b, author:author, cat:rec.c, tag:rec.t,
+          token:authorToken(), website:(cHp && cHp.value) || ''
+        })
+      }).then(function(res){
+        var j = res.body;
         if(btn){ btn.disabled = false; btn.textContent = '올리기'; }
         if(j && j.ok && j.tip){
           shared.tips.unshift(j.tip);
           if(shared.state !== 'd1') shared.state = 'd1';
+          addMine(MY_TIPS, j.tip.id);
           afterPost(rec);
           showToast('올렸어요! 고마워요 🙌');
         } else if(j && j.error === 'db_not_bound'){
@@ -6950,7 +7171,7 @@
             showToast('이 기기에만 저장했어요');
           }
         } else {
-          showToast('글을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+          showToast(apiMessage(j, '글을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
         }
       }).catch(function(){
         if(btn){ btn.disabled = false; btn.textContent = '올리기'; }

@@ -14,6 +14,7 @@ const DDL = [
      title TEXT NOT NULL,
      body TEXT NOT NULL,
      author TEXT NOT NULL DEFAULT '익명',
+     author_token TEXT,
      likes INTEGER NOT NULL DEFAULT 0,
      created_at TEXT NOT NULL
    )`,
@@ -23,9 +24,24 @@ const DDL = [
      tip_id TEXT NOT NULL,
      body TEXT NOT NULL,
      author TEXT NOT NULL DEFAULT '익명',
+     author_token TEXT,
      created_at TEXT NOT NULL
    )`,
-  `CREATE INDEX IF NOT EXISTS idx_tip_replies_tip ON tip_replies (tip_id, created_at)`
+  `CREATE INDEX IF NOT EXISTS idx_tip_replies_tip ON tip_replies (tip_id, created_at)`,
+  /* 스팸 방지용 기록: 어느 IP(해시)가 언제 몇 번 썼는지 */
+  `CREATE TABLE IF NOT EXISTS post_events (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     ip_hash TEXT NOT NULL,
+     action TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_post_events_ip ON post_events (ip_hash, action, created_at)`
+];
+
+/* 이미 만들어진 표에도 조용히 칸을 더해요 (있으면 오류만 무시). */
+const ADD_COLUMNS = [
+  ['tips', 'author_token', 'TEXT'],
+  ['tip_replies', 'author_token', 'TEXT']
 ];
 
 /* 같은 인스턴스에서 두 번 만들지 않도록 약속을 기억해 둬요. */
@@ -39,14 +55,23 @@ export async function ensureSchema(db) {
     /* batch가 막히는 환경이면 하나씩 만들어요 (IF NOT EXISTS라 여러 번 해도 안전) */
     for (const sql of DDL) await db.prepare(sql).run();
   }
+  for (const [table, column, type] of ADD_COLUMNS) {
+    try {
+      const info = await db.prepare(`PRAGMA table_info(${table})`).all();
+      const has = ((info && info.results) || []).some((c) => c.name === column);
+      if (!has) await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`).run();
+    } catch (e) {
+      /* 이미 있는 칸이면 그대로 씁니다 */
+    }
+  }
   schemaReady = true;
 }
 
 export function cors() {
   return {
     'access-control-allow-origin': '*',
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
-    'access-control-allow-headers': 'content-type',
+    'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
+    'access-control-allow-headers': 'content-type, x-author-token',
     'access-control-max-age': '86400'
   };
 }
@@ -55,7 +80,8 @@ export function json(data, status, extraHeaders) {
   const headers = Object.assign(
     {
       'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store'
+      'cache-control': 'no-store, no-cache, must-revalidate',
+      pragma: 'no-cache'
     },
     cors(),
     extraHeaders || {}
@@ -68,12 +94,12 @@ export function preflight() {
 }
 
 export function dbMissing() {
-  return json({ ok: false, error: 'db_not_bound' }, 503);
+  return json({ ok: false, error: 'db_not_bound', message: '공유 서버가 아직 연결되지 않았어요.' }, 503);
 }
 
 export function dbError(e) {
   const detail = String((e && e.message) || e || '').slice(0, 200);
-  return json({ ok: false, error: 'db_error', detail }, 500);
+  return json({ ok: false, error: 'db_error', detail, message: '서버에 잠깐 문제가 있어요. 잠시 뒤 다시 시도해 주세요.' }, 500);
 }
 
 /* 앞뒤 공백·제어문자를 정리하고 길이를 자르되, 잘린 이모지가 깨지지 않게 해요. */
@@ -114,4 +140,150 @@ export function newId(prefix) {
     tail = Math.random().toString(36).slice(2, 14);
   }
   return (prefix || '') + Date.now().toString(36) + tail;
+}
+
+/* ---------- 작성자 토큰 (로그인 없이 내 글만 지우기) ---------- */
+
+export function readToken(request, payload) {
+  let raw = '';
+  try {
+    raw = request.headers.get('x-author-token') || '';
+  } catch (e) {
+    raw = '';
+  }
+  if (!raw && payload && typeof payload.token === 'string') raw = payload.token;
+  raw = String(raw || '').trim();
+  /* 브라우저가 만든 UUID 모양만 받아요 */
+  return /^[A-Za-z0-9_-]{16,64}$/.test(raw) ? raw : '';
+}
+
+/* ---------- 스팸 방지 ---------- */
+
+const URL_RE = /https?:\/\/|www\.[a-z0-9-]+\.[a-z]{2,}/gi;
+
+export function linkCount(text) {
+  const m = String(text || '').match(URL_RE);
+  return m ? m.length : 0;
+}
+
+/* 허니팟: 화면에 보이지 않는 칸. 사람은 비워 두고, 봇은 채워요. */
+export function honeypotHit(payload) {
+  if (!payload) return false;
+  return ['website', 'url', 'homepage', 'hp'].some((k) => {
+    const v = payload[k];
+    return typeof v === 'string' && v.trim().length > 0;
+  });
+}
+
+async function sha256(text) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('')
+      .slice(0, 32);
+  } catch (e) {
+    /* crypto가 없는 환경 대비 (해시는 스팸 판정용이라 가벼운 것으로 충분) */
+    let h = 0;
+    for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) | 0;
+    return 'f' + (h >>> 0).toString(16);
+  }
+}
+
+export async function ipHash(request) {
+  let ip = '';
+  try {
+    ip = request.headers.get('cf-connecting-ip') || '';
+    if (!ip) {
+      const xf = request.headers.get('x-forwarded-for') || '';
+      ip = xf.split(',')[0];
+    }
+  } catch (e) {}
+  ip = String(ip || '').trim() || 'unknown';
+  return sha256('nihonmate|' + ip);
+}
+
+/* 최근 기록을 보고 쓸 수 있는지 판단해요.
+   opts: { action, limit, windowMs, cooldownMs } */
+export async function checkRate(db, hash, opts) {
+  const now = Date.now();
+  const since = now - opts.windowMs;
+  let rows = [];
+  try {
+    const r = await db
+      .prepare(
+        'SELECT created_at FROM post_events WHERE ip_hash = ? AND action = ? AND created_at > ? ORDER BY created_at DESC LIMIT 60'
+      )
+      .bind(hash, opts.action, since)
+      .all();
+    rows = (r && r.results) || [];
+  } catch (e) {
+    rows = [];
+  }
+
+  if (rows.length) {
+    const last = rows[0].created_at;
+    if (opts.cooldownMs && now - last < opts.cooldownMs) {
+      return { ok: false, retryAfter: Math.max(1, Math.ceil((last + opts.cooldownMs - now) / 1000)) };
+    }
+  }
+  if (rows.length >= opts.limit) {
+    const oldest = rows[rows.length - 1].created_at;
+    return { ok: false, retryAfter: Math.max(1, Math.ceil((oldest + opts.windowMs - now) / 1000)) };
+  }
+  return { ok: true };
+}
+
+export async function logEvent(db, hash, action) {
+  try {
+    await db.prepare('INSERT INTO post_events (ip_hash, action, created_at) VALUES (?, ?, ?)').bind(hash, action, Date.now()).run();
+    /* 오래된 기록은 가끔 정리 (하루 지난 것) */
+    if (Math.random() < 0.05) {
+      await db.prepare('DELETE FROM post_events WHERE created_at < ?').bind(Date.now() - 86400000).run();
+    }
+  } catch (e) {}
+}
+
+/* 같은 내용이 방금 올라갔는지 (5분) */
+export async function isDuplicateTip(db, title, body, windowMs) {
+  const since = new Date(Date.now() - windowMs).toISOString();
+  const row = await db
+    .prepare('SELECT id FROM tips WHERE title = ? AND body = ? AND created_at > ? LIMIT 1')
+    .bind(title, body, since)
+    .first();
+  return !!row;
+}
+
+export async function isDuplicateReply(db, tipId, body, windowMs) {
+  const since = new Date(Date.now() - windowMs).toISOString();
+  const row = await db
+    .prepare('SELECT id FROM tip_replies WHERE tip_id = ? AND body = ? AND created_at > ? LIMIT 1')
+    .bind(tipId, body, since)
+    .first();
+  return !!row;
+}
+
+export const LIMITS = {
+  tip: { limit: 5, windowMs: 10 * 60 * 1000, cooldownMs: 10 * 1000 },
+  reply: { limit: 15, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 }
+};
+
+export function tooFast(retryAfter) {
+  return json(
+    {
+      ok: false,
+      error: 'rate_limited',
+      retry_after: retryAfter,
+      message: retryAfter > 1 ? `너무 빨라요. ${retryAfter}초 뒤에 다시 시도해 주세요.` : '잠시 후 다시 시도해 주세요.'
+    },
+    429
+  );
+}
+
+export function spamRejected() {
+  return json({ ok: false, error: 'spam', message: '잠시 후 다시 시도해 주세요.' }, 400);
+}
+
+export function tooManyLinks() {
+  return json({ ok: false, error: 'too_many_links', message: '링크는 2개까지 넣을 수 있어요.' }, 400);
 }

@@ -1,10 +1,11 @@
 /*
- * GET  /api/tips  — 공유 꿀팁 목록 (답글 포함)
- * POST /api/tips  — 새 꿀팁 쓰기
+ * GET    /api/tips — 공유 꿀팁 목록 (답글 포함)
+ * POST   /api/tips — 새 꿀팁 쓰기
  */
 import {
   CATS,
   TAGS,
+  LIMITS,
   ensureSchema,
   json,
   preflight,
@@ -12,7 +13,17 @@ import {
   dbError,
   clean,
   readJson,
-  newId
+  newId,
+  readToken,
+  honeypotHit,
+  linkCount,
+  ipHash,
+  checkRate,
+  logEvent,
+  isDuplicateTip,
+  tooFast,
+  spamRejected,
+  tooManyLinks
 } from '../_lib/tipsdb.js';
 
 export function onRequestOptions() {
@@ -23,17 +34,19 @@ export async function onRequestGet(context) {
   const db = context.env && context.env.DB;
   if (!db) return dbMissing();
 
+  const token = readToken(context.request, null);
+
   try {
     await ensureSchema(db);
 
     const tips = await db
       .prepare(
-        'SELECT id, cat, tag, title, body, author, likes, created_at FROM tips ORDER BY created_at DESC, rowid DESC LIMIT 200'
+        'SELECT id, cat, tag, title, body, author, author_token, likes, created_at FROM tips ORDER BY created_at DESC, rowid DESC LIMIT 200'
       )
       .all();
     const replies = await db
       .prepare(
-        'SELECT id, tip_id, body, author, created_at FROM tip_replies ORDER BY created_at ASC, rowid ASC LIMIT 2000'
+        'SELECT id, tip_id, body, author, author_token, created_at FROM tip_replies ORDER BY created_at ASC, rowid ASC LIMIT 2000'
       )
       .all();
 
@@ -44,7 +57,8 @@ export async function onRequestGet(context) {
         id: r.id,
         body: r.body,
         author: r.author,
-        created_at: r.created_at
+        created_at: r.created_at,
+        mine: !!(token && r.author_token && r.author_token === token)
       });
     }
 
@@ -57,6 +71,7 @@ export async function onRequestGet(context) {
       author: t.author,
       likes: t.likes || 0,
       created_at: t.created_at,
+      mine: !!(token && t.author_token && t.author_token === token),
       replies: byTip[t.id] || []
     }));
 
@@ -71,37 +86,53 @@ export async function onRequestPost(context) {
   if (!db) return dbMissing();
 
   const payload = await readJson(context.request);
-  if (!payload) return json({ ok: false, error: 'bad_request' }, 400);
+  if (!payload) return json({ ok: false, error: 'bad_request', message: '요청을 읽지 못했어요.' }, 400);
+  if (honeypotHit(payload)) return spamRejected();
 
   const title = clean(payload.title, 80);
   const body = clean(payload.body, 2000);
   const author = clean(payload.author, 24) || '익명';
   const cat = CATS.indexOf(payload.cat) >= 0 ? payload.cat : 'life';
   const tag = TAGS.indexOf(payload.tag) >= 0 ? payload.tag : 'good';
+  const token = readToken(context.request, payload);
 
-  if (!title) return json({ ok: false, error: 'title_required' }, 400);
-  if (!body) return json({ ok: false, error: 'body_required' }, 400);
-
-  const tip = {
-    id: newId('t'),
-    cat,
-    tag,
-    title,
-    body,
-    author,
-    likes: 0,
-    created_at: new Date().toISOString(),
-    replies: []
-  };
+  if (!title) return json({ ok: false, error: 'title_required', message: '제목을 적어주세요.' }, 400);
+  if (!body) return json({ ok: false, error: 'body_required', message: '내용을 적어주세요.' }, 400);
+  if (linkCount(title) + linkCount(body) > 2) return tooManyLinks();
 
   try {
     await ensureSchema(db);
+
+    const hash = await ipHash(context.request);
+    const rate = await checkRate(db, hash, { action: 'tip', ...LIMITS.tip });
+    if (!rate.ok) return tooFast(rate.retryAfter);
+
+    if (await isDuplicateTip(db, title, body, 5 * 60 * 1000)) {
+      return json({ ok: false, error: 'duplicate', message: '방금 같은 글을 올렸어요.' }, 409);
+    }
+
+    const tip = {
+      id: newId('t'),
+      cat,
+      tag,
+      title,
+      body,
+      author,
+      likes: 0,
+      created_at: new Date().toISOString(),
+      mine: true,
+      replies: []
+    };
+
     await db
       .prepare(
-        'INSERT INTO tips (id, cat, tag, title, body, author, likes, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?)'
+        'INSERT INTO tips (id, cat, tag, title, body, author, author_token, likes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)'
       )
-      .bind(tip.id, tip.cat, tip.tag, tip.title, tip.body, tip.author, tip.created_at)
+      .bind(tip.id, tip.cat, tip.tag, tip.title, tip.body, tip.author, token || null, tip.created_at)
       .run();
+
+    await logEvent(db, hash, 'tip');
+
     return json({ ok: true, tip }, 201);
   } catch (e) {
     return dbError(e);
