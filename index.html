@@ -254,7 +254,7 @@
   .med-name{font-size:16px;font-weight:750;letter-spacing:-0.01em;line-height:1.3;font-feature-settings:"palt" 1}
   .med-ko{font-size:13px;color:var(--muted);margin-top:1px}
   .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-  .cls,.badge{font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:7px;letter-spacing:.01em;white-space:nowrap;border:1px solid transparent}
+  .cls,.badge{font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:7px;letter-spacing:.01em;border:1px solid transparent;max-width:100%;word-break:normal;overflow-wrap:anywhere}
   .cls.c1{background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-line)}
   .cls.c2{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-line)}
   .cls.c3{background:var(--surface-2);color:var(--text);border:1px solid var(--line)}
@@ -1624,6 +1624,15 @@
   .fix-copyhint{font-size:10.5px;color:var(--muted);margin:9px 0 0}
   .fix-tip{font-size:13px;color:var(--muted);margin:10px 0 0;padding-left:16px;position:relative;line-height:1.5}
   .fix-tip::before{content:"💡";position:absolute;left:0;top:0;font-size:10px}
+  /* 카드 맨 위 "먼저 확인할 것" 체크리스트 */
+  .fix-pre{margin:11px 0 0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .fix-pre .fp-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--ink-text);background:var(--ink);border-radius:6px;padding:2px 6px;line-height:1.3}
+  .fix-pre .fp-h{margin:6px 0 0;font-size:12.8px;font-weight:800;line-height:1.5;color:var(--text);letter-spacing:-.01em;word-break:normal;overflow-wrap:anywhere}
+  .fix-pre .fp-ul{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:4px}
+  .fix-pre .fp-ul li{position:relative;padding-left:13px;font-size:12.8px;line-height:1.5;color:var(--text);word-break:normal;overflow-wrap:anywhere}
+  .fix-pre .fp-ul li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:var(--accent-2);line-height:1.6}
+  @media (prefers-color-scheme: dark){.fix-pre .fp-tag{color:var(--accent)}.fix-pre .fp-ul li::before{color:var(--accent)}}
+  .fix-pre .fp-note{margin:7px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:normal;overflow-wrap:anywhere}
 
   /* ===== 지역 비교 (생활비) ===== */
   .city-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
@@ -2124,6 +2133,31 @@
   .sw-codes b{display:block;font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:.01em;margin:0 0 4px}
   .sw-codes code{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;font-size:12.5px;font-weight:700;color:var(--accent-2);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 4px;margin-left:3px}
   .sw-note{display:block;margin:6px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+  /* ================= 칸 밖으로 넘치는 문장 방지 (2026-12-14) =================
+     word-break:keep-all 은 한국어에선 좋지만, iPhone Safari(WebKit)는 한자·가나 사이
+     줄바꿈을 아예 막아 버려서 띄어쓰기가 적은 일본어 문장이 카드 오른쪽 밖으로 삐져나온다.
+     (제보 캡처: 생활 해결 · 水が漏れています … 문장)
+     1) 일본어가 주인 상자만 word-break:normal 로 두고(가나 사이에서 줄바꿈)
+     2) 한국어 문장은 keep-all 그대로 — 대신 표 칸·코드처럼 끊기 어려운 긴 문자열이
+        들어오는 곳에만 overflow-wrap:anywhere 를 걸었다. */
+  .ja,.tj,.term .tj span,.terms .tj,.hjterm,.mv-ja,.pc-ja,.ah-phrase,.lu-chip,
+  .fix-ja .ja,.phrase .ja,.d-name,.jp-line,.jp-ko,.jp-item,.sw-codes,table.kr td .ja,
+  table.kr td small,.adp-req-b span,.sw-top h3,.prod .pn,.prod .pn small,.kws .kw,
+  .spec .sv,.cat-v,.cr-v,.pat-name,.shop-row .nm .nm-tx,.mp-nm,.d-ko,.term .tk i,
+  .hg-tile .tl,.hg-tile .ts{
+    word-break:normal;
+  }
+  /* 표 칸·코드·사용자 글·말줄임 이름처럼 긴 문자열이 들어오는 곳 */
+  table.kr td,table.kr th,table.hj td,table.cmp td,.sw-codes,.sw-codes b,.sw-codes code,
+  .post-body,.reply-body,.rev-text,.post-nick,.rev-nick,.detail-bar-name,.prod .pn,
+  .terms .term .tj,.terms .term .tk,.lu-chip,.pc-ja{
+    overflow-wrap:anywhere;
+  }
+  /* flex 안의 글자 상자는 줄어들 수 있어야 카드 밖으로 밀리지 않는다 */
+  .d-top,.d-head,.d-sec,.spec,.term,.care-head,.fix-head,.fix-hd,.shop-row,
+  .step-link .sl-tx,.mp-card,.mp-nm,.pat-head,.zc-h,.sw-top,.prod,.kws .kw{min-width:0}
+  .d-name,.d-ko,.fix-hd h3,.pat-name,.shop-row .nm{max-width:100%}
 </style>
 </head>
 <body>
@@ -2215,7 +2249,7 @@
       <button class="hg-tile" type="button" data-go="p5" aria-label="생활비 계산기 열기">
         <span class="ti" aria-hidden="true">💴</span>
         <span class="tl">생활비</span>
-        <span class="ts">도쿄 · 오사카 비교</span>
+        <span class="ts">생활비 계산</span>
       </button>
       <button class="hg-tile" type="button" data-go="p4" aria-label="유학생 꿀팁 커뮤니티 열기">
         <span class="ti" aria-hidden="true">💬</span>
@@ -2495,8 +2529,8 @@
                 <p class="zc-h"><span class="ic" aria-hidden="true">🪪</span>공항에서 못 받았을 때 — 「在留カード後日交付」</p>
                 <ol class="mini-steps">
                   <li><b>여권 도장 확인</b> 상륙허가 도장 옆에 「在留カード後日交付」(추후 교부)라고 찍혀요. 주소 등록도 이 여권으로 하니, 카드가 올 때까지 여권을 잘 챙기세요.</li>
-                  <li><b>주소를 정한 날부터 14일 이내, 市役所·区役所에서 전입신고</b> 재류카드 대신 <b>여권</b>을 들고 가면 돼요. 창구에서 「在留カードは後日交付です」라고 말하고, 같이 <b>住民票の写し</b>도 떼 두세요 — 카드가 오기 전 은행·휴대폰에 쓸 수 있어요.</li>
-                  <li><b>신고한 주소로 카드 도착</b> 출입국재류관리청(出入国在留管理局)이 주소가 인쇄된 카드를 <b>簡易書留(간이등기)</b>로 보내줘요. 보통 1~2주, 수수료는 없어요.</li>
+                  <li><b>주소를 정한 날부터 14일 이내, 市役所·区役所에서 전입신고</b> 재류카드 대신 <b>여권</b>을 들고 가면 돼요. 창구에서 「<span class="ja">在留カードは後日交付です</span>」라고 말하고, 같이 <b>住民票の写し</b>도 떼 두세요 — 카드가 오기 전 은행·휴대폰에 쓸 수 있어요.</li>
+                  <li><b>신고한 주소로 카드 도착</b> 출입국재류관리청(<span class="ja">出入国在留管理局</span>)이 주소가 인쇄된 카드를 <b>簡易書留(간이등기)</b>로 보내줘요. 보통 1~2주, 수수료는 없어요.</li>
                 </ol>
                 <p class="zc-warn">알바할 예정이라면 — 카드를 못 받는 공항에서 자격외활동 허가를 같이 받을 수 있는지 심사관에게 물어보세요. 못 받았다면 주소 등록 뒤 관할 출입국재류관리청에 신청이고, <b>2주~2개월 걸리며 허가 전엔 알바 금지</b>예요.</p>
               </div>
@@ -3814,7 +3848,7 @@
           <div class="adp-req-g four">
             <div class="adp-req-b"><b>통학증명서</b><span class="must">필수</span></div>
             <div class="adp-req-b"><b>재류카드</b><span class="must">필수</span></div>
-            <div class="adp-req-b"><b>교통카드</b><span>Suica·PASMO</span></div>
+            <div class="adp-req-b"><b>교통카드</b><span>Suica·<wbr>PASMO</span></div>
             <div class="adp-req-b"><b>결제수단</b><span>현금·카드</span></div>
           </div>
           <p class="adp-req-note"><b>＋학생증</b> — 통학증명서와 함께 챙기기 (필수)<br><b>여권</b> — 꼭 필요하진 않지만 <b>혹시 모르니 함께 챙기기</b> (권장)</p>
@@ -6340,7 +6374,15 @@
   var LIFE = [
     { id:'trash-basic', cat:'trash', ico:'🗑️',
       title:'쓰레기 이름 4개만 외우면 끝나요',
-      sub:'건물·구마다 요일과 봉투가 달라요. 현관에 붙은 「ゴミ収集カレンダー」를 먼저 확인하세요.',
+      sub:'건물·구마다 요일·봉투·분류가 달라요. 분리수거 항목이 더 많은 곳도 있어요.',
+      precheck:{
+        h:'내 지역 규칙은 여기서 확인해요.',
+        li:[
+          '구청·시청에 <b>転入 신고</b>할 때 받는 쓰레기 안내',
+          '구청·시청 홈페이지의 쓰레기 분리수거 페이지'
+        ],
+        note:'건물에 안내문이 붙어 있으면 그것도 같이 봐요.'
+      },
       rows:[
         { ja:'燃えるゴミ', rd:'もえるごみ', ko:'타는 쓰레기 (생활·음식물)', note:'生ごみ · 紙くず · 음식물 묻은 플라스틱' },
         { ja:'燃えないゴミ', rd:'もえないごみ · 不燃ごみ', ko:'안 타는 쓰레기', note:'금속 · 유리 · 도자기 · 우산' },
@@ -6348,15 +6390,15 @@
         { ja:'粗大ゴミ', rd:'そだいごみ', ko:'대형 폐기물 (예약 + 유료)', note:'가구 · 매트리스 · 자전거' }
       ],
       steps:[
-        '<b>指定袋</b>(지정 봉투)를 쓰는 지역이 많아요. 편의점·슈퍼에서 팔아요.',
-        '수거일 <b>아침 8시까지</b> 지정 장소로. 전날 밤에 내면 이웃 민원이 와요.',
+        '<b>指定袋</b>(지정 봉투)를 쓰는 지역과, <b>반투명 봉투</b>면 되는 지역이 있어요. 내 지역이 어느 쪽인지 확인하고 편의점·슈퍼에서 사요.',
+        '수거일 <b>아침</b>에 가져가니, 정해진 시간까지 지정 장소로 내놓아요. 전날 밤에 내면 이웃 민원이 와요.',
         'ペットボトル는 캡·라벨을 떼고, プラ는 음식물을 헹궈서 버려요.',
         'スプレー缶·배터리·형광등은 「危険ごみ」로 따로 받는 곳이 많아요.'
       ],
       ja:'このゴミは 何ごみですか？ 出す日も 教えていただけますか？',
       ko:'이 쓰레기는 무슨 쓰레기인가요? 내는 날도 알려주실 수 있나요?',
       tip:'안내문에 「ごみ」로 적혀 있어도 같은 말이에요.',
-      keys:'쓰레기 분리수거 ゴミ 燃えるゴミ 燃えないゴミ 不燃 資源 粗大ゴミ 요일 봉투 지정袋 수거' },
+      keys:'쓰레기 분리수거 ゴミ 燃えるゴミ 燃えないゴミ 不燃 資源 粗大ゴミ 요일 봉투 지정袋 반투명 구청 전입신고 転入' },
 
     { id:'trash-sodai', cat:'trash', ico:'🛋️',
       title:'粗大ゴミ는 예약하고 처리권을 붙여야 해요',
@@ -6403,7 +6445,7 @@
 
     { id:'home-renew', cat:'home', ico:'📄',
       title:'更新(갱신) 서류가 왔을 때',
-      sub:'2년마다 한 번, 更新料가 집세 1개월분 안팎으로 붙는 경우가 많아요 (관행이라 지역차가 있어요).',
+      sub:'집마다 1년 또는 2년 주기로 갱신하며(계약할 때 확인!), 更新料가 집세 1개월분 안팎으로 붙는 경우가 많아요 (관행이라 지역차가 있어요).',
       steps:[
         '서류에서 更新料·更新事務手数料·火災保険料를 확인해요.',
         '납부 기한을 확인해요 — 보통 갱신 전까지.',
@@ -6414,7 +6456,7 @@
       ja:'更新の書類が届きました。更新料の金額と 支払い方法を 確認したいのですが、分割は 可能でしょうか？',
       ko:'갱신 서류가 도착했어요. 갱신료 금액과 납부 방법을 확인하고 싶은데, 분할 납부가 가능할까요?',
       tip:'집세를 口座振替로 내면 갱신료도 같이 빠져나가는 경우가 있어요. 잔액을 확인하세요.',
-      keys:'갱신 更新 更新料 契約更新 火災保険 2년 계약 갱신료 서류' },
+      keys:'갱신 更新 更新料 契約更新 火災保険 1년 2년 주기 계약 갱신료 서류' },
 
     { id:'home-key', cat:'home', ico:'🔑',
       title:'열쇠를 잃어버렸을 때',
@@ -6422,7 +6464,7 @@
       steps:[
         '관리회사나 집주인에게 바로 연락해요 (빈집을 노릴 수 있어요).',
         '교체 비용과 걸리는 시간을 확인해요.',
-        '가까운 交番에 분실 신고를 해두면 증명이 돼요.',
+        '가까운 交番(파출소)에 분실 신고를 해두면 증명이 돼요.',
         '스페어 키를 맡긴 곳이 있는지 확인해요.'
       ],
       ja:'鍵をなくしてしまいました。鍵の交換をお願いできますでしょうか。費用は どのくらいかかりますか？',
@@ -6433,16 +6475,26 @@
     { id:'home-utility', cat:'home', ico:'💡',
       title:'이사할 때 電気・ガス・水道 — 가스는 사람이 와야 해요',
       sub:'가스 개통(開栓)은 집에 있어야 하고, 30분쯤 걸려요.',
+      precheck:{
+        h:'집 계약이 끝나고 입주 날짜가 정해지면, 부동산·관리회사에 먼저 확인해요.',
+        li:[
+          '전기 — 내가 직접 신청해야 하는지',
+          '가스회사 — 어디인지? <b>都市ガス(도시가스)</b>인지 <b>プロパンガス(프로판가스)</b>인지도',
+          '수도 — 내가 직접 신청해야 하는지',
+          '가스 개통 예약 — 누가 하는지'
+        ],
+        note:'일본은 건물마다 지정된 전기·가스 회사가 있어요. 먼저 물어보면 헛걸음이 없어요.'
+      },
       steps:[
         '전기: 일주일 전까지 전력회사에 使用開始/使用停止를 알려요 (웹·전화).',
-        '가스: 희망 날짜·시간을 예약해요. <b>開栓은 立会い가 필요해요.</b>',
+        '가스: 희망 날짜·시간을 예약해요. <b>開栓은 立会い(입회)가 필요해요.</b>',
         '수도: 시청(수도국)에 使用開始/使用停止를 알려요.',
         '정지일은 이사 당일이나 다음 날로 잡고, 정산은 나중에 청구서로 와요.'
       ],
       ja:'引っ越しに伴って、ガスの開栓をお願いしたいです。◯月◯日は 在宅できます。',
       ko:'이사 때문에 가스 개통을 부탁드리고 싶어요. ◯월 ◯일은 집에 있을 수 있습니다.',
-      tip:'「開栓」은 개통, 「立会い」는 집에서 사람을 맞이하는 것이에요.',
-      keys:'전기 가스 수도 개통 해지 電気 ガス 水道 開栓 使用開始 使用停止 引っ越し' },
+      tip:'「開栓」은 개통, 「立会い(입회)」는 약속한 시간에 집에서 사람을 직접 만나는 것이에요.',
+      keys:'전기 가스 수도 개통 해지 電気 ガス 水道 開栓 使用開始 使用停止 引っ越し 立会い 입회 도시가스 프로판 都市ガス プロパン' },
 
     { id:'mail-terms', cat:'mail', ico:'✉️',
       title:'봉투·서류에 자주 보이는 일본어 10개',
@@ -6453,7 +6505,7 @@
         { ja:'督促状', rd:'とくそくじょう', ko:'독촉장 — 기한이 지나서 다시 보내는 문서', note:'무시하면 延滞金이 붙어요' },
         { ja:'口座振替', rd:'こうざふりかえし', ko:'계좌 자동이체', note:'振替日에 잔액이 없으면 未納' },
         { ja:'納付書', rd:'のうふしょ', ko:'납부서 — 편의점·은행에서 내는 고지서', note:'国民健康保険 · 住民税' },
-        { ja:'更新料', rd:'こうしんりょう', ko:'갱신료 — 계약을 다시 할 때 드는 돈', note:'보통 2년마다' },
+        { ja:'更新料', rd:'こうしんりょう', ko:'갱신료 — 계약을 다시 할 때 드는 돈', note:'1년 또는 2년 주기' },
         { ja:'解約予告', rd:'かいやくよこく', ko:'해약 예고 — 나가겠다고 미리 알리는 것', note:'퇴거 1~2개월 전' },
         { ja:'住民票', rd:'じゅうみんひょう', ko:'주민표 — 주소·세대를 증명하는 서류', note:'시청에서 발급, 転入 후에' },
         { ja:'課税証明書', rd:'かぜいしょうめいしょ', ko:'과세증명서 — 1년 소득·과세 증명', note:'장학금 · 비자 · 입주 심사' },
@@ -6525,6 +6577,7 @@
   LIFE.forEach(function(c){
     var parts = [c.title, c.sub, c.ja, c.ko, c.tip, c.keys].concat(c.steps || []);
     (c.rows || []).forEach(function(r){ parts.push(r.ja, r.rd, r.ko, r.note); });
+    if(c.precheck){ parts.push(c.precheck.h, c.precheck.note || ''); parts = parts.concat(c.precheck.li || []); }
     c._s = norm(parts.join(' '));
   });
 
@@ -6537,6 +6590,15 @@
         '</div>' +
         '<span class="fix-cat">' + LIFE_CATS[c.cat] + '</span>' +
       '</div>';
+    if(c.precheck){
+      var pc = c.precheck;
+      h += '<div class="fix-pre">' +
+        '<span class="fp-tag">먼저 확인</span>' +
+        '<p class="fp-h">' + pc.h + '</p>' +
+        '<ul class="fp-ul">' + pc.li.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+        (pc.note ? '<p class="fp-note">' + pc.note + '</p>' : '') +
+        '</div>';
+    }
     if(c.steps && c.steps.length){
       h += '<ol class="fix-steps">' + c.steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>';
     }
@@ -6740,8 +6802,8 @@
   var lastList = [];
 
   var EXAMPLES = [
-    { id:'ex-airport', nick:'공항에서 5분컷한 사람', cat:'airport', tag:'good', date:'12.01', likes:12,
-      title:'공항에서 資格外活動許可 같이 내면 알바 허가 끝!',
+    { id:'ex-airport', nick:'아이우에오', cat:'airport', tag:'good', date:'12.01', likes:12,
+      title:'공항에서 資格外活動許可 같이 내면 알바 허가 끝납니다',
       body:'입국심사 때 여권에 신청서 끼워서 같이 내면 재류카드 뒷면에 바로 기재돼요. 나중에 출입국청 안 가도 됨. 신청서는 미리 출력해 가세요 — 공항에도 있지만 줄 서서 받으면 늦어요.' },
     { id:'ex-care', nick:'익명 유학생', cat:'care', tag:'wish', date:'11.30', likes:8,
       title:'柔軟剤를 세제인 줄 알고 빨래했던 썰',
