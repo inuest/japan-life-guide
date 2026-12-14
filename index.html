@@ -1565,12 +1565,7 @@
   .b-fine{font-size:12.5px;color:var(--muted);line-height:1.6;margin:9px 2px 0}
   .b-fine b{color:var(--text);font-weight:750}
 
-  /* ===== 생활 탭 하위탭 ===== */
-  .subbar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 14px}
-  .subtab{font-family:inherit;font-size:12.5px;font-weight:750;color:var(--muted);background:none;border:0;border-radius:10px;padding:9px 2px;cursor:pointer;line-height:1.25;letter-spacing:-0.02em;white-space:normal;word-break:keep-all}
-  @media (max-width:344px){.subbar{grid-template-columns:repeat(2,1fr)}.subtab{font-size:13px}}
-  .subtab[aria-selected="true"]{background:var(--ink);color:var(--ink-text);box-shadow:0 1px 2px rgba(15,23,42,.14)}
-  .subtab:active{transform:scale(.98)}
+  /* ===== 생활 탭 하위 패널 (상단 하위탭 바는 2026-12-14 제거) ===== */
   .subpanel{display:none;animation:fade .22s ease}
   .subpanel.on{display:block}
 
@@ -2188,7 +2183,7 @@
       <button class="hg-tile" type="button" data-go="p3" data-sub="care" aria-label="세제·생활용품 구별표 열기">
         <span class="ti" aria-hidden="true">🧴</span>
         <span class="tl">세제</span>
-        <span class="ts">세제 · 유연제 한자</span>
+        <span class="ts">세제 · 유연제</span>
       </button>
       <button class="hg-tile" type="button" data-go="p3" data-sub="fix" aria-label="생활 문제 해결 열기">
         <span class="ti" aria-hidden="true">🏠</span>
@@ -2754,13 +2749,6 @@
   <!-- ============ TAB 3 : 생활 ============ -->
   <section class="panel" id="p3" aria-label="생활 정보">
     <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
-
-    <div class="subbar" role="tablist" aria-label="생활 하위 탭">
-      <button class="subtab" role="tab" type="button" data-sub="fix" aria-selected="true" aria-controls="p3fix">🔍 문제 해결</button>
-      <button class="subtab" role="tab" type="button" data-sub="care" aria-selected="false" aria-controls="p3care">🧴 세제 구별표</button>
-      <button class="subtab" role="tab" type="button" data-sub="movein" aria-selected="false" aria-controls="p3movein">🏡 입주템</button>
-      <button class="subtab" role="tab" type="button" data-sub="shop" aria-selected="false" aria-controls="p3shop">🛒 가게·포인트</button>
-    </div>
 
     <!-- ---------- 하위탭 1 : 문제 해결 ---------- -->
     <div class="subpanel on" id="p3fix" role="tabpanel" aria-label="문제 해결">
@@ -6205,7 +6193,7 @@
     });
   }
 
-  /* ---------- 생활 탭: 하위탭 (문제 해결 / 세제 구별표 / 가게·포인트) ---------- */
+  /* ---------- 생활 탭: 하위 패널 전환 (상단 하위탭 바는 없어졌고, 홈 타일·검색에서 바로 연다) ---------- */
   var subBtns = Array.prototype.slice.call(document.querySelectorAll('#p3 .subtab'));
   var subPans = Array.prototype.slice.call(document.querySelectorAll('#p3 .subpanel'));
   function showSub(id){
