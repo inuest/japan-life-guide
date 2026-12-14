@@ -693,6 +693,8 @@
   .c-forms > li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--text);word-break:keep-all}
   .c-forms > li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
   /* ===== 세탁기 호환 뱃지 ===== */
+  .wrow{display:block;margin-top:4px}
+  .wrow .wpill{margin-left:0}
   .wpill{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;line-height:1.1;border-radius:999px;padding:4px 7px;margin-left:5px;vertical-align:1px;letter-spacing:-0.02em;border:1px solid transparent;white-space:nowrap}
   .wpill.both{background:var(--surface);color:var(--muted);border-color:var(--line);font-weight:700}
   .wpill.variant{background:#FFF7ED;color:#9A3412;border-color:#FDBA74}
@@ -5622,7 +5624,7 @@
 
   /* ---------- 세탁기 호환 표시 (드럼식 전용이 눈에 띄게) ---------- */
   var WASH = {
-    both:    { cls:'both',    ico:'🔄', full:'드럼·통돌이 겸용',             short:'겸용',               msg:'드럼식·통돌이 둘 다 쓸 수 있어요.' },
+    both:    { cls:'both',    ico:'',    full:'드럼·통돌이 겸용',             short:'겸용',               msg:'드럼식·통돌이 둘 다 쓸 수 있어요.' },
     variant: { cls:'variant', ico:'🥁', full:'「드럼식 전용」 제품도 있음',   short:'드럼 전용 있음',     msg:'같은 이름에 「ドラム式専用」이 따로 있어요 — 병 앞면 표기를 확인하세요.' },
     drum:    { cls:'drum',    ico:'🥁', full:'드럼식 전용',                 short:'드럼 전용',          msg:'드럼식 세탁기에 맞춘 제품이에요.' },
     direct:  { cls:'direct',  ico:'🧺', full:'세탁조에 직접 넣기',           short:'세탁조 직접 투입',   msg:'유연제 투입구·자동투입 탱크에 넣으면 안 돼요.' }
@@ -5650,11 +5652,11 @@
           '<h2 class="d-name">'+p.name+'</h2>'+
           '<p class="d-ko">'+p.ko+'</p>'+
           '<div class="badges"><span class="badge">'+c.ico+' '+c.ja+' · '+c.ko+'</span></div>'+
-          washBoxHTML(p)+
           '<p class="d-when">'+p.note+'</p>'+
           '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
         '</div>'+
       '</div>'+
+      washBoxHTML(p)+
       '<div class="d-cols">'+
         ((p.forms && p.forms.length) || p.formsNote ?
         '<div class="d-sec">'+
@@ -6036,7 +6038,7 @@
     },
     {
       key:'toilet', ico:'🚽', ja:'トイレ用洗剤', ko:'화장실 세제',
-      kws:[{ja:'トイレ用',ko:'화장실용'},{ja:'便器用',ko:'변기용'},{ja:'便器',ko:'변기'},{ja:'消臭',ko:'탈취'}],
+      kws:[{ja:'トイレ用',ko:'화장실용'},{ja:'便器用',ko:'변기용'},{ja:'便器',ko:'변기'},{ja:'消臭',ko:'탈취'},{ja:'流せる',ko:'흘려보낼 수 있음'}],
       dims:['お風呂用','キッチン用'],
       prods:[
         { id:'toilet-magiclin', name:'トイレマジックリン', ko:'토이레매지크린 (화장실 세제)',
@@ -6070,7 +6072,7 @@
           who:'변기 안쪽을 브러시로 문질러 닦고, 브러시는 버리고 싶을 때. 헤드를 끼워 닦은 뒤 손잡이에서 떼어 변기에 흘려보내면 손이 더러워지지 않아요.',
           tip:'브러시는 1개씩만 흘려보내세요. 지하층처럼 배수에 양수 펌프(물을 높은 곳으로 올리는 펌프)를 쓰는 화장실에서는 변기에 넣지 말고 타는 쓰레기로 버리세요. 정화조 화장실에도 쓸 수 있어요. 금속·플라스틱·유리·목재면에는 쓰지 마세요.' }
       ],
-      tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽. ルックプラス는 거품을 내어 60초 두고 물을 내리면 돼서 브러시 없이 쓸 수 있어요.'
+      tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽. ルックプラス는 거품을 내어 60초 두고 물을 내리면 돼서 브러시 없이 쓸 수 있어요. 손대기 싫을 땐 トイレクイックル(닦고 흘려보내는 일회용 시트)나 流せるトイレブラシ(일회용 브러시)가 편해요.'
     },
     {
       key:'clean', ico:'🧼', ja:'住居用クリーナー', ko:'청소·다목적 세제',
@@ -6132,7 +6134,7 @@
           var mk = c.key+'.'+p.id;
           return '<div class="prod" role="button" tabindex="0" data-care-open="'+mk+'" aria-label="'+p.name+' 상세 보기">'+
                    (p.img ? '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' 제품 사진" loading="lazy"></div>' : '')+
-                   '<span class="pn">'+p.name+washPill(p)+'<small>'+p.note+'</small></span>'+
+                   '<span class="pn">'+p.name+(p.wash?'<span class="wrow">'+washPill(p)+'</span>':'')+'<small>'+p.note+'</small></span>'+
                    '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
                    '<span class="pgo" aria-hidden="true">›</span></div>';
         }).join('')+
