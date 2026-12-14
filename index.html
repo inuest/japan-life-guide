@@ -692,6 +692,33 @@
   .c-forms{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
   .c-forms > li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--text);word-break:keep-all}
   .c-forms > li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
+  /* ===== 세탁기 호환 뱃지 ===== */
+  .wpill{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;line-height:1.1;border-radius:999px;padding:4px 7px;margin-left:5px;vertical-align:1px;letter-spacing:-0.02em;border:1px solid transparent;white-space:nowrap}
+  .wpill.both{background:var(--surface);color:var(--muted);border-color:var(--line);font-weight:700}
+  .wpill.variant{background:#FFF7ED;color:#9A3412;border-color:#FDBA74}
+  .wpill.drum{background:#B45309;color:#FFFFFF;border-color:#B45309}
+  .wpill.direct{background:#FFF1F2;color:#9F1239;border-color:#FECDD3}
+  .wash-box{display:flex;align-items:flex-start;gap:8px;border-radius:12px;padding:10px 11px;margin:10px 0 0;border:1px solid;line-height:1.4;text-align:left}
+  .wash-box .wi{font-size:15px;line-height:1.25;flex:none}
+  .wash-box .wt{display:block;min-width:0}
+  .wash-box .wt b{display:block;font-size:13px;font-weight:800;letter-spacing:-0.01em}
+  .wash-box .ws{display:block;font-size:12px;font-weight:600;margin-top:3px;word-break:keep-all;line-height:1.5;opacity:.92}
+  .wash-box.both{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+  .wash-box.both .wt b{color:var(--text)}
+  .wash-box.variant{background:#FFF7ED;border-color:#FDBA74;color:#7C2D12}
+  .wash-box.drum{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
+  .wash-box.direct{background:#FFF1F2;border-color:#FECDD3;color:#881337}
+  @media (prefers-color-scheme: dark){
+    .wpill.variant{background:rgba(180,83,9,.24);color:#FDBA74;border-color:rgba(253,186,116,.5)}
+    .wpill.direct{background:rgba(159,18,57,.28);color:#FDA4AF;border-color:rgba(253,164,175,.45)}
+    .wpill.drum{background:#C2410C;border-color:#C2410C;color:#FFFFFF}
+    .wash-box.variant{background:rgba(180,83,9,.18);border-color:rgba(253,186,116,.55);color:#FED7AA}
+    .wash-box.drum{background:rgba(245,158,11,.2);border-color:#F59E0B;color:#FDE68A}
+    .wash-box.direct{background:rgba(159,18,57,.22);border-color:rgba(253,164,175,.5);color:#FECDD3}
+  }
+  .lu-chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+  .lu-chip{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;letter-spacing:-0.01em;word-break:keep-all}
+  .d-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:9px 0 0;word-break:keep-all}
   .pass-fig{margin:13px 0 15px}
   .pass-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.06)}
   .pass-fig figcaption{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
@@ -1099,6 +1126,15 @@
     border:1px dashed var(--line);border-radius:14px;padding:18px 14px;text-align:center;word-break:keep-all;
   }
   .q-empty b{color:var(--text);font-weight:750}
+  /* ===== 검색 결과: 꿀팁 게시판 ===== */
+  .q-tips-h{font-size:11.5px;font-weight:800;color:var(--text);letter-spacing:-.01em;margin:12px 3px 7px;display:flex;align-items:center;gap:5px}
+  .q-tips-h b{font-size:11px;color:var(--accent-2);background:var(--accent-soft);border-radius:6px;padding:1px 6px}
+  .q-res.q-tip{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%, var(--line))}
+  .q-res.q-tip .qr-ico{background:var(--surface);border-color:color-mix(in srgb,var(--accent) 26%, var(--line))}
+  .q-res.q-tip .qr-cat{color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.q-tips-h b{color:var(--accent)}.q-res.q-tip .qr-cat{color:var(--accent)}}
+  .post.q-hit{animation:qHit 2.6s ease}
+  @keyframes qHit{0%,72%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%, transparent)}100%{box-shadow:var(--shadow)}}
   .q-quick{margin-top:16px}
   .q-group-h{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:0 3px 8px}
   .q-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
@@ -5584,6 +5620,27 @@
     }).join('')+'</div>';
   }
 
+  /* ---------- 세탁기 호환 표시 (드럼식 전용이 눈에 띄게) ---------- */
+  var WASH = {
+    both:    { cls:'both',    ico:'🔄', full:'드럼·통돌이 겸용',             short:'겸용',               msg:'드럼식·통돌이 둘 다 쓸 수 있어요.' },
+    variant: { cls:'variant', ico:'🥁', full:'「드럼식 전용」 제품도 있음',   short:'드럼 전용 있음',     msg:'같은 이름에 「ドラム式専用」이 따로 있어요 — 병 앞면 표기를 확인하세요.' },
+    drum:    { cls:'drum',    ico:'🥁', full:'드럼식 전용',                 short:'드럼 전용',          msg:'드럼식 세탁기에 맞춘 제품이에요.' },
+    direct:  { cls:'direct',  ico:'🧺', full:'세탁조에 직접 넣기',           short:'세탁조 직접 투입',   msg:'유연제 투입구·자동투입 탱크에 넣으면 안 돼요.' }
+  };
+  function washPill(p){
+    var w = WASH[p.wash];
+    if(!w) return '';
+    return '<span class="wpill '+w.cls+'"><span aria-hidden="true">'+w.ico+'</span>'+w.short+'</span>';
+  }
+  function washBoxHTML(p){
+    var w = WASH[p.wash];
+    if(!w) return '';
+    return '<div class="wash-box '+w.cls+'">'+
+      '<span class="wi" aria-hidden="true">'+w.ico+'</span>'+
+      '<span class="wt"><b>'+w.full+'</b><span class="ws">'+(p.washMsg || w.msg)+'</span></span>'+
+    '</div>';
+  }
+
   function buildCareDetail(it){
     var c = it.c, p = it.p, mk = c.key+'.'+p.id;
     return ''+
@@ -5593,15 +5650,25 @@
           '<h2 class="d-name">'+p.name+'</h2>'+
           '<p class="d-ko">'+p.ko+'</p>'+
           '<div class="badges"><span class="badge">'+c.ico+' '+c.ja+' · '+c.ko+'</span></div>'+
+          washBoxHTML(p)+
           '<p class="d-when">'+p.note+'</p>'+
           '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
         '</div>'+
       '</div>'+
       '<div class="d-cols">'+
+        ((p.forms && p.forms.length) || p.formsNote ?
         '<div class="d-sec">'+
           '<h3>📦 출시 형태</h3>'+
-          '<ul class="c-forms">'+p.forms.map(function(f){ return '<li>'+f+'</li>'; }).join('')+'</ul>'+
-        '</div>'+
+          (p.forms && p.forms.length ? '<ul class="c-forms">'+p.forms.map(function(f){ return '<li>'+f+'</li>'; }).join('')+'</ul>' : '')+
+          (p.formsNote ? '<p class="d-note">'+p.formsNote+'</p>' : '')+
+          '<p class="d-note">병 표기: 本体 = 본품 · つめかえ(つけかえ) = 리필</p>'+
+        '</div>' : '')+
+        (p.lineup && p.lineup.length ?
+        '<div class="d-sec">'+
+          '<h3>🏷️ 라인업 · 향</h3>'+
+          '<div class="lu-chips">'+p.lineup.map(function(x){ return '<span class="lu-chip">'+x+'</span>'; }).join('')+'</div>'+
+          (p.lineupNote ? '<p class="d-note">'+p.lineupNote+'</p>' : '')+
+        '</div>' : '')+
         '<div class="d-sec">'+
           '<h3>🧭 어떤 제품인지 · 추천 상황</h3>'+
           '<p class="d-body">'+p.who+'</p>'+
@@ -5765,42 +5832,66 @@
       prods:[
         { id:'attack-zero', name:'アタックZERO', ko:'아타쿠 제로 (농축 액체 세제)',
           note:'액체 380g · 드럼·통돌이 · 기름때에 강한 기본', img:'det-attack-zero.jpg',
-          forms:['액체(농축) — 本体 · つめかえ 1,070g','ワンハンドタイプ (한 손으로 짜서 계량)','ドラム式専用 액체','パーフェクトスティック — 스틱형 분말 (같은 이름, 다른 제형)'],
+          forms:['액체(농축) — 本体 · つめかえ 1,070g','ワンハンドタイプ (한 손으로 짜서 계량)'],
+          lineup:['ドラム式専用 액체 (드럼식 전용)','パーフェクトスティック — 스틱형 분말'],
+          lineupNote:'같은 이름이지만 제형이 다른 스틱형이에요.',
+          wash:'variant',
+          washMsg:'이 제품은 드럼·통돌이 겸용이에요. 다만 같은 이름의 「アタックZERO ドラム式専用」이 따로 있으니 병 앞면 표기를 꼭 확인하세요 — 통돌이면 「レギュラー」(이 제품) 쪽이에요.',
           who:'하루 입은 옷의 피지·기름때 냄새를 잡는 기본 세제. 드럼·통돌이 둘 다 되고 향이 세지 않아서 향에 예민하면 무난해요. 세제통 자동투입이 되는 세탁기면 액체를 넣어두고 쓰면 편해요.',
           tip:'パーフェクトスティック은 스틱을 세탁조 바닥에 먼저 넣고 빨래를 그 위에 넣어요. 스피드·お急ぎ 코스는 필름이 덜 녹을 수 있어요. 「ドラム式専用」을 통돌이에 쓰면 거품이 과해져요.' },
         { id:'attack-ex', name:'アタック抗菌EX', ko:'아타쿠 항균EX (액체 세제)',
           note:'액체 720g · 냄새·세균까지 잡는 타입', img:'det-attack-ex.jpg',
-          forms:['액체 — 本体 720g · つめかえ (여러 용량)','部屋干し用 (초록 패키지)','ラク干しプラス (シワ 펴짐)','除菌アドバンス (산성 타입)','消臭ストロングジェル — 모두 액체, 분말·젤볼은 없어요'],
+          forms:['액체 — 本体 720g · つめかえ (여러 용량)'],
+          lineup:['部屋干し用 (초록)','ラク干しプラス (シワ 펴짐)','除菌アドバンス (산성 타입)','消臭ストロングジェル'],
+          lineupNote:'모두 액체 계열이고, 분말·젤볼은 없어요.',
+          wash:'both',
           who:'땀·진흙때와 냄새, 세균까지 같이 잡고 싶을 때. 약알칼리성 액체라 드럼·통돌이 모두 되고, 노란 얼룩 제거 성분이 들어간 2025년 이후 리뉴얼품이에요.',
           tip:'같은 이름의 「除菌アドバンス」는 산성이라 ハイター(염소계)와 섞으면 안 돼요 — 병에 「まぜるな危険」이 붙어 있어요. 산소계 표백제·섬유유연제는 같이 써도 돼요.' },
         { id:'ariel-gelball', name:'アリエール ジェルボール', ko:'아리에루 젤볼 (캡슐 세제)',
           note:'자르는 젤볼 · 통에 넣기만 하면 끝', img:'det-ariel-gelball.jpg',
-          forms:['ジェルボール(4층 캡슐) — 本体 14개 · つめかえ 28~89개','라인업: 漂白剤つけおき級洗浄 / 部屋干し&スポーツ / 99%抗菌+防カビ / 微香 / シワ防止プラス','같은 브랜드의 액체·스틱형은 아래 카드에서 따로 봐요 (초농축 MiRAi도 있어요)'],
+          forms:['ジェルボール(4층 캡슐) — 本体 14개 · つめかえ 28~89개'],
+          lineup:['漂白剤つけおき級洗浄','部屋干し&スポーツ','99%抗菌+防カビ','微香','シワ防止プラス'],
+          lineupNote:'같은 브랜드의 액체·스틱형은 아래 카드에서 따로 봐요.',
+          wash:'both',
           who:'계량이 귀찮고 손이 젖는 게 싫을 때. 1알(빨래 6kg까지) 넣으면 끝이고, 2알 쓰면 糸くずフィルター·배수구 냄새까지 잡아요. 실내건조가 많으면 部屋干し&スポーツ.',
           tip:'반드시 세탁조 바닥에 먼저 넣고 빨래를 그 위에. 필름이 물에 닿아야 녹아요. 손이 젖은 채로 만지면 필름이 먼저 녹으니 마지막에 꺼내세요. 드럼·통돌이 공용.' },
         { id:'ariel-liquid', name:'アリエール〈液体〉', ko:'아리에루 액체 (표백제급 세정)',
           note:'액체 本体 670g · 옷깃·누런 기미', img:'det-ariel-liquid.jpg',
-          forms:['액체 — 本体 670g · つめかえ 855g / 1.0kg / 1.4kg / 1.72kg','라인업: (기본)漂白剤レベル洗浄 · 部屋干し&スポーツ(초록) · 除菌+カビ撃滅(흰·네이비, 酸性)','초농축 MiRAi — 물 30L에 13mL, 따로 카드 없음'],
+          forms:['액체 — 本体 670g · つめかえ 855g / 1.0kg / 1.4kg / 1.72kg'],
+          lineup:['(기본) 漂白剤レベル洗浄','部屋干し&スポーツ (초록)','除菌+カビ撃滅 (흰·네이비, 酸性)','초농축 MiRAi'],
+          lineupNote:'초농축 MiRAi는 물 30L에 13mL, 따로 카드가 없어요.',
+          wash:'both',
           who:'옷깃·누런 기미·수건 냄새를 표백제 없이 잡는 액체예요. 2026년 2월에 「超抗菌プレミアム」에서 이름이 「アリエール」로 바뀌었어요. 향이 세지 않아 향에 예민할 때 무난해요.',
           tip:'표준 사용량은 물 30L에 약 27mL. 원액이 옷에 바로 닿으면 탈색될 수 있으니 세제 투입구를 쓰세요. 같은 이름의 「除菌+カビ撃滅」은 酸性이라 염소계와 절대 섞지 마세요.' },
         { id:'attack-stick', name:'アタックZERO パーフェクトスティック', ko:'아타쿠 제로 퍼펙트 스틱 (스틱형 분말)',
           note:'스틱 16본 · 계량 없이 하나', img:'det-attack-stick.jpg',
-          forms:['스틱형 분말 — 16본 208g (1회 1본)','아리에루에는 스틱형이 없어서, 스틱 대표로 이 제품을 넣었어요','액체 アタックZERO와는 다른 제형이에요'],
+          forms:['스틱형 분말 — 16본 208g (1회 1본)'],
+          formsNote:'액체 アタックZERO와는 다른 제형이에요.',
+          wash:'both',
           who:'계량 없이 스틱 하나를 넣으면 끝. 분말이라 통돌이에서 특히 강하고, 물에 닿으면 100초 안에 풀려요. 옷깃·음식물·속옷 피지·땀냄새·실내건조 냄새 5가지를 한 번에 잡아요.',
           tip:'반드시 세탁조 바닥에 먼저 넣고 옷을 그 위에. 스피드·お急ぎ 코스는 필름이 덜 녹아요. 세제 투입구에 넣으면 막혀서 물이 넘칠 수 있어요.' },
         { id:'bold-gelball', name:'ボールド ジェルボール', ko:'보루도 젤볼 (유연제 들어간 세제)',
           note:'젤볼 14개 · 세제+유연제 4in1', img:'det-bold-gelball.jpg',
-          forms:['ジェルボール — 本体 14개 · つめかえ 26~89개','향: ホワイトティー＆フローラル · 爽やかおひさま＆フレッシュサボン 등','액체 ボールド도 있어요 (같은 향 라인)'],
+          forms:['ジェルボール — 本体 14개 · つめかえ 26~89개'],
+          lineup:['ホワイトティー＆フローラル','爽やかおひさま＆フレッシュサボン','그 외 향 몇 가지'],
+          lineupNote:'액체 ボールド도 같은 향 라인이에요.',
+          wash:'both',
           who:'세제·유연제·얼룩방지·향이 한 알에 들어 있어요. 유연제를 따로 사기 귀찮은 1인 가구에 편하고, 部屋干しでも 냄새가 덜 나요. 통돌이·드럼 둘 다 OK.',
           tip:'세탁조 바닥에 먼저 넣고 옷을 그 위에. 유연제를 추가로 넣으면 향이 과해져요. すすぎ1回도 OK.' },
         { id:'nanox-one', name:'NANOX one', ko:'나녹스 원 (초농축 젤 세제)',
           note:'초농축 액체 · 헹굼 1회 · 항균', img:'det-nanox-one.jpg',
-          forms:['액체(젤) — 本体 600g · つめかえ 765g / 1,080g / 1,530g','3가지: 洗浄プラス(흰) · ニオイ専用(보라) · PRO(청록) — 전부 액체'],
+          forms:['액체(젤) — 本体 600g · つめかえ 765g / 1,080g / 1,530g'],
+          lineup:['洗浄プラス (흰)','ニオイ専用 (보라)','PRO (청록)'],
+          lineupNote:'3가지 모두 액체예요.',
+          wash:'both',
           who:'냄새가 주 고민이면 보라색 ニオイ専用. 누런 얼룩·음식때·피가 고민이면 흰색 洗浄プラス. 둘 다 중성이라 색 옷이 걱정될 때도 무난해요.',
           tip:'사용량이 10g(10mL)/물 30L로 아주 적어요. 액이 묽어서 캡 눈금을 꼭 보고 넣으세요. 원액이 세탁기 뚜껑·바닥에 묻으면 바로 물로 닦아야 해요(방치하면 플라스틱이 상해요).' },
         { id:'emal', name:'エマール', ko:'에마루 (옷 전용 중성 세제)',
           note:'중성 · 울·니트·손세탁용', img:'det-emal.jpg',
-          forms:['액체(중성) — 本体 460g · つめかえ 360g / 810g','향 2가지: リフレッシュグリーン / アロマティックブーケ (제형은 하나)'],
+          forms:['액체(중성) — 本体 460g · つめかえ 360g / 810g'],
+          lineup:['リフレッシュグリーン','アロマティックブーケ'],
+          lineupNote:'향 2가지, 제형은 하나예요.',
+          wash:'both',
           who:'울·니트·실크, 셔츠·원피스·다운까지. おしゃれ着 코스나 손세탁에 쓰는 중성 세제예요. 형광증백제·표백제 무첨가라 색 옷·니트가 걱정될 때 안전해요.',
           tip:'세탁기는 おしゃれ着 코스(약한 물살), 손세탁은 물 30L에 약 40mL. 마지막 헹굼은 짧게. 표백이 필요한 얼룩엔 산소계 표백제만 쓰고 염소계는 절대 안 돼요.' }
       ],
@@ -5813,27 +5904,42 @@
       prods:[
         { id:'lenor-happiness', name:'レノア ハピネス', ko:'레노아 하피네스 (향 오래가는 유연제)',
           note:'本体 520mL · 향 1주일', img:'det-lenor-happiness.jpg',
-          forms:['액체 — 本体 520mL · つめかえ 400mL','ナチュラルフレグランス: プレミアムフローラル＆ざくろ · ラベンダー＆フローラルガーデン','夢ふわタッチ 계열도 같은 브랜드예요'],
+          forms:['액체 — 本体 520mL · つめかえ 400mL'],
+          lineup:['プレミアムフローラル＆ざくろ','ラベンダー＆フローラルガーデン'],
+          lineupNote:'ナチュラルフレグランス 2향. 夢ふわタッチ 계열도 같은 브랜드예요.',
+          wash:'both',
           who:'향이 오래 남는 프리미엄 유연제예요. 옷을 입고 움직일 때 파퓸 캡슐이 터져 향이 다시 살아나요. 냄새 방지·정전기 방지도 기본으로 돼요.',
           tip:'옷 1kg에 약 6.7mL. 수건은 흡수력이 떨어지니 조금만. 향이 세서 학교·면접 날엔 양을 줄이세요.' },
         { id:'lenor-aroma-jewel', name:'レノア アロマジュエル', ko:'레노아 아로마주얼 (향 비즈)',
           note:'本体 420mL · 세탁 전에 톡 넣는 향 비즈', img:'det-lenor-aroma-jewel.jpg',
-          forms:['향 비즈 — 本体 420mL · つめかえ 1,040mL / 1,410mL','향: ブルーミングブロッサム(대표) · ホワイトティー 등','세제·유연제는 그대로 쓰고 향만 더하는 제품이에요'],
+          forms:['향 비즈 — 本体 420mL · つめかえ 1,040mL / 1,410mL'],
+          lineup:['ブルーミングブロッサム (대표)','ホワイトティー 등'],
+          lineupNote:'세제·유연제는 그대로 쓰고 향만 더하는 제품이에요.',
+          wash:'direct',
+          washMsg:'유연제 투입구·자동투입 탱크에 넣으면 세탁기가 고장나요 — 반드시 세탁조에 직접 넣으세요. 드럼·통돌이는 둘 다 돼요.',
           who:'세탁 시작할 때 비즈를 넣으면 향이 옷에 남아요. 유연제보다 향이 오래가고, 세제·유연제와 같이 써도 돼요. 部屋干し 냄새가 고민이면 이쪽.',
           tip:'반드시 세탁조에 직접 넣으세요 — 유연제 투입구·자동투입 탱크에 넣으면 세탁기가 고장나요. 옷 1kg에 12mL. おしゃれ着 코스는 미리 물에 녹인 뒤 옷을 넣어요.' },
         { id:'soflan-premium', name:'ソフラン プレミアム消臭', ko:'소후란 프리미엄 탈취 (섬유유연제)',
           note:'480mL · 실내건조·생건조 냄새에', img:'det-soflan.jpg',
-          forms:['액체 — 本体 480mL · つめかえ 750mL / 1,300mL','향 3가지: フローラルアロマ / アロマソープ / フレッシュグリーンアロマ','계열: 汗臭ブロック(시트러스 소프) · ウルトラゼロ(무취 지향)'],
+          forms:['액체 — 本体 480mL · つめかえ 750mL / 1,300mL'],
+          lineup:['フローラルアロマ','アロマソープ','フレッシュグリーンアロマ','汗臭ブロック (시트러스 소프)','ウルトラゼロ (무취 지향)'],
+          lineupNote:'앞 3가지가 향 3종, 뒤 2가지는 다른 계열이에요.',
+          wash:'both',
           who:'방 안 건조·밤 건조로 생기는 냄새가 싫을 때. 항균 성분에 속건 효과까지 있어서 실내건조가 많은 집에 맞아요. 향은 세지 않고 비누 같은 쪽이에요.',
           tip:'마지막 헹굼 물에 들어가는 제품이라 세제와 섞지 마세요. 자동투입구가 있으면 거기에 넣어요. 수건은 흡수력이 떨어질 수 있으니 조금만.' },
         { id:'humming-flair', name:'ハミング フレア', ko:'하밍 플레어 (향 섬유유연제)',
           note:'520mL · 향 12시간 · 향이 부드러움', img:'det-humming-flair.jpg',
-          forms:['액체 — 本体 520g · つめかえ 350g / 900g / 1,400g','향 5가지: アールグレイ&ピーチ · フローラルスウィート · アーバンフローラル · サボン デ サボン · フラワーハーモニー','같은 브랜드에 향 부스터(アロマビーズ)·ミスト도 있어요'],
+          forms:['액체 — 本体 520g · つめかえ 350g / 900g / 1,400g'],
+          lineup:['アールグレイ&ピーチ','フローラルスウィート','アーバンフローラル','サボン デ サボン','フラワーハーモニー'],
+          lineupNote:'향 5가지. 같은 브랜드에 향 부스터(アロマビーズ)·ミスト도 있어요.',
+          wash:'both',
           who:'향이 12시간 남는 걸 노린 제품. 옷을 입고 움직일 때 향이 퍼지는 걸 원하면 이쪽이에요. 향이 있으니 학교·면접처럼 향이 부담되는 날엔 양을 줄이세요.',
           tip:'향이 세서 빨래 양 대비 조금만 넣어요. アロマビーズ를 같이 쓰면 향이 과해질 수 있어요. 수건엔 적게.' },
         { id:'laundrin', name:'ランドリン 柔軟剤', ko:'란드린 (프리미엄 향 유연제)',
           note:'600mL · 향 좋은 프리미엄 타입', img:'det-laundrin.jpg',
-          forms:['액체 — 本体 600mL · つめかえ 480mL / 1,300mL','향: クラシックフローラル(대표) 외 티 라인(アールグレイ·ホワイトティー·ミルクティー 등)'],
+          forms:['액체 — 本体 600mL · つめかえ 480mL / 1,300mL'],
+          lineup:['クラシックフローラル (대표)','티 라인 — アールグレイ · ホワイトティー · ミルクティー 등'],
+          wash:'both',
           who:'향 자체를 즐기고 싶을 때. クラシックフロラル은 2019년부터 향별 판매 1위인 대표 향이에요. 유연·정전기 방지도 기본으로 돼요.',
           tip:'향이 진한 편이라 빨래 1.5kg에 10mL부터 시작해 보세요. 한국에서 쓰던 유연제와 냄새가 달라서 처음엔 조금만 넣는 게 좋아요.' }
       ],
@@ -5846,17 +5952,27 @@
       prods:[
         { id:'widehaiter', name:'ワイドハイター EXパワー', ko:'와이드하이터 EX파워 (산소계 표백제)',
           note:'산소계 액체 · 색물 있는 옷에도', img:'det-widehaiter.jpg',
-          forms:['액체(농축) — 本体 · つめかえ','같은 시리즈: ワイドハイター(비농축 액체) · PROリキッド(抗菌·部屋干し) · PRO 粉末(분말)'],
+          forms:['액체(농축) — 本体 · つめかえ'],
+          lineup:['ワイドハイター (비농축 액체)','PROリキッド (항균·部屋干し)','PRO 粉末 (분말)'],
+          lineupNote:'같은 시리즈예요.',
+          wash:'both',
           who:'색 있는 옷을 흰옷처럼 만들지 않고 얼룩·누런 기운·냄새만 빼고 싶을 때. 산소계라 色柄物에도 쓸 수 있어요. 흰 무지 옷이라면 염소계(ハイター)가 더 강해요.',
           tip:'세제와 함께 세탁조에 넣으면 끝. 얼룩엔 원액을 직접 바르고, 불리기는 30분(최대 2시간)까지 — 그 이상은 옷이 상해요. 분말 타입은 울·실크에 못 쓰고 액체는 돼요.' },
         { id:'oxyclean', name:'オキシクリーン', ko:'옥시크린 (산소계 표백제 분말)',
           note:'분말 1.5kg · 색 옷도 OK · オキシ漬け', img:'det-oxyclean.jpg',
-          forms:['분말 — 1.5kg (계량 스푼 1컵 약 28g)','성분은 과탄산나트륨 + 탄산나트륨 두 가지','같은 계열: ワイドハイター(액체 산소계)'],
+          forms:['분말 — 1.5kg (계량 스푼 1컵 약 28g)'],
+          formsNote:'성분은 과탄산나트륨 + 탄산나트륨 두 가지예요.',
+          lineup:['ワイドハイター (액체 산소계)'],
+          lineupNote:'같은 계열의 액체 제품이에요.',
+          wash:'both',
           who:'물에 녹으면 산소 거품이 나와 얼룩·냄새·누런 기미를 뽑아요. 색·무늬 옷에도 쓸 수 있고, 세탁조·욕실·주방 청소에도 두루 써요. 이름의 「オキシ漬け」는 이것을 물에 풀어 담가 두는 방법이에요.',
           tip:'40~60도 물 4L에 스푼 1컵, 20분~6시간 담가 두고 평소처럼 세탁. 울·실크·가죽·금속 제품엔 쓰지 마세요. 염소계(ハイター)와 섞으면 위험해요.' },
         { id:'haiter', name:'ハイター', ko:'하이터 (염소계 표백제)',
           note:'염소계 · 흰 옷·행주만 · 산성과 섞기 금지', img:'det-haiter.jpg',
-          forms:['액체(염소계) — 400mL / 650mL / 1,500mL','시리즈: キッチンハイター(주방) · 強力カビハイター(곰팡이) · トイレハイター — 전부 塩素系'],
+          forms:['액체(염소계) — 400mL / 650mL / 1,500mL'],
+          lineup:['キッチンハイター (주방)','強力カビハイター (곰팡이)','トイレハイター'],
+          lineupNote:'전부 塩素系예요.',
+          wash:'both',
           who:'흰 무지 옷을 새것처럼 만들거나 행주·수건을 소독할 때. 표백·살균력이 산소계보다 훨씬 강해요. 대신 색·무늬 옷에는 절대 안 돼요.',
           tip:'흰 무지(목·마·폴리에스테르·아크릴)만. 색·무늬, 울·실크·나일론·아세테이트·폴리우레탄은 못 써요. 산성 세제·식초·알코올·암모니아와 섞으면 유독가스 — 반드시 단독, 환기 필수, 고무장갑. 헹굼은 2회.' }
       ],
@@ -5867,14 +5983,18 @@
       kws:[{ja:'食器用',ko:'식기용'},{ja:'台所用',ko:'주방용'},{ja:'キッチン用',ko:'주방용'},{ja:'手肌にやさしい',ko:'손에 순함'}],
       dims:['洗濯用','浴室用'],
       prods:[
-        { id:'joy', name:'除菌ジョイ', ko:'조이 (주방 세제)', note:'逆さボトル 290mL · 기름때·살균', img:'det-joy.jpg',
-          forms:['액체 — 本体 170 / 290 / 325 / 670 / 910mL · つめかえ 325mL~','逆さボトル(거꾸로 보틀) 타입이 편해요','향: オレンジ · レモン · ミント · 緑茶 · ピンクグレープフルーツ · W消臭'],
+        { id:'joy', name:'除菌ジョイ', ko:'조이 (주방 세제)', note:'거꾸로 보틀 290mL · 기름때·살균', img:'det-joy.jpg',
+          forms:['액체 — 本体 170 / 290 / 325 / 670 / 910mL · つめかえ 325mL~','逆さボトル(거꾸로 보틀) 타입'],
+          lineup:['オレンジ','レモン','ミント','緑茶','ピンクグレープフルーツ','W消臭'],
+          lineupNote:'향 6가지예요.',
           who:'기름때가 센 편이고 거품이 빨리 헹궈져요. 거꾸로 보틀이라 마지막 한 방울까지 쓸 수 있어요. 스펀지·싱크대 살균까지 표기돼 있어요.',
           tip:'젖은 스펀지에 1~3mL면 충분해요. 스펀지 살균은 원액 약 12mL를 골고루 묻혀 두었다 다음 사용 때. 식기는 흐르는 물에 5초 이상 헹구세요.' },
         { id:'cucute', name:'キュキュット', ko:'큐큐트 (주방 세제)',
           note:'220mL · 향 선택 · 거품 잘 헹궈짐', img:'det-cucute.jpg',
-          forms:['액체 — 本体 240mL · つめかえ 1,250mL · 폼프 타입','같은 이름: 泡パック(거품 팩) · CLEAR泡スプレー · 食洗機用(식기세척기)'],
-          who:'기름때가 많은 일상 식기용. 거품이 오래가고 헹굴 때 확 빠지는 게 특징이에요. 스펀지·도마 소독도 되고, 손이 트면 ハンドマイルド 타입으로.',
+          forms:['액체 — 本体 240mL · つめかえ 1,250mL · ポンプ(펌프) 타입'],
+          lineup:['泡パック (거품 팩)','CLEAR泡スプレー','食洗機用 (식기세척기)'],
+          lineupNote:'같은 이름의 다른 제품들이에요.',
+          who:'기름때가 많은 일상 식기용. 거품이 오래가고 헹굴 때 확 빠지는 게 특징이에요. 스펀지·도마 소독도 되고, 손이 트면 ハンドマイルド(손에 순한) 타입으로.',
           tip:'1~2mL면 충분해요. 스펀지 소독은 원액 약 8mL를 골고루 묻혀 두면 되고, 도마는 원액 8mL 바른 뒤 20분 두었다 헹궈요. 흐르는 물에 식기는 5초 이상 헹구세요.' },
         { id:'mama-lemon', name:'ママレモン', ko:'마마레몬 (주방 세제)',
           note:'레몬 향 클래식 · 가성비 좋은 대용량', img:'det-mama-lemon.jpg',
@@ -5891,17 +6011,24 @@
       prods:[
         { id:'kabikun-smoke', name:'ルックプラス おふろの防カビくん煙剤', ko:'룩플러스 욕실 방곰팡이 훈연제',
           note:'1개입 · 2개월에 1번 · 은(銀)이온 연기', img:'det-kabikun-smoke.jpg',
-          forms:['1개입 (フローラル / 無香料) · 2개입도 있어요','은제오라이트(銀ゼオライト) 연기 — 물만 부으면 발연','입주 직후 1번, 그 뒤 2개월에 1번'],
+          forms:['1개입 · 2개입'],
+          formsNote:'은제오라이트(銀ゼオライト) 연기 — 물만 부으면 발연해요.',
+          lineup:['フローラル','無香料'],
+          lineupNote:'입주 직후 1번, 그 뒤 2개월에 1번이면 충분해요.',
           who:'플라스틱 용기에 물을 붓고 욕실 중앙에 두면 은(銀)이온 연기가 천장·환기팬 뒤까지 퍼져 검은 곰팡이 원인균을 없애요. 물티슈처럼 씻어낼 필요가 없어요. 대청소·입주 직후에 딱 1번 돌리면 이후 청소가 확 줄어요.',
           tip:'쓰기 전에 검은 곰팡이는 カビキラー로 먼저 제거하세요(이건 예방용이에요). 창을 닫고 환기를 끄고, 1시간 30분 이상 두었다가 환기. 소지품·칫솔을 밖으로 뺄 필요는 없어요.' },
         { id:'bath-magiclin', name:'バスマジックリン', ko:'바스매지크린 (욕실 세제)',
           note:'485mL · 욕조·타일·바닥', img:'det-bath-magiclin.jpg',
-          forms:['スプレー — 泡立ちスプレー / パワフル泡洗浄(향 3종) / エアジェット(연속 분사) / エアジェット除菌EX'],
+          forms:['스프레이'],
+          lineup:['泡立ちスプレー (거품 스프레이)','パワフル泡洗浄 (강력 거품 세정 · 향 3종)','エアジェット (연속 분사)','エアジェット除菌EX'],
+          lineupNote:'같은 브랜드의 스프레이 라인업이에요.',
           who:'욕조의 물때·바닥 미끈거림·비누때. エアジェット는 뿌리고 30초 뒤 물로 헹구면 문지르지 않아도 돼요. 핑크 물때·검은 곰팡이 예방까지면 パワフル泡洗浄.',
           tip:'헹굼이 필요한 타입이라 마지막에 물로 충분히. 검은 곰팡이 제거는 이게 아니라 カビキラー(염소계)예요 — 물때엔 이거, 곰팡이엔 염소계로 나눠 쓰세요.' },
         { id:'kabikiller', name:'カビキラー', ko:'카비킬러 (곰팡이 제거제)',
           note:'곰팡이 제거 · 염소계 · 환기 필수', img:'det-kabikiller.jpg',
-          forms:['스프레이 — 400g / 650g / 1,000g','ラクラク連射ジェット · 電動スプレー · PRO最強ジェル(펜 타입 100g)','お風呂に置くだけ 防カビジェル — 예방용(제거 아님)'],
+          forms:['스프레이 — 400g / 650g / 1,000g'],
+          lineup:['ラクラク連射ジェット','電動スプレー','PRO最強ジェル (펜 타입 100g)','お風呂に置くだけ 防カビジェル'],
+          lineupNote:'防カビジェル은 제거가 아니라 예방용이에요.',
           who:'욕실 고무패킹·타일 줄눈의 검은 곰팡이. 15cm 거리에서 뿌리고 수 분(심하면 20~30분) 두었다 물로 헹구면 돼요. 이미 핀 곰팡이엔 이거, 예방엔 置くだけジェル.',
           tip:'塩素系 — 산성 세제·식초·알코올·암모니아와 절대 혼합 금지. 창·문 2곳 이상 열어 환기, 고무장갑·마스크·보안경 착용, 목욕 중 사용 금지. 천장엔 직접 뿌리지 말고 스펀지에 묻혀 바르세요. 금속 부속·울·실크엔 쓰지 마세요.' }
       ],
@@ -5914,14 +6041,34 @@
       prods:[
         { id:'toilet-magiclin', name:'トイレマジックリン', ko:'토이레매지크린 (화장실 세제)',
           note:'350mL · 변기 안쪽·바닥 스프레이', img:'det-toilet-magiclin.jpg',
-          forms:['消臭・洗浄スプレー (스프레이 — ミント·ローズ·シトラス 등)','こすらずスッキリ泡パック (거품 타입)','流すだけで勝手にキレイ (탱크 위 설치형)'],
+          forms:[],
+          lineup:['消臭・洗浄スプレー (ミント·ローズ·シトラス 등)','こすらずスッキリ泡パック (거품 타입)','流すだけで勝手にキレイ (탱크 위 설치형)'],
+          lineupNote:'타입별로 따로 팔아요.',
           who:'변기 안쪽 얼룩 + 사용 후 냄새 + 변좌·바닥 닦기까지 한 병. 거품 팩은 뿌려두고 5분 뒤 물만 내리면 돼요. 매일 쓰기엔 스프레이가 편해요.',
           tip:'흰 나무처럼 물이 스며드는 재질과 대리석엔 쓰지 마세요. 브러시 소독은 스프레이 약 10회 뿌려 5분 두고 헹궈요 — 1시간 이상 방치하면 브러시 금속부품이 상해요.' },
         { id:'look-toilet', name:'ルックプラス トイレクレンジング', ko:'룩플러스 토이레크렌징',
           note:'300mL · 60초 뿌리고 물로만', img:'det-look-toilet.jpg',
-          forms:['거품 스프레이 — クールシトラス / ミンティフレッシュ (2향)'],
+          forms:['거품 스프레이'],
+          lineup:['クールシトラス','ミンティフレッシュ'],
+          lineupNote:'향 2가지예요.',
           who:'평소 청소용. 변기 안쪽에 뿌리고 60초 뒤 물만 내리면 문지르지 않아도 돼요. 변좌·바닥도 이 한 병으로 닦을 수 있고 중성이라 부담이 적어요.',
-          tip:'이미 붙은 검은 때·요석은 이걸로 안 지워져요. 그건 산성 세제나 브러시로 먼저 떼고, 이건 매일 청소용으로 쓰세요. 일주일에 2회면 약 2개월 써요.' }
+          tip:'이미 붙은 검은 때·요석은 이걸로 안 지워져요. 그건 산성 세제나 브러시로 먼저 떼고, 이건 매일 청소용으로 쓰세요. 일주일에 2회면 약 2개월 써요.' },
+        { id:'toilet-quickle', name:'トイレクイックル', ko:'토이레쿠이쿠루 (일회용 화장실 청소 시트)',
+          note:'20매 · 닦고 변기에 흘려보내는 시트', img:'det-toilet-quickle.jpg',
+          forms:['시트 20매 · つめかえ 20매 / 30매'],
+          formsNote:'두께 있는 대형 시트 약 300×245mm · 액성 약산성. 温水洗浄便座(비데)·暖房便座(온열 변좌)에도 쓸 수 있어요.',
+          lineup:['レギュラー (ミントの香り)','根本消臭 (クリーンシトラス)','根本消臭 (ローズ)','消臭ストロング'],
+          lineupNote:'손잡이형 ミニワイパー에 끼워 쓰는 반쪽 시트도 있어요.',
+          who:'변기·변좌·바닥·벽을 한 장으로 닦고 그대로 변기에 흘려보내고 싶을 때. 두꺼워서 잘 찢어지지 않고, 2026년 8월 리뉴얼로 세정력이 올라갔어요.',
+          tip:'흘려보낼 때는 반드시 1장씩, 물이 찬 것을 확인하고 내리세요 — 여러 장을 한꺼번에 내리면 막힐 수 있어요. 물이 잘 안 내려갈 때는 변기에 넣지 말고 타는 쓰레기로 버리세요. 100엔샵 시트 중에는 「流せる(흘려보낼 수 있음)」 표기가 없는 것도 있으니 꼭 확인하세요.' },
+        { id:'toilet-flushbrush', name:'スクラビングバブル 流せるトイレブラシ', ko:'스쿠라빙바부루 유수식 변기 브러시 (일회용)',
+          note:'손잡이 1 + 브러시 4 · 닦고 흘려버리기', img:'det-toilet-flushbrush.jpg',
+          forms:['본체 — 손잡이 1 · 브러시 4 · 전용 홀더 1','つけかえ 브러시 12개','つけかえ 자이언트 팩 24개'],
+          formsNote:'브러시에 농축 세제가 스며 있어 물에 닿으면 녹아나요. 액성 중성 (除菌消臭プラス는 산성).',
+          lineup:['フローラルソープ','シトラス','除菌消臭プラス — ホワイトブロッサム','除菌消臭プラス — アイスミント'],
+          lineupNote:'除菌消臭プラス는 산성이라 염소계 세제와 섞으면 안 돼요.',
+          who:'변기 안쪽을 브러시로 문질러 닦고, 브러시는 버리고 싶을 때. 헤드를 끼워 닦은 뒤 손잡이에서 떼어 변기에 흘려보내면 손이 더러워지지 않아요.',
+          tip:'브러시는 1개씩만 흘려보내세요. 지하층처럼 배수에 양수 펌프(물을 높은 곳으로 올리는 펌프)를 쓰는 화장실에서는 변기에 넣지 말고 타는 쓰레기로 버리세요. 정화조 화장실에도 쓸 수 있어요. 금속·플라스틱·유리·목재면에는 쓰지 마세요.' }
       ],
       tip:'변기 안쪽용과 바닥·주변용이 나뉘어 있어요. 「便器用」 글자를 보면 변기 안쪽. ルックプラス는 거품을 내어 60초 두고 물을 내리면 돼서 브러시 없이 쓸 수 있어요.'
     },
@@ -5931,31 +6078,39 @@
       dims:['食器用','浴室用'],
       prods:[
         { id:'utamaro', name:'ウタマロクリーナー', ko:'우타마로 크리너 (중성 다목적)', note:'本体 400mL · 손에 순한 중성', img:'det-utamaro.jpg',
-          forms:['액체(중성) — 本体 400mL · つめかえ 350mL','같은 브랜드: ウタマロ石けん(세탁비누)'],
+          forms:['액체(중성) — 本体 400mL · つめかえ 350mL'],
+          lineup:['ウタマロ石けん (세탁비누)'],
+          lineupNote:'같은 브랜드예요.',
           who:'중성인데도 기름때·물때·비누때가 잘 떨어져요. IH·알루미늄 새시·플라스틱처럼 알칼리에 약한 곳에도 쓸 수 있어서 원룸 청소에 한 병이면 충분해요.',
           tip:'뿌리고 1~2분 두었다 닦으면 끝. 중성이라도 다른 세제와 섞으면 안 되고, 염소계·산성과는 절대 혼용 금지예요.' },
         { id:'daiso-sesqui', name:'ダイソー セスキ＋アルカリ電解水クリーナー', ko:'다이소 세스키＋알칼리 전해수 스프레이', note:'280mL · 110엔 · 계면활성제 무첨가', img:'det-daiso-sesqui.jpg',
-          forms:['스프레이 280mL (100엔) · つめかえ 500mL','성분: 세스키탄산소다 + 알칼리 전해수, 계면활성제 불사용'],
+          forms:['스프레이 280mL (100엔) · つめかえ 500mL'],
+          formsNote:'성분: 세스키탄산소다 + 알칼리 전해수, 계면활성제 불사용.',
           who:'그릴·레인지후드의 기름때와 옷깃의 피지때에 쓰는 100엔 클리너예요. 계면활성제가 없어 손이 덜 미끈거려요. 주방 기름때가 주 용도예요.',
           tip:'기름때에 뿌리고 1~2분 두었다 닦기. 알칼리성이라 알루미늄·동·대리석엔 쓰지 마세요.' },
         { id:'daiso-citric', name:'ダイソー クエン酸クリーナー', ko:'다이소 구연산 크리너 (산성)', note:'280mL · 110엔 · 물때·비누때', img:'det-daiso-citric.jpg',
-          forms:['스프레이 280mL (100엔) · つめかえ 500mL · 분말 120g도 있어요','성분: 구연산 (酸性)'],
+          forms:['스프레이 280mL (100엔) · つめかえ 500mL · 분말 120g'],
+          formsNote:'성분: 구연산 (酸性).',
           who:'물때·비누때·변기의 노란 얼룩에 쓰는 산성 클리너예요. 세스키와 반대 성질이라 용도가 갈려요 — 물때엔 구연산, 기름때엔 세스키.',
           tip:'염소계(カビキラー·ハイター)와 섞으면 유독가스. 반드시 단독으로, 환기하고 장갑을 끼세요. 대리석·금속엔 쓰지 마세요.' },
         { id:'daiso-alkaline', name:'ダイソー アルカリ電解水クリーナー', ko:'다이소 알칼리 전해수 크리너', note:'280mL · 110엔 · 물과 전해수만', img:'det-daiso-alkaline.jpg',
-          forms:['스프레이 280mL (100엔) · つめかえ 500mL','성분: 알칼리 전해수 (계면활성제 불사용)'],
+          forms:['스프레이 280mL (100엔) · つめかえ 500mL'],
+          formsNote:'성분: 알칼리 전해수 (계면활성제 불사용).',
           who:'물을 전기분해한 알칼리수만 들어 있어요. 손잡이·스위치·냉장고 안처럼 세제를 쓰기 부담스러운 곳에 뿌려 닦는 용도예요.',
           tip:'기름때가 심한 곳엔 세스키 타입이 더 잘 들어요. 이건 매일 가볍게 닦는 용도예요.' },
-        { id:'daiso-scale', name:'ダイソー 水アカ用洗剤', ko:'다이소 물때용 세제 (500엔)', note:'300mL · 泡 타입 · 수전·거울 물때', img:'det-daiso-scale.jpg',
-          forms:['거품 스프레이 300mL (500엔)','성분: 계면활성제·술파민산 2%·유기산 — 酸性'],
+        { id:'daiso-scale', name:'ダイソー 水アカ用洗剤', ko:'다이소 물때용 세제 (500엔)', note:'300mL · 泡(거품) 타입 · 수전·거울 물때', img:'det-daiso-scale.jpg',
+          forms:['거품 스프레이 300mL (500엔)'],
+          formsNote:'성분: 계면활성제·술파민산 2%·유기산 — 酸性.',
           who:'수전·욕실 타일·거울·세면기·욕실 의자의 흰 물때를 녹여 없애요. 거품이라 세로면에도 붙어 있어요.',
           tip:'1~3회 뿌리고 2~3분 뒤 물로 헹구기(3분 넘기지 말기). 산성이라 염소계와 혼용 금지, 스테인리스 외 금속·대리석·코팅 거울엔 쓰지 마세요. 장갑 필수.' },
         { id:'daiso-mold', name:'ダイソー カビとり泡スプレー', ko:'다이소 곰팡이 제거 거품 스프레이', note:'300mL · 염소계 · 욕실', img:'det-daiso-mold.jpg',
-          forms:['거품 스프레이 本体 300mL · つけかえ 400mL','성분: 차아염소산염·수산화나트륨 0.5% — 塩素系'],
+          forms:['거품 스프레이 本体 300mL · つけかえ 400mL'],
+          formsNote:'성분: 차아염소산염·수산화나트륨 0.5% — 塩素系.',
           who:'욕실 벽·타일 줄눈·고무패킹의 검은 곰팡이에 쓰는 염소계예요. 15cm 거리에서 뿌리고 2~3분 두었다 물로 헹궈요.',
           tip:'환기 2곳 이상, 장갑·마스크 필수, 목욕 중 사용 금지. 눈보다 높은 곳엔 뿌리지 말고 천에 묻혀 바르세요. 산성 세제와 절대 혼용 금지.' },
         { id:'daiso-pipe', name:'ダイソー 液体パイプクリーナー', ko:'다이소 액체 배수구 크리너', note:'400g · 막힘·점액·머리카락', img:'det-daiso-pipe.jpg',
-          forms:['액체 400g (1회용)','성분: 차아염소산염·수산화나트륨 1% — アルカリ性'],
+          forms:['액체 400g (1회용)'],
+          formsNote:'성분: 차아염소산염·수산화나트륨 1% — アルカリ性.',
           who:'싱크대·욕실·세면대 배수구의 막힘과 점액·머리카락을 녹여요. 이사 나갈 때 배수구 냄새·막힘 정리에 쓰기 좋아요.',
           tip:'물기를 빼고 배수구에 붓고 15~30분 두었다 물을 흘려보내요. 염소계라 산성 세제와 혼용 금지, 환기·장갑 필수. 관이 완전히 막힌 경우엔 먼저 막힌 것을 빼내야 해요.' }
       ],
@@ -5977,7 +6132,7 @@
           var mk = c.key+'.'+p.id;
           return '<div class="prod" role="button" tabindex="0" data-care-open="'+mk+'" aria-label="'+p.name+' 상세 보기">'+
                    (p.img ? '<div class="pimg"><img src="'+p.img+'" alt="'+p.name+' 제품 사진" loading="lazy"></div>' : '')+
-                   '<span class="pn">'+p.name+'<small>'+p.note+'</small></span>'+
+                   '<span class="pn">'+p.name+washPill(p)+'<small>'+p.note+'</small></span>'+
                    '<button class="mark" type="button" data-mk="'+mk+'" aria-pressed="false" aria-label="내 것 찜하기" title="내 것 찜하기">☆</button>'+
                    '<span class="pgo" aria-hidden="true">›</span></div>';
         }).join('')+
@@ -8269,7 +8424,7 @@
         function(){ showTab('p3'); goToCareCard(c.key); });
       c.prods.forEach(function(pr){
         qAdd(c.ico, '세제', pr.name + ' · ' + pr.ko, pr.note,
-          ['세제', '생활용품', c.ja, c.ko, pr.name, pr.ko, pr.note, pr.who, pr.forms.join(' '), kwstr].join(' '),
+          ['세제', '생활용품', c.ja, c.ko, pr.name, pr.ko, pr.note, pr.who, (pr.forms || []).join(' '), (pr.lineup || []).join(' '), pr.lineupNote || '', kwstr].join(' '),
           function(){ showTab('p3'); showSub('care'); openCareDetail(c.key + '.' + pr.id); });
       });
     });
@@ -8418,6 +8573,60 @@
     return hits.slice(0, 24).map(function(x){ return x.e; });
   }
 
+  function qTipHTML(p){
+    var body = String(p.body || '').replace(/\s+/g, ' ').trim();
+    if(body.length > 74){ body = body.slice(0, 74) + '…'; }
+    return '<button class="q-res q-tip" type="button" data-tip-go="' + esc(p.id) + '">' +
+      '<span class="qr-ico" aria-hidden="true">💬</span>' +
+      '<span class="qr-tb"><span class="qr-t"><span class="qr-cat">꿀팁</span>' + esc(p.title) + '</span>' +
+      '<span class="qr-s">' + esc(body) + '</span></span>' +
+      '<span class="qr-go" aria-hidden="true">›</span>' +
+      '</button>';
+  }
+
+  /* 검색어가 가이드에 없어도, 꿀팁 글 제목·본문에 같은 단어가 있으면 같이 보여줍니다 */
+  function qSearchTips(q){
+    var nq = qNormS(q);
+    if(!nq || nq.length < 2) return [];
+    var toks = String(q).trim().split(/\s+/).map(qNormS).filter(Boolean);
+    var all = feedPosts();
+    var out = [];
+    all.forEach(function(p){
+      if(!p || !p.id) return;
+      var t = qNormS(p.title), b = qNormS(p.body);
+      var hay = t + ' ' + b;
+      for(var i = 0; i < toks.length; i++){ if(hay.indexOf(toks[i]) === -1) return; }
+      var sc = 10;
+      if(t.indexOf(nq) >= 0){ sc = 40; }
+      else if(b.indexOf(nq) >= 0){ sc = 30; }
+      out.push({ p: p, sc: sc });
+    });
+    out.sort(function(a, b){ return b.sc - a.sc; });
+    return out.slice(0, 6).map(function(x){ return x.p; });
+  }
+
+  function openTipFromSearch(id){
+    communityFilter = 'all';
+    var chips = document.querySelectorAll('#p4 .chip');
+    for(var i = 0; i < chips.length; i++){
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-c') === 'all' ? 'true' : 'false');
+    }
+    openTips();
+    renderPosts();
+    function jump(){
+      var el = document.querySelector('#postList article.post[data-tip="' + id + '"]');
+      if(!el) return false;
+      if(el.scrollIntoView){ el.scrollIntoView({ behavior:'smooth', block:'center' }); }
+      el.classList.remove('q-hit');
+      void el.offsetWidth;
+      el.classList.add('q-hit');
+      setTimeout(function(){ el.classList.remove('q-hit'); }, 2700);
+      return true;
+    }
+    if(!jump()){ setTimeout(jump, 400); }
+    setTimeout(jump, 1400);
+  }
+
   function renderSearch(){
     if(!qResultsEl) return;
     var q = String(qCurrent || '').trim();
@@ -8428,14 +8637,22 @@
       return;
     }
     var list = qSearch(q);
+    var tips = qSearchTips(q);
     if(qQuickEl){ qQuickEl.hidden = true; }
-    if(!list.length){
+    if(!list.length && !tips.length){
       if(qSummaryEl){ qSummaryEl.innerHTML = '「<b>' + esc(q) + '</b>」 검색 결과가 없어요'; }
       qResultsEl.innerHTML = '<div class="q-empty">다른 말로 찾아보거나, <b>오류·정보 수정 제보</b>로 알려주세요.<br>예) 「두통」「쓰레기」「유초은행」「라쿠텐」</div>';
       return;
     }
-    if(qSummaryEl){ qSummaryEl.innerHTML = '「<b>' + esc(q) + '</b>」 ' + list.length + '개'; }
-    qResultsEl.innerHTML = list.map(qItemHTML).join('');
+    if(qSummaryEl){
+      qSummaryEl.innerHTML = '「<b>' + esc(q) + '</b>」 가이드 ' + list.length + '개' +
+        (tips.length ? ' · 꿀팁 <b>' + tips.length + '개</b>' : '');
+    }
+    var html = list.map(qItemHTML).join('');
+    if(tips.length){
+      html += '<p class="q-tips-h">💬 꿀팁 게시판에서 찾은 글 <b>' + tips.length + '</b></p>' + tips.map(qTipHTML).join('');
+    }
+    qResultsEl.innerHTML = html;
   }
 
   if(qInputEl){
@@ -8469,6 +8686,8 @@
   }
   if(qResultsEl){
     qResultsEl.addEventListener('click', function(e){
+      var tg = (e.target && e.target.closest) ? e.target.closest('[data-tip-go]') : null;
+      if(tg){ openTipFromSearch(tg.getAttribute('data-tip-go')); return; }
       var b = (e.target && e.target.closest) ? e.target.closest('[data-qi]') : null;
       if(!b) return;
       var en = Q_INDEX[parseInt(b.getAttribute('data-qi'), 10)];
