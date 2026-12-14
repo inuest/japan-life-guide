@@ -693,7 +693,8 @@
   .c-forms > li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--text);word-break:keep-all}
   .c-forms > li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.55}
   /* ===== 세탁기 호환 한 줄 표기 ===== */
-  .d-wash{margin:0 0 14px;font-size:12.5px;font-weight:650;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .d-wash{margin:0 0 14px;font-size:12.5px;font-weight:650;line-height:1.9;color:var(--muted);word-break:keep-all}
+  .d-wash-box{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font-weight:750;line-height:1.5;letter-spacing:-0.01em;white-space:nowrap;vertical-align:1px}
   .lu-chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
   .lu-chip{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 10px;letter-spacing:-0.01em;word-break:keep-all}
   .d-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:9px 0 0;word-break:keep-all}
@@ -5600,15 +5601,15 @@
 
   /* ---------- 세탁기 호환 (상세에 한 줄로만) ---------- */
   var WASH = {
-    both:    '통돌이·드럼 겸용',
-    variant: '통돌이·드럼 겸용 (드럼식 전용 제품 별도)',
-    drum:    '드럼식 전용',
-    direct:  '통돌이·드럼 겸용 · 세탁조에 직접 넣기'
+    both:    {box:'통돌이·드럼 겸용', rest:''},
+    variant: {box:'통돌이·드럼 겸용', rest:' (드럼식 전용 제품 별도)'},
+    drum:    {box:'드럼식 전용', rest:''},
+    direct:  {box:'통돌이·드럼 겸용', rest:' · 세탁조에 직접 넣기'}
   };
   function washLineHTML(p){
     var w = WASH[p.wash];
     if(!w) return '';
-    return '<p class="d-wash">세탁기: '+w+'</p>';
+    return '<p class="d-wash">세탁기: <span class="d-wash-box">'+w.box+'</span>'+w.rest+'</p>';
   }
 
   function buildCareDetail(it){
@@ -5631,7 +5632,7 @@
           '<h3>📦 출시 형태</h3>'+
           (p.forms && p.forms.length ? '<ul class="c-forms">'+p.forms.map(function(f){ return '<li>'+f+'</li>'; }).join('')+'</ul>' : '')+
           (p.formsNote ? '<p class="d-note">'+p.formsNote+'</p>' : '')+
-          '<p class="d-note">병 표기: 本体 = 본품 · つめかえ(つけかえ) = 리필</p>'+
+          '<p class="d-note">병 표기: 本体 = 본품 · つめかえ = 리필</p>'+
         '</div>' : '')+
         (p.lineup && p.lineup.length ?
         '<div class="d-sec">'+
