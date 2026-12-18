@@ -1590,6 +1590,39 @@
   .b-fine{font-size:12.5px;color:var(--muted);line-height:1.6;margin:9px 2px 0}
   .b-fine b{color:var(--text);font-weight:750}
 
+  /* 다중 알바 카드 */
+  .b-jobs{display:grid;gap:9px;margin:2px 0 0}
+  .b-job{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 11px 9px;min-width:0}
+  .b-job-top{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+  .b-job-name{flex:1;min-width:0;width:100%;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.25;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+  .b-job-name::placeholder{font-size:13.5px;font-weight:600;color:var(--muted);opacity:.82}
+  .b-job-name:focus{outline:none;border-color:var(--accent)}
+  .b-job-del{flex:none;width:38px;height:38px;padding:0;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.12s}
+  .b-job-del:active{transform:scale(.94);background:var(--danger-bg);color:var(--danger-text);border-color:var(--danger-line)}
+  .b-job-del[hidden]{display:none}
+  .b-job .b-inc-grid{gap:6px;margin-bottom:0}
+  .b-job .b-field{background:var(--surface);border:1px solid var(--line);padding:8px 9px}
+  .b-job .b-slider-lbl{margin-top:9px}
+  .b-job-inc{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 2px 0;font-size:11.5px;font-weight:750;color:var(--muted)}
+  .b-job-inc b{font-size:13px;color:var(--text);font-variant-numeric:tabular-nums}
+  .b-job-add{width:100%;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--accent-2);background:var(--surface);border:1.5px dashed color-mix(in srgb,var(--accent) 46%,var(--line));border-radius:13px;padding:11px;margin-top:9px;cursor:pointer}
+  .b-job-add:active{transform:scale(.99);background:var(--surface-2)}
+  .b-job-add:disabled{opacity:.45;cursor:default}
+  .b-jobs-sum{margin-top:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .b-js-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:750;color:var(--muted)}
+  .b-js-row b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .b-js-row b small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:1px}
+  .b-js-row.over b,.b-js-row.over b small{color:var(--danger-text)}
+  .b-js-bar{height:8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+  .b-js-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .2s ease}
+  .b-js-bar.over{background:var(--danger-bg);border-color:var(--danger-line)}
+  .b-js-bar.over i{background:var(--danger-text)}
+  .b-js-inc{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+  .b-js-inc b{font-size:19px;letter-spacing:-0.02em}
+  .b-jobs-warn{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--danger-bg);border:1px solid var(--danger-line);color:var(--danger-text);font-size:12.5px;font-weight:750;line-height:1.5}
+  .b-jobs-warn b{font-weight:800}
+  .b-jobs-warn[hidden]{display:none}
+
   /* ===== 생활 탭 하위 패널 (상단 하위탭 바는 2026-12-14 제거) ===== */
   .subpanel{display:none;animation:fade .22s ease}
   .subpanel.on{display:block}
@@ -3170,14 +3203,24 @@
 
         <div class="card">
           <h2><span class="em">💼</span>알바 수입과 비교</h2>
-          <p class="sub">유학생 알바는 주 28시간까지예요. 내 시급·근무 시간을 넣어보세요.</p>
-          <div class="b-inc-grid">
-            <label class="b-field"><span>시급</span><input type="number" id="bWage" inputmode="numeric" min="0" max="5000" step="10" aria-label="알바 시급 엔"><i>円</i></label>
-            <label class="b-field"><span>주 근무</span><input type="number" id="bHours" inputmode="numeric" min="0" max="28" step="1" aria-label="주 근무 시간"><i>시간</i></label>
+          <p class="sub">유학생 알바는 여러 곳을 합쳐 주 28시간까지예요. 알바마다 이름·시급·근무 시간을 넣어보세요.</p>
+
+          <div class="b-jobs" id="bJobs" aria-label="알바 목록"></div>
+          <button class="b-job-add" type="button" id="bJobAdd">＋ 알바 추가</button>
+
+          <div class="b-jobs-sum" id="bJobsSum">
+            <div class="b-js-row" id="bHoursRow">
+              <span>주간 근무시간 합계</span>
+              <b><span id="bHoursSum">20</span>시간<small> / 28시간</small></b>
+            </div>
+            <div class="b-js-bar" id="bHoursBarWrap" aria-hidden="true"><i id="bHoursBar"></i></div>
+            <p class="b-jobs-warn" id="bJobsWarn" role="alert" hidden></p>
+            <div class="b-js-row b-js-inc">
+              <span>월 예상 수입 합계</span>
+              <b id="bIncome">¥111,000</b>
+            </div>
           </div>
-          <div class="b-slider-lbl"><span>주 근무 시간</span><b id="bHoursLbl">20시간</b></div>
-          <input type="range" class="bs-range" id="bHoursRange" min="0" max="28" step="1" aria-label="주 근무 시간 조절">
-          <div class="b-inc-line"><span>월 예상 수입</span><b id="bIncome">¥111,000</b></div>
+
           <div class="b-base">
             <div class="b-slider-lbl"><span>비교 기준 금액</span><b>¥<span id="bBaseVal">111,000</span></b></div>
             <input type="range" class="bs-range" id="bBaseRange" min="0" max="350000" step="5000" aria-label="비교 기준 금액 조절">
@@ -3186,8 +3229,8 @@
               <div class="b-cmp-row"><span>기준 금액</span><i class="base" id="bCmpBase"></i><b id="bCmpBaseV">¥111,000</b></div>
             </div>
           </div>
-          <p class="b-diff plain" id="bDiff">시급과 근무 시간을 넣으면 수입과 비교해 드려요.</p>
-          <p class="b-fine">시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>로 계산했어요. 부모 지원까지 합친 금액으로 보고 싶으면 <b>비교 기준 금액</b>을 35만 엔까지 올려 비교해 보세요.</p>
+          <p class="b-diff plain" id="bDiff">알바 시급과 근무 시간을 넣으면 수입과 비교해 드려요.</p>
+          <p class="b-fine">알바별 시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 알바별 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>(1,000엔 단위)로 계산해 모두 더했어요. 유학생 자격외활동허가는 <b>여러 알바를 합쳐 주 28시간</b>이 상한이에요. 부모 지원까지 합친 금액으로 보고 싶으면 <b>비교 기준 금액</b>을 35만 엔까지 올려 비교해 보세요.</p>
         </div>
 
         <button class="b-reset" type="button" id="bReset">↺ 기본값으로 되돌리기</button>
@@ -7949,12 +7992,15 @@
     var legendEl = document.getElementById('bLegend');
     var rateEl = document.getElementById('bRate');
     var rateRange = document.getElementById('bRateRange');
-    var wageEl = document.getElementById('bWage');
-    var hoursEl = document.getElementById('bHours');
-    var hoursRange = document.getElementById('bHoursRange');
+    var jobWrap = document.getElementById('bJobs');
+    var jobAddBtn = document.getElementById('bJobAdd');
+    var hoursRowEl = document.getElementById('bHoursRow');
+    var hoursSumEl = document.getElementById('bHoursSum');
+    var hoursBarWrap = document.getElementById('bHoursBarWrap');
+    var hoursBar = document.getElementById('bHoursBar');
+    var jobsWarnEl = document.getElementById('bJobsWarn');
     var incomeEl = document.getElementById('bIncome');
     var diffEl = document.getElementById('bDiff');
-    var hoursLblEl = document.getElementById('bHoursLbl');
     var baseRange = document.getElementById('bBaseRange');
     var baseValEl = document.getElementById('bBaseVal');
     var cmpCostEl = document.getElementById('bCmpCost');
@@ -7999,6 +8045,177 @@
     })();
 
     function krw(yen){ return Math.round(yen * val.rate / 100); }
+
+    /* ---------- 다중 알바 (budget.v1.jobCount · budget.v1.jobN.*) ---------- */
+    var JOB_MAX_WAGE = 5000, JOB_MAX_HOURS = 28, JOB_MAX_COUNT = 5, JOB_WEEK_LIMIT = 28;
+    function defaultJobName(i){ return '알바 ' + (i + 1); }
+    function jobLabel(j, i){
+      var n = (j && j.name ? String(j.name) : '').trim();
+      return n || defaultJobName(i);
+    }
+    function jobMonthly(j){
+      return Math.round(j.wage * j.hours * 52 / 12 / 1000) * 1000;
+    }
+    function loadJobs(){
+      var countRaw = parseInt(LS.get(PREFIX + 'jobCount'), 10);
+      var count = (!isNaN(countRaw) && countRaw > 0) ? clamp(countRaw, 1, JOB_MAX_COUNT) : 2;
+      var out = [];
+      for(var i = 0; i < count; i++){
+        var pre = PREFIX + 'job' + (i + 1) + '.';
+        var nraw = LS.get(pre + 'name');
+        var wraw = LS.get(pre + 'wage');
+        var hraw = LS.get(pre + 'hours');
+        var w = parseInt(wraw, 10);
+        var h = parseInt(hraw, 10);
+        if(i === 0){
+          /* 예전 단일 알바 저장값(budget.v1.wage / budget.v1.hours)을 첫 번째 알바가 이어받는다 */
+          if(nraw === null) nraw = defaultJobName(0);
+          if(wraw === null || isNaN(w)) w = val.wage;
+          if(hraw === null || isNaN(h)) h = val.hours;
+        } else {
+          if(nraw === null) nraw = defaultJobName(i);
+          if(wraw === null || isNaN(w)) w = (out[0] ? out[0].wage : B_DEF.wage);
+          if(hraw === null || isNaN(h)) h = 0;
+        }
+        out.push({
+          name: String(nraw === null ? '' : nraw).slice(0, 24),
+          wage: clamp(w, 0, JOB_MAX_WAGE),
+          hours: clamp(h, 0, JOB_MAX_HOURS)
+        });
+      }
+      return out;
+    }
+    var jobs = loadJobs();
+
+    function saveJobs(){
+      LS.set(PREFIX + 'jobCount', String(jobs.length));
+      jobs.forEach(function(j, i){
+        var pre = PREFIX + 'job' + (i + 1) + '.';
+        LS.set(pre + 'name', j.name);
+        LS.set(pre + 'wage', String(j.wage));
+        LS.set(pre + 'hours', String(j.hours));
+      });
+      for(var k = jobs.length; k < JOB_MAX_COUNT; k++){
+        var stale = PREFIX + 'job' + (k + 1) + '.';
+        LS.remove(stale + 'name'); LS.remove(stale + 'wage'); LS.remove(stale + 'hours');
+      }
+      /* 예전 단일 알바 키도 첫 번째 알바 값으로 맞춰 둔다 */
+      if(jobs[0]){
+        LS.set(PREFIX + 'wage', String(jobs[0].wage));
+        LS.set(PREFIX + 'hours', String(jobs[0].hours));
+      }
+    }
+
+    function paintJobCard(card, i){
+      var j = jobs[i], e = card && card._els;
+      if(!j || !e) return;
+      if(document.activeElement !== e.nameEl) e.nameEl.value = j.name;
+      if(document.activeElement !== e.wageIn) e.wageIn.value = j.wage;
+      if(document.activeElement !== e.hoursIn) e.hoursIn.value = j.hours;
+      fillRange(e.rangeIn, j.hours, 0, JOB_MAX_HOURS);
+      e.hLbl.textContent = j.hours + '시간';
+      e.incEl.textContent = '¥' + fmt(jobMonthly(j));
+      var lbl = jobLabel(j, i);
+      e.nameEl.setAttribute('aria-label', lbl + ' 이름');
+      e.delEl.setAttribute('aria-label', lbl + ' 삭제');
+      e.wageIn.setAttribute('aria-label', lbl + ' 시급 엔');
+      e.hoursIn.setAttribute('aria-label', lbl + ' 주 근무 시간');
+      e.rangeIn.setAttribute('aria-label', lbl + ' 주 근무 시간 조절');
+    }
+
+    function jobCardEl(j, i){
+      var card = document.createElement('div');
+      card.className = 'b-job';
+      card.setAttribute('data-job', String(i));
+      card.innerHTML =
+        '<div class="b-job-top">' +
+          '<input class="b-job-name" type="text" maxlength="24" placeholder="예: 편의점, 카페 등" autocomplete="off">' +
+          '<button class="b-job-del" type="button">✕</button>' +
+        '</div>' +
+        '<div class="b-inc-grid">' +
+          '<label class="b-field"><span>시급</span><input class="b-job-wage" type="number" inputmode="numeric" min="0" max="'+JOB_MAX_WAGE+'" step="10"><i>円</i></label>' +
+          '<label class="b-field"><span>주 근무</span><input class="b-job-hours" type="number" inputmode="numeric" min="0" max="'+JOB_MAX_HOURS+'" step="1"><i>시간</i></label>' +
+        '</div>' +
+        '<div class="b-slider-lbl"><span>주 근무 시간</span><b class="b-job-hlbl">0시간</b></div>' +
+        '<input type="range" class="bs-range" min="0" max="'+JOB_MAX_HOURS+'" step="1">' +
+        '<div class="b-job-inc"><span>이 알바 월 수입</span><b class="b-job-income">¥0</b></div>';
+
+      var e = {
+        nameEl: card.querySelector('.b-job-name'),
+        delEl:  card.querySelector('.b-job-del'),
+        wageIn: card.querySelector('.b-job-wage'),
+        hoursIn: card.querySelector('.b-job-hours'),
+        rangeIn: card.querySelector('.bs-range'),
+        hLbl: card.querySelector('.b-job-hlbl'),
+        incEl: card.querySelector('.b-job-income')
+      };
+      card._els = e;
+      e.delEl.hidden = jobs.length <= 1;
+
+      function commitJob(){
+        saveJobs();
+        syncFields();
+        totals();
+      }
+
+      e.nameEl.addEventListener('focus', function(){
+        if(e.nameEl.value === defaultJobName(i)){
+          try{ e.nameEl.select(); }catch(err){}
+        }
+      });
+      e.nameEl.addEventListener('input', function(){
+        jobs[i].name = e.nameEl.value.slice(0, 24);
+        saveJobs();
+        var lbl = jobLabel(jobs[i], i);
+        e.nameEl.setAttribute('aria-label', lbl + ' 이름');
+        e.delEl.setAttribute('aria-label', lbl + ' 삭제');
+        e.wageIn.setAttribute('aria-label', lbl + ' 시급 엔');
+        e.hoursIn.setAttribute('aria-label', lbl + ' 주 근무 시간');
+        e.rangeIn.setAttribute('aria-label', lbl + ' 주 근무 시간 조절');
+      });
+      e.delEl.addEventListener('click', function(){
+        if(jobs.length <= 1) return;
+        var removed = jobLabel(jobs[i], i);
+        jobs.splice(i, 1);
+        saveJobs();
+        renderJobs();
+        totals();
+        showToast(removed + ' 삭제했어요');
+      });
+      e.wageIn.addEventListener('input', function(){
+        if(e.wageIn.value === '') return;
+        var v = parseInt(e.wageIn.value, 10);
+        if(isNaN(v)) return;
+        jobs[i].wage = clamp(v, 0, JOB_MAX_WAGE);
+        commitJob();
+      });
+      e.wageIn.addEventListener('change', function(){ e.wageIn.value = jobs[i].wage; });
+      e.hoursIn.addEventListener('input', function(){
+        if(e.hoursIn.value === '') return;
+        var v = parseInt(e.hoursIn.value, 10);
+        if(isNaN(v)) return;
+        jobs[i].hours = clamp(v, 0, JOB_MAX_HOURS);
+        commitJob();
+      });
+      e.hoursIn.addEventListener('change', function(){ e.hoursIn.value = jobs[i].hours; });
+      e.rangeIn.addEventListener('input', function(){
+        jobs[i].hours = clamp(parseInt(e.rangeIn.value, 10) || 0, 0, JOB_MAX_HOURS);
+        e.hoursIn.value = jobs[i].hours;
+        commitJob();
+      });
+      paintJobCard(card, i);
+      return card;
+    }
+
+    function renderJobs(){
+      if(!jobWrap) return;
+      jobWrap.innerHTML = '';
+      jobs.forEach(function(j, i){ jobWrap.appendChild(jobCardEl(j, i)); });
+      if(jobAddBtn){
+        jobAddBtn.disabled = jobs.length >= JOB_MAX_COUNT;
+        jobAddBtn.textContent = jobs.length >= JOB_MAX_COUNT ? '알바는 최대 ' + JOB_MAX_COUNT + '개까지' : '＋ 알바 추가';
+      }
+    }
 
     /* build category rows */
     B_CATS.forEach(function(c){
@@ -8061,10 +8278,24 @@
       stackEl.innerHTML = stackHTML || '<i class="empty"></i>';
       legendEl.innerHTML = legendHTML;
 
-      var income = Math.round(val.wage * val.hours * 52 / 12 / 1000) * 1000;
+      var totalHours = 0, income = 0;
+      jobs.forEach(function(j){ totalHours += j.hours; income += jobMonthly(j); });
       incomeEl.textContent = '¥' + fmt(income);
       if(!baseTouched){ val.base = Math.min(income, B_BASE_MAX); }
-      if(hoursLblEl){ hoursLblEl.textContent = val.hours + '시간'; }
+      var over = totalHours > JOB_WEEK_LIMIT;
+      if(hoursSumEl){ hoursSumEl.textContent = totalHours; }
+      if(hoursRowEl){ hoursRowEl.classList.toggle('over', over); }
+      if(hoursBarWrap){ hoursBarWrap.classList.toggle('over', over); }
+      if(hoursBar){ hoursBar.style.width = Math.min(100, totalHours / JOB_WEEK_LIMIT * 100).toFixed(1) + '%'; }
+      if(jobsWarnEl){
+        if(over){
+          jobsWarnEl.hidden = false;
+          jobsWarnEl.innerHTML = '⚠️ 주 28시간 초과 — 유학비자 자격외활동허가는 <b>여러 알바를 합쳐 주 28시간</b>이 상한이에요. 지금 ' + totalHours + '시간이라 <b>' + (totalHours - JOB_WEEK_LIMIT) + '시간</b> 넘었어요.';
+        } else {
+          jobsWarnEl.hidden = true;
+          jobsWarnEl.textContent = '';
+        }
+      }
       if(baseValEl){ baseValEl.textContent = fmt(val.base); }
       fillRange(baseRange, val.base, 0, B_BASE_MAX);
       if(cmpCostEl && cmpBaseEl){
@@ -8077,7 +8308,7 @@
       var diff = val.base - total;
       if(val.base <= 0 && total <= 0){
         diffEl.className = 'b-diff plain';
-        diffEl.textContent = '시급과 근무 시간을 넣으면 수입과 비교해 드려요.';
+        diffEl.textContent = '알바 시급과 근무 시간을 넣으면 수입과 비교해 드려요.';
       } else if(diff >= 0){
         diffEl.className = 'b-diff ok';
         diffEl.innerHTML = '기준 금액 <b>¥'+fmt(val.base)+'</b> − 생활비 → <b>¥'+fmt(diff)+'</b> 남아요';
@@ -8090,12 +8321,11 @@
 
     function syncFields(){
       if(rateEl && document.activeElement !== rateEl){ rateEl.value = val.rate; }
-      if(wageEl && document.activeElement !== wageEl){ wageEl.value = val.wage; }
-      if(hoursEl && document.activeElement !== hoursEl){ hoursEl.value = val.hours; }
       fillRange(rateRange, val.rate, 700, 1200);
-      fillRange(hoursRange, val.hours, 0, 28);
       fillRange(baseRange, val.base, 0, B_BASE_MAX);
-      if(hoursLblEl){ hoursLblEl.textContent = val.hours + '시간'; }
+      if(jobWrap){
+        Array.prototype.forEach.call(jobWrap.children, function(card, i){ paintJobCard(card, i); });
+      }
     }
 
     function update(){
@@ -8163,8 +8393,11 @@
         val[cat.key] = clamp(c[cat.key], cat.min, cat.max);
         LS.set(PREFIX + cat.key, String(val[cat.key]));
       });
-      val.wage = clamp(c.wage, 0, 5000);
-      LS.set(PREFIX + 'wage', String(val.wage));
+      if(jobs[0]){
+        jobs[0].wage = clamp(c.wage, 0, JOB_MAX_WAGE);
+        val.wage = jobs[0].wage;
+      }
+      saveJobs();
       clearPreset();
       update();
       markCity(c.id);
@@ -8223,38 +8456,24 @@
       rateEl.addEventListener('change', function(){ rateEl.value = val.rate; });
     }
 
-    /* income */
-    var JOB_MAX_WAGE = 5000, JOB_MAX_HOURS = 28;
-    if(wageEl){
-      wageEl.addEventListener('input', function(){
-        if(wageEl.value === '') return;
-        var v = parseInt(wageEl.value, 10);
-        if(isNaN(v)) return;
-        val.wage = clamp(v, 0, JOB_MAX_WAGE);
-        LS.set(PREFIX + 'wage', String(val.wage));
+    /* 알바 추가 */
+    if(jobAddBtn){
+      jobAddBtn.addEventListener('click', function(){
+        if(jobs.length >= JOB_MAX_COUNT) return;
+        jobs.push({ name: defaultJobName(jobs.length), wage: jobs[0] ? jobs[0].wage : B_DEF.wage, hours: 0 });
+        saveJobs();
+        renderJobs();
         totals();
-      });
-      wageEl.addEventListener('change', function(){ wageEl.value = val.wage; });
-    }
-    if(hoursEl){
-      hoursEl.addEventListener('input', function(){
-        if(hoursEl.value === '') return;
-        var v = parseInt(hoursEl.value, 10);
-        if(isNaN(v)) return;
-        val.hours = clamp(v, 0, JOB_MAX_HOURS);
-        LS.set(PREFIX + 'hours', String(val.hours));
-        fillRange(hoursRange, val.hours, 0, JOB_MAX_HOURS);
-        totals();
-      });
-      hoursEl.addEventListener('change', function(){ hoursEl.value = val.hours; });
-    }
-    if(hoursRange){
-      hoursRange.addEventListener('input', function(){
-        val.hours = parseInt(hoursRange.value, 10) || 0;
-        LS.set(PREFIX + 'hours', String(val.hours));
-        if(hoursEl) hoursEl.value = val.hours;
-        fillRange(hoursRange, val.hours, 0, JOB_MAX_HOURS);
-        totals();
+        var last = jobWrap && jobWrap.lastElementChild;
+        if(last){
+          var nm = last.querySelector('.b-job-name');
+          if(nm){
+            try{ nm.scrollIntoView({ block:'nearest' }); }catch(err){}
+            nm.focus();
+            try{ nm.select(); }catch(err){}
+          }
+        }
+        showToast(defaultJobName(jobs.length - 1) + ' 추가했어요');
       });
     }
 
@@ -8304,11 +8523,16 @@
         LS.set(PREFIX + 'rate', String(B_DEF.rate));
         LS.set(PREFIX + 'wage', String(B_DEF.wage));
         LS.set(PREFIX + 'hours', String(B_DEF.hours));
+        LS.remove(PREFIX + 'jobCount');
+        for(var ji = 1; ji <= JOB_MAX_COUNT; ji++){
+          var jpre = PREFIX + 'job' + ji + '.';
+          LS.remove(jpre + 'name'); LS.remove(jpre + 'wage'); LS.remove(jpre + 'hours');
+        }
+        jobs = loadJobs();
+        renderJobs();
         baseTouched = false;
         LS.remove(PREFIX + 'base');
         if(rateEl) rateEl.value = val.rate;
-        if(wageEl) wageEl.value = val.wage;
-        if(hoursEl) hoursEl.value = val.hours;
         clearPreset();
         clearCity();
         update();
@@ -8316,6 +8540,7 @@
       });
     }
 
+    renderJobs();
     update();
 
     /* highlight a preset only when the saved numbers match it exactly */
