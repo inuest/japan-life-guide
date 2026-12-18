@@ -498,6 +498,7 @@
   .pill.c-med{background:var(--warn-bg);color:var(--warn-text);border-color:var(--warn-line)}
   .pill.c-care{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-line)}
   .pill.c-life{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+  .pill.q-tag{background:var(--sky-bg);color:var(--sky-text);border-color:var(--sky-line)}
   .pill.t-good{background:var(--ok-bg);color:var(--ok-text);border-color:var(--ok-line)}
   .pill.t-wish{background:var(--accent-soft);color:var(--accent-2)}
   @media (prefers-color-scheme: dark){.pill.t-wish{color:var(--accent)}}
@@ -2453,6 +2454,171 @@
   .d-top,.d-head,.d-sec,.spec,.term,.care-head,.fix-head,.fix-hd,.shop-row,
   .step-link .sl-tx,.mp-card,.mp-nm,.pat-head,.zc-h,.sw-top,.prod,.kws .kw{min-width:0}
   .d-name,.d-ko,.fix-hd h3,.pat-name,.shop-row .nm{max-width:100%}
+
+  /* ===== 작성 주의 문구 ===== */
+  .write-warn{
+    margin:-4px 0 11px;padding:8px 10px;border-radius:10px;
+    font-size:11.5px;font-weight:700;line-height:1.5;
+    color:var(--warn-text);background:var(--warn-bg);border:1px solid var(--warn-line);
+    word-break:keep-all;
+  }
+
+  /* ===== 꿀팁 신고 버튼 · 모달 ===== */
+  .report-btn{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 10px;cursor:pointer;transition:.15s;
+  }
+  .report-btn:active{transform:scale(.97)}
+  .rm-card{max-width:340px;padding:17px 15px 14px}
+  .rm-top{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+  .rm-title{margin:0;flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.4;letter-spacing:-0.02em;color:var(--text);word-break:keep-all;text-align:left}
+  .rm-x{flex:none;width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-size:13px;font-weight:800;cursor:pointer;line-height:1}
+  .rm-sub{margin:0 0 10px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .rm-reasons{display:grid;gap:6px;margin:0 0 10px}
+  .rm-opt{
+    width:100%;text-align:left;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.4;
+    color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
+    padding:9px 11px;cursor:pointer;transition:.14s;word-break:keep-all;
+  }
+  .rm-opt[aria-checked="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-2);font-weight:800}
+  @media (prefers-color-scheme: dark){.rm-opt[aria-checked="true"]{color:var(--accent)}}
+  .rm-opt:active{transform:scale(.99)}
+  .rm-lbl{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:0 0 5px;letter-spacing:.01em}
+  .rm-lbl span{font-weight:650}
+  .rm-text{
+    width:100%;min-height:68px;font-family:inherit;font-size:13px;line-height:1.55;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;
+    outline:none;resize:vertical;
+  }
+  .rm-text:focus{border-color:var(--accent);background:var(--surface)}
+  .rm-err{margin:8px 0 0;font-size:11.5px;font-weight:750;line-height:1.5;color:var(--danger-text);word-break:keep-all}
+  body.rm-open{overflow:hidden}
+
+  /* ===== 질문하기 (Q&A) ===== */
+  .qna-hero{margin:2px 0 12px}
+  .qna-h{margin:0 0 5px;font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--text)}
+  .qna-sub{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .qna-sub b{color:var(--text);font-weight:750}
+  .q-body{font-size:13.5px;color:var(--text);line-height:1.62;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+  .q-foot{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:7px}
+  .q-nick{font-size:11.5px;font-weight:650;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .q-toggle{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--accent-2);
+    background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+    border-radius:999px;padding:6px 11px;cursor:pointer;font-variant-numeric:tabular-nums;
+  }
+  @media (prefers-color-scheme: dark){.q-toggle{color:var(--accent)}}
+  .q-toggle[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+  .q-ans-wrap{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+  .ans-list{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:8px}
+  .ans-item{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+  .ans-item.is-private{border-style:dashed}
+  .ans-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ans-top b{font-size:12px;font-weight:800;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ans-pill{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+  .ans-pill.pub{color:var(--ok-text);background:var(--ok-bg);border-color:var(--ok-line)}
+  .ans-pill.priv{color:var(--warn-text);background:var(--warn-bg);border-color:var(--warn-line)}
+  .ans-date{margin-left:auto;flex:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ans-body{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .ans-hidden{margin:5px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .ans-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+  .ans-btn{
+    flex:none;font-family:inherit;font-size:11px;font-weight:750;color:var(--text);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:4px 9px;cursor:pointer;white-space:nowrap;
+  }
+  .ans-btn:active{transform:scale(.97)}
+  .ans-btn.mut{color:var(--muted)}
+  .ans-form{display:grid;gap:7px;margin-top:8px}
+  .ans-form textarea{
+    width:100%;min-height:72px;font-family:inherit;font-size:13px;line-height:1.55;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 10px;outline:none;resize:vertical;
+  }
+  .ans-form textarea:focus{border-color:var(--accent);background:var(--surface)}
+  .ans-seg{display:flex;gap:6px}
+  .ans-seg button{
+    flex:1;font-family:inherit;font-size:12px;font-weight:750;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:8px 6px;cursor:pointer;line-height:1.35;text-align:center;
+  }
+  .ans-seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+  @media (prefers-color-scheme: dark){.ans-seg button[aria-pressed="true"]{color:var(--ink-text)}}
+  .ans-seg-hint{font-size:11px;line-height:1.5;color:var(--muted);margin:0;word-break:keep-all}
+  .ans-submit-row{display:flex;align-items:center;gap:8px}
+  .ans-submit-row .submit-btn{flex:none;padding:9px 14px;font-size:12.5px;border-radius:10px}
+  .ans-empty{font-size:12px;color:var(--muted);margin:0 0 9px}
+
+  /* ===== 꿀팁 탭 — 세제·약 후기 카드 ===== */
+  .rev-cards{display:grid;gap:10px;margin-top:14px}
+  .rev-cards[hidden]{display:none}
+  .rev-cards-h{display:flex;align-items:center;gap:7px;margin:4px 0 0;font-size:13px;font-weight:800;color:var(--text);letter-spacing:-0.01em}
+  .rev-cards-h span{margin-left:auto;font-size:11px;font-weight:800;color:var(--accent-2);background:var(--accent-soft);border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme: dark){.rev-cards-h span{color:var(--accent)}}
+  .rv-card{
+    display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;font-family:inherit;color:inherit;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    padding:12px;cursor:pointer;
+  }
+  .rv-card:active{transform:scale(.995)}
+  .rv-photo{
+    flex:none;width:64px;height:64px;border-radius:13px;background:#fff;border:1px solid #E2E8F0;
+    display:grid;place-items:center;overflow:hidden;padding:4px;
+  }
+  .rv-photo img{width:100%;height:100%;object-fit:contain;display:block}
+  .rv-main{flex:1;min-width:0}
+  .rv-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .rv-nm{font-size:13.5px;font-weight:800;line-height:1.35;color:var(--text);letter-spacing:-0.02em;word-break:keep-all}
+  .rv-ko{font-size:11.5px;font-weight:600;color:var(--muted);word-break:keep-all}
+  .rv-go{margin-left:auto;flex:none;font-size:11px;font-weight:800;color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.rv-go{color:var(--accent)}}
+  .rv-revs{display:grid;gap:6px;margin-top:7px}
+  .rv-rev{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:7px 9px}
+  .rv-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .rv-tag{font-size:10.5px;font-weight:800;color:var(--accent-2);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.rv-tag{color:var(--accent)}}
+  .rv-date{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rv-body{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .rv-nick{margin:4px 0 0;font-size:11px;font-weight:650;color:var(--muted)}
+  .rv-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:16px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:14px}
+
+  /* ===== 로그인 / 회원가입 탭 (마이 탭 인증 카드) ===== */
+  .acc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 11px;padding:4px;border-radius:14px;background:var(--p-tile);border:1px solid var(--p-line)}
+  .acc-tab{
+    font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.3;color:var(--p-sub);
+    background:transparent;border:0;border-radius:10px;padding:8px 6px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+  }
+  .acc-tab small{font-size:10px;font-weight:650;opacity:.85}
+  .acc-tab[aria-selected="true"]{background:var(--p-ink);color:var(--surface)}
+  .acc-tab:active{transform:scale(.98)}
+  .acc-steps{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+  .acc-steps li{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.5;color:var(--p-sub);word-break:keep-all}
+  .acc-steps b{flex:none;width:17px;height:17px;border-radius:999px;display:grid;place-items:center;font-size:10px;font-weight:800;background:var(--p-blue);color:var(--p-ink);margin-top:1px}
+  .acc-sec-lbl{margin:0 0 7px;font-size:12px;font-weight:800;color:var(--p-ink);letter-spacing:-0.01em}
+
+  /* ===== 큰 화면(태블릿·PC) 히어로 배너: 비율 유지 + 양옆 슬라이드 살짝 미리보기 ===== */
+  @media (min-width:720px){
+    .home-hero-carousel{max-width:700px;margin-left:auto;margin-right:auto;margin-bottom:16px;border-radius:24px}
+    .hero-viewport{overflow:hidden;border-radius:24px;box-shadow:none;background:transparent}
+    .hero-track{gap:18px}
+    .home-hero.hero-slide{
+      flex:0 0 480px;width:480px;max-width:480px;min-height:0;aspect-ratio:3/2;
+      border-radius:24px;padding:28px 34px 24px;box-shadow:0 12px 28px rgba(15,23,42,.12);
+      transition:opacity .32s ease;
+    }
+    .home-hero.hero-slide .h-art{object-fit:cover;object-position:70% 60%}
+    .home-hero.hero-slide .h-copy{max-width:78%}
+    .home-hero.hero-slide .hh{font-size:clamp(26px, 2.4vw, 31px)}
+    .home-hero.hero-slide .hd{font-size:13.5px}
+    .hero-slide.is-dim{opacity:.45}
+    .hero-slide.is-dim:hover{opacity:.72}
+    .hero-nav.prev{left:10px}
+    .hero-nav.next{right:10px}
+    @media (prefers-color-scheme: dark){
+      .home-hero.hero-slide{box-shadow:0 12px 28px rgba(0,0,0,.42)}
+    }
+  }
 </style>
 </head>
 <body>
@@ -2812,23 +2978,10 @@
           <div class="p1ck-card">
             <div class="p1ck-head">
               <span class="p1ck-ico" aria-hidden="true">🎒</span>
-              <span class="p1ck-tb"><b>출국 전 준비 체크리스트</b><small>알바·전화번호·송금 준비 + 가방에 넣어둘 것</small></span>
+              <span class="p1ck-tb"><b>출국 전 준비 체크리스트</b><small>가방에 넣어둘 것 7개 · 위 준비 카드 3개와 합쳐 10개</small></span>
               <span class="p1ck-cnt" id="cntPre">0 / 10</span>
             </div>
             <div class="checks" data-group="pre">
-                            <div class="p1ck-grp">미리 정해두기</div>
-                            <div class="check" data-key="prep.job" role="checkbox" tabindex="0" aria-checked="false">
-                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-                              <span class="txt"><span class="t">일본에서 알바 예정이라면 (자격외활동허가 준비)</span><span class="d">자격외활동허가 신청서 미리 출력·기입 → 공항에서 함께 내기</span></span>
-                            </div>
-                            <div class="check" data-key="prep.phone" role="checkbox" tabindex="0" aria-checked="false">
-                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-                              <span class="txt"><span class="t">현재 한국 전화번호 처리 (일시정지·알뜰폰 전환 등)</span><span class="d">한국 은행·카카오 인증문자를 계속 받으려면</span></span>
-                            </div>
-                            <div class="check" data-key="prep.remit" role="checkbox" tabindex="0" aria-checked="false">
-                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
-                              <span class="txt"><span class="t">한국 → 일본 돈 송금 방법 정하기</span><span class="d">트래블월렛·트래블로그 · MOIN / Wise</span></span>
-                            </div>
                             <div class="p1ck-grp">가방에 넣어둘 것</div>
                             <div class="check" data-key="airport.cert" role="checkbox" tabindex="0" aria-checked="false">
                               <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
@@ -3537,11 +3690,12 @@
   <section class="panel" id="p4" aria-label="꿀팁 커뮤니티">
     <p class="lede"><b>직접 겪은 걸 남겨주세요.</b> 여러분이 하나하나 작성해 주실수록 니혼메이트가 더 풍성해지고, 다음에 오는 분들에게 큰 도움이 돼요.</p>
 
-    <button class="compose-toggle" id="composeToggle" type="button">＋ 글 남기기</button>
+    <button class="compose-toggle" id="composeToggle" type="button">＋ 꿀팁 쓰기</button>
     <div id="composeGate" hidden></div>
 
     <form class="composer" id="composer" hidden>
-      <h3>✍️ 새 글</h3>
+      <h3>✍️ 새 꿀팁</h3>
+      <p class="write-warn">비속어나 문제가 될 수 있는 내용은 예고 없이 삭제 처리될 수 있어요.</p>
 
       <div class="field" style="margin-bottom:9px">
         <label for="cCat">분류</label>
@@ -3589,10 +3743,70 @@
 
     <p class="p4-note" id="p4Note" hidden></p>
     <div class="post-list" id="postList"></div>
+    <div class="rev-cards" id="tipRevCards" hidden></div>
 
     <footer class="end">
       <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
       <p class="credit">글은 이 사이트에 남고, 다른 사람에게도 보여요.<br>약·병원 글은 경험일 뿐 진단이 아니에요. 서로 존중하는 말로 남겨주세요.</p>
+    </footer>
+  </section>
+
+  <!-- ============ TAB 3 : 질문하기 (Q&A) ============ -->
+  <section class="panel" id="pQna" aria-label="질문하기">
+    <div class="qna-hero">
+      <h2 class="qna-h"><span aria-hidden="true">🙋</span> 질문하기</h2>
+      <p class="qna-sub"><b>궁금한 건 여기에 물어보세요.</b> 선배들이 답해줘요. 답변은 공개로 달 수도, 질문한 사람과 나만 보는 <b>비공개</b>로 달 수도 있어요.</p>
+    </div>
+
+    <button class="compose-toggle" id="qComposeToggle" type="button">＋ 질문하기</button>
+    <div id="qComposeGate" hidden></div>
+
+    <form class="composer" id="qComposer" hidden>
+      <h3>🙋 새 질문</h3>
+      <p class="write-warn">비속어나 문제가 될 수 있는 내용은 예고 없이 삭제 처리될 수 있어요.</p>
+
+      <div class="field" style="margin-bottom:9px">
+        <label for="qCat">카테고리</label>
+        <select id="qCat">
+          <option value="life">🍙 생활꿀팁</option>
+          <option value="airport">✈️ 입국·알바</option>
+          <option value="med">💊 약·병원</option>
+          <option value="care">🧴 마트·세제</option>
+        </select>
+      </div>
+
+      <div class="field" style="margin-bottom:9px">
+        <label for="qTitle">질문 제목</label>
+        <input type="text" id="qTitle" maxlength="80" placeholder="예) 유초은행 계좌는 언제 열 수 있나요?" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="qBody">질문 내용</label>
+        <textarea id="qBody" maxlength="1000" placeholder="상황을 자세히 적어주시면 더 정확한 답을 받을 수 있어요."></textarea>
+      </div>
+
+      <div class="submit-row">
+        <button class="submit-btn" type="submit">질문 올리기</button>
+        <button class="ghost-btn" type="button" id="qComposeCancel">닫기</button>
+        <span class="cstatus" id="qStatus">제목과 내용을 적어주세요</span>
+      </div>
+      <input class="hp" type="text" id="qWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">
+    </form>
+
+    <div class="chips" role="group" aria-label="질문 분류">
+      <button class="chip" data-qc="all" aria-pressed="true">전체</button>
+      <button class="chip" data-qc="airport" aria-pressed="false">✈️ 입국·알바</button>
+      <button class="chip" data-qc="med" aria-pressed="false">💊 약·병원</button>
+      <button class="chip" data-qc="care" aria-pressed="false">🧴 마트·세제</button>
+      <button class="chip" data-qc="life" aria-pressed="false">🍙 생활꿀팁</button>
+    </div>
+
+    <p class="p4-note" id="qNote" hidden></p>
+    <div class="post-list" id="qList"></div>
+
+    <footer class="end">
+      <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
+      <p class="credit">질문은 이 사이트에 남고, 다른 사람에게도 보여요.<br>비공개 답변은 질문 작성자와 답변 작성자만 볼 수 있어요.</p>
     </footer>
   </section>
 
@@ -4491,8 +4705,8 @@
     <button class="tab on" type="button" data-nav="home" aria-current="page">
       <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10.6 12 4l8 6.6"/><path d="M5.8 9.7V20h12.4V9.7"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="tl">홈</span>
     </button>
-    <button class="tab" type="button" data-nav="write">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg></span><span class="tl">글쓰기</span>
+    <button class="tab" type="button" data-nav="qna">
+      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 11.6a8.2 8.2 0 0 1-11.9 7.3L3.5 20.5l1.6-5.1A8.2 8.2 0 1 1 20.5 11.6Z"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2-2.4 3.5"/><path d="M12.1 16.6h.01"/></svg></span><span class="tl">질문하기</span>
     </button>
     <button class="tab" type="button" data-nav="tips">
       <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/></svg></span><span class="tl">꿀팁</span>
@@ -4557,6 +4771,32 @@
   </div>
 </div>
 
+<!-- ============ 꿀팁 신고 ============ -->
+<div class="dm-wrap rm-wrap" id="reportModal" hidden>
+  <div class="dm-card rm-card" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="rm-top">
+      <h3 class="rm-title" id="rmTitle">이 글을 신고하나요?</h3>
+      <button class="rm-x" type="button" id="rmClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="rm-sub" id="rmSub">어떠한 이유로 신고하는지 골라주세요. 같은 글이 여러 사람에게 신고되면 확인 후 삭제될 수 있어요.</p>
+    <div class="rm-reasons" role="radiogroup" aria-label="신고 사유">
+      <button class="rm-opt" type="button" role="radio" aria-checked="false" data-rm-reason="abuse">😡 비속어 · 욕설 · 공격적인 내용</button>
+      <button class="rm-opt" type="button" role="radio" aria-checked="false" data-rm-reason="spam">📢 광고 · 스팸</button>
+      <button class="rm-opt" type="button" role="radio" aria-checked="false" data-rm-reason="false">❌ 틀렸거나 사실과 다른 정보</button>
+      <button class="rm-opt" type="button" role="radio" aria-checked="false" data-rm-reason="privacy">🔒 개인정보 노출</button>
+      <button class="rm-opt" type="button" role="radio" aria-checked="false" data-rm-reason="other">✏️ 그 외 (직접 적기)</button>
+    </div>
+    <label class="rm-lbl" for="rmDetail">어떤 점이 문제인지 적어주세요 <span id="rmReq">(선택)</span></label>
+    <textarea class="rm-text" id="rmDetail" maxlength="300" placeholder="예) 다른 사람을 욕하는 표현이 있어요"></textarea>
+    <input class="hp" type="text" id="rmHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">
+    <p class="rm-err" id="rmErr" role="alert" hidden></p>
+    <div class="dm-btns">
+      <button class="dm-btn cancel" type="button" id="rmCancel">취소</button>
+      <button class="dm-btn danger" type="button" id="rmSend">신고하기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 용어 설명: SWIFT 코드 ============ -->
 <div class="swift-wrap" id="swiftModal" hidden>
   <div class="swift-scrim" data-swift-close aria-hidden="true"></div>
@@ -4615,7 +4855,76 @@
   }
 
 
-  /* ---------- 하단 5탭 · 헤더 뒤로가기 ---------- */
+  /* ---------- 기기 뒤로가기 버튼 · 왼쪽 스와이프 제스처 (History API) ----------
+     화면을 옮길 때마다(탭 · 상세 · 마이 · 모달) 히스토리 한 칸을 쌓고,
+     기기 뒤로가기(popstate)가 오면 지금 열린 것 중 가장 위의 한 단계만 닫아요. */
+  var HIST_DEPTH = 0;
+  var HIST_RESTORING = false;
+  var histSkip = 0;
+  var histSkipJob = null;
+  function histInit(url){
+    try { history.replaceState({ nm: 1, d: 0 }, '', url == null ? (location.pathname + location.search) : url); } catch(e){}
+    HIST_DEPTH = 0;
+  }
+  function histPush(){
+    if(HIST_RESTORING) return;
+    try {
+      HIST_DEPTH++;
+      history.pushState({ nm: 1, d: HIST_DEPTH }, '', location.pathname + location.search);
+    } catch(e){}
+  }
+  /* 홈으로 돌아갈 때 쌓아둔 칸을 한 번에 접어요 (홈에서는 뒤로가기로 사이트를 나갈 수 있게) */
+  function histCollapse(){
+    if(HIST_RESTORING || HIST_DEPTH <= 0) return;
+    var d = HIST_DEPTH;
+    HIST_DEPTH = 0;
+    histSkip++;
+    histSkipJob = null;
+    try { history.go(-d); } catch(e){ histSkip--; }
+  }
+  /* 앱 안의 뒤로가기 버튼: 브라우저 히스토리를 한 칸 되돌려 popstate가 닫게 해요 */
+  function nmBack(){
+    if(HIST_DEPTH > 0){
+      try { history.back(); return; } catch(e){}
+    }
+    goBackPanel();
+  }
+  /* 앱이 직접 닫는 경우(신고 완료 · 삭제 완료 등): 쌓아둔 칸도 같이 치우고 후속 작업을 이어요 */
+  function histDrop(job){
+    if(HIST_DEPTH > 0){
+      HIST_DEPTH--;
+      histSkip++;
+      histSkipJob = job || null;
+      try { history.back(); } catch(e){ histSkip--; histSkipJob = null; if(job) job(); return; }
+      return;
+    }
+    if(job) job();
+  }
+  window.addEventListener('popstate', function(e){
+    var d = (e.state && typeof e.state.d === 'number') ? e.state.d : 0;
+    if(histSkip > 0){
+      histSkip--;
+      HIST_DEPTH = d;
+      var job = histSkipJob; histSkipJob = null;
+      if(job) job();
+      return;
+    }
+    if(d >= HIST_DEPTH){ HIST_DEPTH = d; return; }
+    HIST_DEPTH = d;
+    goBackOne();
+  });
+  function goBackOne(){
+    HIST_RESTORING = true;
+    try {
+      if(typeof rmIsOpen === 'function' && rmIsOpen()){ rmCloseNow(); return; }
+      if(typeof deleteModalOpen === 'function' && deleteModalOpen()){ doCloseDeleteModal(); return; }
+      if(typeof bugIsOpen === 'function' && bugIsOpen()){ bugCloseNow(); return; }
+      if(typeof swiftIsOpen === 'function' && swiftIsOpen()){ swiftCloseNow(); return; }
+      goBackPanel();
+    } finally { HIST_RESTORING = false; }
+  }
+
+  /* ---------- 하단 4탭 · 헤더 뒤로가기 ---------- */
   var panels = document.querySelectorAll('.panel');
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('nav.tabs .tab'));
   var navTab = 'p0';
@@ -4623,6 +4932,10 @@
   var tabStack = [];
   var tabNoPush = false;
   function showTab(id, keep){
+    var changed = !!(navTab && id && id !== navTab);
+    if(!tabNoPush && !HIST_RESTORING && changed){
+      if(id === 'p0'){ histCollapse(); } else { histPush(); }
+    }
     if(!tabNoPush && navTab && id !== navTab && id !== 'p0'){
       if(tabStack[tabStack.length - 1] !== navTab){ tabStack.push(navTab); }
       if(tabStack.length > 12){ tabStack.shift(); }
@@ -4632,7 +4945,6 @@
     navTab = id;
     syncHomeBtn(id);
     if(!keep) window.scrollTo(0, 0);
-    SS.set('guide.tab', id);
   }
 
   function syncHomeBtn(id){
@@ -4647,7 +4959,7 @@
       bc.textContent = (onMy || inDetail) ? '← 뒤로' : '← 홈';
       bc.setAttribute('aria-label', (onMy || inDetail) ? '이전 화면으로' : '홈으로');
     }
-    var active = onMy ? 'my' : (navTab === 'p4' ? 'tips' : 'home');
+    var active = onMy ? 'my' : (navTab === 'p4' ? 'tips' : (navTab === 'pQna' ? 'qna' : 'home'));
     navBtns.forEach(function(b){
       var on = b.getAttribute('data-nav') === active;
       b.classList.toggle('on', on);
@@ -4656,7 +4968,16 @@
   }
 
   function goBackPanel(){
-    if(document.body.classList.contains('p1-open')){ closeP1Detail(); return; }
+    if(document.body.classList.contains('p1-open')){
+      /* 입국 상세 안에서 여러 화면을 오갔으면 한 칸씩 되돌아가요 */
+      if(p1Stack.length > 1){
+        p1Stack.pop();
+        paintP1View(p1Stack[p1Stack.length - 1]);
+        window.scrollTo(0, 0);
+        return;
+      }
+      closeP1Detail(); return;
+    }
     if(document.body.classList.contains('care-open')){ closeCareDetail(); return; }
     if(document.body.classList.contains('detail-open')){ closeDetail(); return; }
     if(document.body.classList.contains('mypage-open')){ closeMyPage(); return; }
@@ -4675,7 +4996,7 @@
   document.addEventListener('click', function(e){
     var t = e.target;
     if(!t || !t.closest) return;
-    if(t.closest('[data-back]')){ e.preventDefault(); goBackPanel(); }
+    if(t.closest('[data-back]')){ e.preventDefault(); nmBack(); }
   });
 
   function openSearch(){
@@ -4691,6 +5012,7 @@
     document.body.classList.remove('mypage-open');
     document.body.classList.remove('care-open');
     showTab('p4');
+    if(typeof renderTipReviews === 'function'){ renderTipReviews(); }
   }
   function openWrite(){
     document.body.classList.remove('mypage-open');
@@ -4709,11 +5031,20 @@
     if(!formOpen && gate){ var ni = gate.querySelector('[data-nick-input]'); if(ni){ setTimeout(function(){ try { ni.focus(); } catch(e){} }, 120); } }
   }
 
+  function openQna(){
+    document.body.classList.remove('mypage-open');
+    document.body.classList.remove('p1-open');
+    document.body.classList.remove('detail-open');
+    document.body.classList.remove('care-open');
+    showTab('pQna');
+    renderQuestions();
+  }
+
   navBtns.forEach(function(b){
     b.addEventListener('click', function(){
       var nav = b.getAttribute('data-nav');
       if(nav === 'home'){ goHome(); return; }
-      if(nav === 'write'){ openWrite(); return; }
+      if(nav === 'qna'){ openQna(); return; }
       if(nav === 'tips'){ openTips(); return; }
       if(nav === 'my'){ openMyPage(); return; }
     });
@@ -4721,13 +5052,7 @@
 
   var backChipEl = document.getElementById('backChip');
   if(backChipEl){
-    backChipEl.addEventListener('click', function(){
-      if(document.body.classList.contains('p1-open')){ closeP1Detail(); return; }
-      if(document.body.classList.contains('care-open')){ closeCareDetail(); return; }
-      if(document.body.classList.contains('detail-open')){ closeDetail(); return; }
-      if(document.body.classList.contains('mypage-open')){ closeMyPage(); return; }
-      goHome();
-    });
+    backChipEl.addEventListener('click', function(){ nmBack(); });
   }
 
   /* 페이지를 열면 항상 홈 화면에서 시작해요 (나머지는 아래 내비게이션으로) */
@@ -4802,14 +5127,26 @@
       paintCheck(ck);
     }
   }
+  /* 체크리스트 상자(.check)와 출국 전 준비 카드 체크박스([data-prep-check])를 합친 전체 목록 */
+  function checkItems(){
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.check[data-key]'), function(el){
+      out.push({ el: el, key: el.getAttribute('data-key') });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prep-check]'), function(el){
+      out.push({ el: el, key: el.getAttribute('data-prep-check') });
+    });
+    return out;
+  }
   function paintProgress(){
-    var total = checks.length;
-    var done = checks.filter(function(c){ return c.getAttribute('aria-checked') === 'true'; }).length;
+    var items = checkItems();
+    var total = items.length;
+    var done = items.filter(function(it){ return LS.get(it.key) === '1'; }).length;
     var pct = total ? Math.round(done/total*100) : 0;
     if(pbar){ pbar.style.width = pct + '%'; }
     if(pcount){ pcount.textContent = done + ' / ' + total; }
     var cp = document.getElementById('cntPre');
-    if(cp){ cp.textContent = stageCount('.checks[data-group="pre"] .check'); }
+    if(cp){ cp.textContent = done + ' / ' + total; }
     paintHome();
   }
 
@@ -5664,7 +6001,12 @@
     return yyyy + '.' + mm + '.' + dd + ' ' + hh + ':' + mi;
   }
 
-  function readReviews(medId){
+  var MED_REV_CACHE = 'nihonmate.medRevCache.v1.';
+  var MY_MED_REVIEWS = 'nihonmate.myMedReviews.v1';
+  var medRev = { id:'', state:'idle', list:[] };
+  var medPicked = [];
+
+  function readLocalReviews(medId){
     var out = [];
     var p = REV_PREFIX + medId + '.';
     LS.keys().forEach(function(k){
@@ -5677,9 +6019,39 @@
         var tags = Array.isArray(o.t) ? o.t.filter(function(t){ return REV_TAGS.indexOf(t) !== -1; }) : [];
         var text = typeof o.b === 'string' ? o.b : '';
         if(!tags.length && !text) return;
-        out.push({ id:k.slice(p.length), nick:(o.n || ''), tags:tags, text:text, at:(o.at || 0), mine:true });
+        out.push({ id:k.slice(p.length), nick:(o.n || ''), tags:tags, text:text, at:(o.at || 0), mine:true, local:true });
       } catch(e){}
     });
+    return out;
+  }
+
+  function mapMedReview(r){
+    var tags = Array.isArray(r.tags) ? r.tags.filter(function(t){ return REV_TAGS.indexOf(t) !== -1; }).slice(0, 4) : [];
+    return {
+      id: r.id,
+      tags: tags,
+      text: r.body || '',
+      nick: r.author || '익명',
+      at: Date.parse(r.created_at) || 0,
+      mine: !!r.mine || isMine(MY_MED_REVIEWS, r.id),
+      server: true
+    };
+  }
+
+  function readMedRevCache(medId){
+    var raw = LS.get(MED_REV_CACHE + medId);
+    if(!raw) return [];
+    try {
+      var o = JSON.parse(raw);
+      return o && Array.isArray(o.reviews) ? o.reviews.map(mapMedReview) : [];
+    } catch(e){ return []; }
+  }
+
+  /* 약 후기 = D1 공유 후기(약 키 'med.<id>') + 예전에 이 기기에만 있던 후기 + 예시 */
+  function readReviews(medId){
+    var out = [];
+    if(medRev.id === medId){ out = out.concat(medRev.list); }
+    out = out.concat(readLocalReviews(medId));
     var seeds = REV_SEEDS[medId] || [];
     seeds.forEach(function(s, i){
       out.push({ id:'seed' + i, nick:s.n, tags:s.t.slice(), text:s.b, at:(new Date(s.at)).getTime(), mine:false, seed:true });
@@ -5689,6 +6061,24 @@
   }
 
   function reviewCount(medId){ return readReviews(medId).length; }
+
+  function loadMedReviews(medId){
+    medRev.id = medId;
+    medRev.state = 'loading';
+    medRev.list = readMedRevCache(medId);
+    paintReviews(findMed(medId));
+    if(API_BASE === null) return;
+    apiCall('api/reviews?product=' + encodeURIComponent('med.' + medId)).then(function(res){
+      if(medRev.id !== medId) return;
+      var j = res.body;
+      if(j && j.ok && Array.isArray(j.reviews)){
+        medRev.state = (j.mode === 'cache') ? 'cache' : 'd1';
+        medRev.list = j.reviews.map(mapMedReview);
+        if(j.mode !== 'cache'){ LS.set(MED_REV_CACHE + medId, JSON.stringify({ at: Date.now(), reviews: j.reviews })); }
+        paintReviews(findMed(medId));
+      }
+    }).catch(function(){ /* 마지막 로컬 목록 유지 */ });
+  }
 
   var medList = document.getElementById('medlist');
   var medEmpty = document.getElementById('medEmpty');
@@ -5862,20 +6252,32 @@
         '<div class="d-sec d-reviews">'+
           '<h3>💬 먹어본 후기 <span class="rev-count" id="revCount">0</span></h3>'+
           '<p class="rev-notice">개인 체감 후기예요. 체질·증상에 따라 다를 수 있으니 복용 전 약사·성분을 확인해 주세요.</p>'+
-          '<div class="rev-chips" id="revTags" role="group" aria-label="후기 태그 고르기">'+
-            REV_TAGS.map(function(t){
-              return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
-            }).join('')+
-          '</div>'+
-          '<textarea id="revText" maxlength="200" placeholder="예) 두통엔 30분 만에 들었어요. 다음에도 이걸 살 듯."></textarea>'+
-          '<div class="rev-row solo">'+
-            '<button class="submit-btn" type="button" id="revAdd">후기 남기기</button>'+
-          '</div>'+
-          '<p class="rev-status" id="revStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>'+
-          '<ul class="rev-list" id="revList"></ul>'+
+          '<div id="revWrite">'+ medReviewWriteHTML() +'</div>'+
+          '<ul class="rev-list" id="revList"><li class="rev-empty">후기를 불러오는 중…</li></ul>'+
         '</div>'+
       '</div>'+
       '<button class="d-back-big" type="button" id="dBack2">← 약 목록으로 돌아가기</button>';
+  }
+
+  /* 약 후기 작성 자리 — 비로그인이면 입력 폼 대신 로그인 안내 카드 */
+  function medReviewWriteHTML(){
+    if(!canWritePost()) return writeGateHTML();
+    return '<div class="rev-chips" id="revTags" role="group" aria-label="후기 태그 고르기">'+
+        REV_TAGS.map(function(t){
+          return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
+        }).join('')+
+      '</div>'+
+      '<textarea id="revText" maxlength="200" placeholder="예) 두통엔 30분 만에 들었어요. 다음에도 이걸 살 듯."></textarea>'+
+      '<div class="rev-row solo">'+
+        '<button class="submit-btn" type="button" id="revAdd">후기 남기기</button>'+
+      '</div>'+
+      '<p class="rev-status" id="revStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>';
+  }
+  function refreshMedReviewWrite(){
+    var box = document.getElementById('revWrite');
+    if(!box) return;
+    medPicked = [];
+    box.innerHTML = medReviewWriteHTML();
   }
 
   function bindDetail(m){
@@ -5905,6 +6307,7 @@
         closeDetail(true);
         closeMyPage();
         showTab('p2');
+        histDrop();
         var el = document.getElementById('medNote');
         if(el && el.scrollIntoView){ el.scrollIntoView({ behavior:'smooth', block:'center' }); }
       });
@@ -5912,13 +6315,14 @@
     var b2 = document.getElementById('dBack2');
     if(b2){
       if(detailFrom === 'mypage'){ b2.textContent = '← 마이페이지로 돌아가기'; }
-      b2.addEventListener('click', function(){ closeDetail(); });
+      b2.addEventListener('click', function(){ nmBack(); });
     }
     bindReviews(m);
   }
 
   /* ---------- 약별 먹어본 후기: 그리기 + 추가/삭제 ---------- */
   function paintReviews(m){
+    if(!m) return;
     var listEl = document.getElementById('revList');
     var cntEl = document.getElementById('revCount');
     if(!listEl) return;
@@ -5931,6 +6335,7 @@
     listEl.innerHTML = all.map(function(r){
       var top = '<div class="rev-item-top">'+
         (r.seed ? '<span class="rev-tag seed">예시</span>' : '')+
+        (r.local ? '<span class="rev-tag seed">이 기기에만</span>' : '')+
         r.tags.map(function(t){ return '<span class="rev-tag">'+esc(t)+'</span>'; }).join('')+
         '<span class="rev-date">'+esc(revTime(r.at))+'</span>'+
       '</div>';
@@ -5944,63 +6349,110 @@
     }).join('');
   }
 
-  function bindReviews(m){
-    var tagWrap = document.getElementById('revTags');
+  function submitMedReview(m, addBtn){
     var ta = document.getElementById('revText');
-    var addBtn = document.getElementById('revAdd');
     var st = document.getElementById('revStatus');
-    var listEl = document.getElementById('revList');
-    if(!tagWrap || !ta || !addBtn || !listEl) return;
-
-    var picked = [];
-    tagWrap.querySelectorAll('.rev-chip').forEach(function(c){
-      c.addEventListener('click', function(){
-        var t = c.getAttribute('data-tag');
-        var i = picked.indexOf(t);
-        if(i === -1){ picked.push(t); } else { picked.splice(i, 1); }
-        c.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
-      });
-    });
-
-    function syncCard(){
-      /* 목록 카드의 「💬 후기 N」 배지를 지금 값으로 다시 그려요 (상세 화면 뒤에 있어 보이지 않음) */
-      renderMeds(currentMedFilter);
+    var hp = document.getElementById('revHp');
+    var text = ((ta && ta.value) || '').trim().slice(0, 200);
+    if(!medPicked.length && !text){
+      if(st){ st.textContent = '한 줄 후기나 태그를 하나 골라 주세요.'; st.classList.add('on'); }
+      if(ta) ta.focus();
+      return;
     }
-
-    addBtn.addEventListener('click', function(){
-      var text = ta.value.trim();
-      if(!picked.length && !text){
-        st.textContent = '한 줄 후기나 태그를 하나 골라 주세요.';
-        st.classList.add('on');
-        ta.focus();
-        return;
+    if(st) st.classList.remove('on');
+    var tags = medPicked.slice(0, 4);
+    if(addBtn){ addBtn.disabled = true; addBtn.textContent = '남기는 중…'; }
+    apiCall('api/reviews', {
+      method:'POST',
+      body: JSON.stringify({
+        product:'med.' + m.id, body:text, tags:tags,
+        token:authorToken(), website:(hp && hp.value) || ''
+      })
+    }).then(function(res){
+      if(addBtn){ addBtn.disabled = false; addBtn.textContent = '후기 남기기'; }
+      var j = res.body;
+      if(j && j.ok && j.review){
+        var mine = mapMedReview(j.review);
+        mine.mine = true;
+        addMine(MY_MED_REVIEWS, j.review.id);
+        if(medRev.id === m.id) medRev.list = [mine].concat(medRev.list);
+        refreshMedReviewWrite();
+        paintReviews(m);
+        try { renderMeds(currentMedFilter); } catch(e){}
+        try { if(typeof invalidateTipReviews === 'function'){ invalidateTipReviews(); } } catch(e){}
+        showToast('후기 남겼어요. 고마워요 🙌');
+      } else if(handleLoginRequired(j)){
+        refreshMedReviewWrite();
+      } else {
+        showToast(apiMessage(j, '후기를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
       }
-      st.classList.remove('on');
-      var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      var rec = {
-        n:((auth.user && auth.user.nickname) || '익명 유학생').slice(0, 20),
-        t:picked.slice(0, 4),
-        b:text.slice(0, 200),
-        at:Date.now()
-      };
-      if(!LS.set(REV_PREFIX + m.id + '.' + id, JSON.stringify(rec))){
-        st.textContent = '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.';
-        st.classList.add('on');
-        return;
-      }
-      ta.value = '';
-      picked = [];
-      tagWrap.querySelectorAll('.rev-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
-      paintReviews(m);
-      syncCard();
-      showToast('후기 남겼어요. 고마워요 🙌');
+    }).catch(function(){
+      if(addBtn){ addBtn.disabled = false; addBtn.textContent = '후기 남기기'; }
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
     });
+  }
+
+  function deleteServerMedReview(m, id){
+    openDeleteModal('삭제한 후기는 되돌릴 수 없어요.', function(done){
+      apiCall('api/reviews/' + encodeURIComponent(id), { method:'DELETE', body: JSON.stringify({ token: authorToken() }) })
+        .then(function(res){
+          done();
+          var j = res.body;
+          if(j && j.ok){
+            if(medRev.id === m.id){ medRev.list = medRev.list.filter(function(x){ return x.id !== id; }); }
+            dropMine(MY_MED_REVIEWS, id);
+            paintReviews(m);
+            try { renderMeds(currentMedFilter); } catch(e){}
+            try { if(typeof invalidateTipReviews === 'function'){ invalidateTipReviews(); } } catch(e){}
+            showToast('후기를 지웠어요.');
+          } else {
+            showToast(apiMessage(j, '후기를 지우지 못했어요.'));
+            paintReviews(m);
+          }
+        }).catch(function(){
+          done();
+          showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+        });
+    });
+  }
+
+  function bindReviews(m){
+    var writeBox = document.getElementById('revWrite');
+    var listEl = document.getElementById('revList');
+    if(!listEl) return;
+    medPicked = [];
+
+    if(writeBox){
+      writeBox.addEventListener('click', function(e){
+        var t = e.target;
+        if(!t || !t.closest) return;
+        var chip = t.closest('.rev-chip');
+        if(chip){
+          var tg = chip.getAttribute('data-tag');
+          var i = medPicked.indexOf(tg);
+          if(i === -1){ medPicked.push(tg); } else { medPicked.splice(i, 1); }
+          chip.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+          return;
+        }
+        var addBtn = t.closest('#revAdd');
+        if(addBtn){ submitMedReview(m, addBtn); }
+      });
+    }
 
     listEl.addEventListener('click', function(e){
       var btn = (e.target && e.target.closest) ? e.target.closest('.rev-del') : null;
       if(!btn) return;
       var id = btn.getAttribute('data-del');
       if(!id) return;
+      var all = readReviews(m.id);
+      var item = null;
+      for(var k = 0; k < all.length; k++){ if(all[k].id === id){ item = all[k]; break; } }
+      if(!item) return;
+      if(item.server){
+        deleteServerMedReview(m, id);
+        return;
+      }
+      /* 예전에 이 기기에만 저장한 후기 */
       if(btn.getAttribute('data-armed') !== '1'){
         btn.setAttribute('data-armed', '1');
         btn.classList.add('confirm');
@@ -6015,11 +6467,12 @@
       }
       LS.remove(REV_PREFIX + m.id + '.' + id);
       paintReviews(m);
-      syncCard();
+      try { renderMeds(currentMedFilter); } catch(e){}
       showToast('후기를 지웠어요.');
     });
 
     paintReviews(m);
+    loadMedReviews(m.id);
   }
 
   function openDetail(id, from){
@@ -6032,6 +6485,7 @@
     detailBody.innerHTML = buildDetail(m);
     if(detailBarName){ detailBarName.textContent = m.name; }
     document.body.classList.add('detail-open');
+    histPush();
     window.scrollTo(0, 0);
     bindDetail(m);
   }
@@ -6047,7 +6501,7 @@
     if(!skipRestore){ window.scrollTo(0, lastScroll); }
   }
 
-  if(detailBack){ detailBack.addEventListener('click', function(){ closeDetail(); }); }
+  if(detailBack){ detailBack.addEventListener('click', function(){ nmBack(); }); }
   if(medList){
     function onCardActivate(e){
       var card = (e.target && e.target.closest) ? e.target.closest('.med') : null;
@@ -6170,9 +6624,9 @@
   function openCareDetail(mk, from){
     var it = findCareProd(mk);
     if(!it || !careDetail || !careBody) return;
-    careFrom = (from === 'mypage') ? 'mypage' : 'list';
+    careFrom = (from === 'mypage') ? 'mypage' : (from === 'tips' ? 'tips' : 'list');
     if(careFrom === 'mypage'){ document.body.classList.remove('mypage-open'); }
-    if(careBack){ careBack.textContent = careFrom === 'mypage' ? '← 마이페이지로' : '← 세제 구별표'; }
+    if(careBack){ careBack.textContent = careFrom === 'mypage' ? '← 마이페이지로' : (careFrom === 'tips' ? '← 꿀팁으로' : '← 세제 구별표'); }
     if(!document.body.classList.contains('care-open')){
       careScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
     }
@@ -6180,6 +6634,7 @@
     if(careBarName){ careBarName.textContent = it.p.name; }
     document.body.classList.remove('detail-open');
     document.body.classList.add('care-open');
+    histPush();
     window.scrollTo(0, 0);
     var sb = careBody.querySelector('.mark[data-mk]');
     if(sb){
@@ -6197,19 +6652,27 @@
       openMyPage(true);
       return;
     }
+    if(careFrom === 'tips'){
+      careFrom = 'list';
+      if(careBack){ careBack.textContent = '← 세제 구별표'; }
+      showTab('p4', true);
+      try { if(typeof renderTipReviews === 'function'){ renderTipReviews(); } } catch(e){}
+      if(!skipRestore){ window.scrollTo(0, careScroll); }
+      return;
+    }
     showTab('p3', true);
     showSub('care');
     if(!skipRestore){ window.scrollTo(0, careScroll); }
   }
 
-  if(careBack){ careBack.addEventListener('click', function(){ closeCareDetail(); }); }
+  if(careBack){ careBack.addEventListener('click', function(){ nmBack(); }); }
   if(careBody){
     careBody.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
       var st = t.closest('[data-mk]');
       if(st){ toggleCareStar(st.getAttribute('data-mk')); return; }
-      if(t.closest('#cBack2')){ closeCareDetail(); }
+      if(t.closest('#cBack2')){ nmBack(); }
     });
   }
 
@@ -7920,6 +8383,7 @@
         '<button class="like" type="button" data-like="'+id+'" aria-pressed="'+(lk.liked?'true':'false')+'">👍 도움돼요 <b>'+lk.n+'</b></button>'+
         '<button class="rp-toggle" type="button" data-thread="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span aria-hidden="true">💬</span> 답글 <b>'+rp.length+'</b></button>'+
         mineBtns+
+        '<button class="report-btn" type="button" data-report="'+id+'" aria-label="이 글 신고">신고</button>'+
       '</div>'+
       '<div class="thread" id="thread-'+id+'"'+(open?'':' hidden')+'>'+
         replyListHTML(rp, p.id)+
@@ -8008,11 +8472,138 @@
       c.setAttribute('aria-pressed','true');
       communityFilter = c.dataset.c;
       renderPosts();
+      renderTipReviews();
     });
   });
 
+  /* ---------- 꿀팁 탭 — 세제·약 후기 카드 (D1 product_reviews 연동) ----------
+     전체 보기에는 섞지 않고, 세제(care)·약(med) 필터에서만 제품 사진 + 이름 옆에 후기를 보여줘요. */
+  var ALL_REV_CACHE = 'nihonmate.allRevCache.v1';
+  var allRev = { state:'idle', list:[] };
+  var tipRevCardsEl = document.getElementById('tipRevCards');
+
+  function cachedAllReviews(){
+    var raw = LS.get(ALL_REV_CACHE);
+    if(!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      return o && Array.isArray(o.reviews) ? o.reviews : null;
+    } catch(e){ return null; }
+  }
+  function loadAllReviews(){
+    if(allRev.state === 'loading') return;
+    if(API_BASE === null) return;
+    allRev.state = 'loading';
+    apiCall('api/reviews')
+      .then(function(res){
+        var j = res.body;
+        if(j && j.ok && Array.isArray(j.reviews)){
+          allRev.state = 'd1';
+          allRev.list = j.reviews;
+          LS.set(ALL_REV_CACHE, JSON.stringify({ at: Date.now(), reviews: j.reviews }));
+        } else {
+          allRev.state = 'error';
+        }
+        if(navTab === 'p4'){ renderTipReviews(); }
+      })
+      .catch(function(){
+        allRev.state = 'error';
+        if(navTab === 'p4'){ renderTipReviews(); }
+      });
+  }
+  function invalidateTipReviews(){
+    allRev.state = 'idle';
+    if(navTab === 'p4'){ renderTipReviews(); }
+  }
+
+  function renderTipReviews(){
+    var box = tipRevCardsEl;
+    if(!box) return;
+    /* 전체 보기에는 세제·약 후기를 섞지 않아요 */
+    if(communityFilter !== 'care' && communityFilter !== 'med'){
+      box.setAttribute('hidden','');
+      box.innerHTML = '';
+      return;
+    }
+    var isMed = communityFilter === 'med';
+    if(allRev.state === 'idle'){
+      var c = cachedAllReviews();
+      if(c && c.length){ allRev.list = c; allRev.state = 'cache'; }
+      loadAllReviews();
+    }
+    var revs = (allRev.list || []).filter(function(r){
+      if(!r || !r.product) return false;
+      if(isMed) return r.product.indexOf('med.') === 0;
+      return /^(wash|soft|oxygen|dish|bath|toilet|clean)\./.test(r.product);
+    });
+    /* 제품별로 묶기 (최신 후기가 위로 온 순서 유지) */
+    var order = [], groups = {};
+    revs.forEach(function(r){
+      if(!groups[r.product]){ groups[r.product] = []; order.push(r.product); }
+      groups[r.product].push(r);
+    });
+    var cards = '';
+    order.forEach(function(key){
+      var meta = null;
+      if(isMed){
+        var mm = findMed(key.slice(4));
+        if(mm) meta = { img:mm.img, name:mm.name, ko:mm.ko };
+      } else {
+        var fc = findCareProd(key);
+        if(fc) meta = { img:fc.p.img, name:fc.p.name, ko:fc.p.ko };
+      }
+      if(!meta) return;
+      var list = groups[key];
+      cards += '<div class="rv-card" role="button" tabindex="0" data-rv-open="' + esc(key) + '" aria-label="' + esc(meta.name) + ' 상세 보기">' +
+        '<div class="rv-photo"><img src="' + esc(meta.img) + '" alt="' + esc(meta.name) + ' 제품 사진" loading="lazy"></div>' +
+        '<div class="rv-main">' +
+          '<div class="rv-head"><span class="rv-nm">' + esc(meta.name) + '</span><span class="rv-ko">' + esc(meta.ko) + '</span><span class="rv-go">자세히 ›</span></div>' +
+          '<div class="rv-revs">' +
+            list.slice(0, 3).map(function(r){
+              return '<div class="rv-rev"><div class="rv-tags">' +
+                (r.tags || []).map(function(t){ return '<span class="rv-tag">' + esc(t) + '</span>'; }).join('') +
+                '<span class="rv-date">' + esc(relTime(Date.parse(r.created_at) || 0)) + '</span></div>' +
+                (r.body ? '<p class="rv-body">' + esc(r.body) + '</p>' : '') +
+                '<p class="rv-nick">' + esc(r.author || '익명') + '</p></div>';
+            }).join('') +
+            (list.length > 3 ? '<p class="rv-nick">외 ' + (list.length - 3) + '개 후기 · 눌러서 더 보기</p>' : '') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    var html = '<h3 class="rev-cards-h">' + (isMed ? '💊 약 먹어본 후기' : '🧴 세제·생활용품 사용 후기') + '<span>' + revs.length + '</span></h3>';
+    if(!cards){
+      html += '<div class="rv-empty">' + (isMed
+        ? '아직 약 후기가 없어요. 약 상세 페이지 맨 밑에서 첫 후기를 남겨보세요.'
+        : '아직 세제 후기가 없어요. 세제 상세 페이지 맨 밑에서 첫 후기를 남겨보세요.') + '</div>';
+    } else {
+      html += cards;
+    }
+    box.innerHTML = html;
+    box.removeAttribute('hidden');
+  }
+
+  if(tipRevCardsEl){
+    tipRevCardsEl.addEventListener('click', function(e){
+      var card = (e.target && e.target.closest) ? e.target.closest('[data-rv-open]') : null;
+      if(!card) return;
+      var key = card.getAttribute('data-rv-open') || '';
+      if(key.indexOf('med.') === 0){ openDetail(key.slice(4), 'list'); }
+      else { openCareDetail(key, 'tips'); }
+    });
+    tipRevCardsEl.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var card = (e.target && e.target.closest) ? e.target.closest('[data-rv-open]') : null;
+      if(!card) return;
+      e.preventDefault();
+      card.click();
+    });
+  }
+
   /* ---------- 글 카드: 도움돼요 · 답글 · 수정 · 삭제 ---------- */
   postList.addEventListener('click', function(e){
+    var repBtn = up(e.target, '.report-btn');
+    if(repBtn){ openReportModal(repBtn.getAttribute('data-report')); return; }
     var likeBtn = up(e.target, '.like');
     if(likeBtn){ onLike(likeBtn); return; }
     var rpBtn = up(e.target, '.rp-toggle');
@@ -8056,6 +8647,7 @@
     delJob = job;
     delModal.removeAttribute('hidden');
     document.body.classList.add('dm-open');
+    histPush();
     try { delCancelBtn.focus(); } catch(e){}
   }
 
@@ -8069,7 +8661,7 @@
     });
   }
 
-  function closeDeleteModal(){
+  function doCloseDeleteModal(){
     if(!delModal) return;
     delModal.setAttribute('hidden','');
     document.body.classList.remove('dm-open');
@@ -8077,19 +8669,25 @@
     delOkBtn.textContent = '삭제';
     delJob = null;
   }
+  /* 앱이 직접 닫을 때(삭제 완료 등): 모달 히스토리 칸도 같이 치워요 */
+  function closeDeleteModal(){
+    doCloseDeleteModal();
+    histDrop();
+  }
+  function dmCancel(){
+    if(delOkBtn && delOkBtn.disabled) return;   /* 지우는 중에는 닫지 않아요 */
+    if(HIST_DEPTH > 0){ nmBack(); } else { doCloseDeleteModal(); }
+  }
 
   if(delModal){
-    delCancelBtn.addEventListener('click', function(){
-      if(delOkBtn.disabled) return;   /* 지우는 중에는 닫지 않아요 */
-      closeDeleteModal();
-    });
+    delCancelBtn.addEventListener('click', function(){ dmCancel(); });
     delModal.addEventListener('click', function(e){
       /* 바깥(어두운 배경)을 누르면 취소 */
-      if(e.target === delModal && !delOkBtn.disabled) closeDeleteModal();
+      if(e.target === delModal) dmCancel();
     });
     document.addEventListener('keydown', function(e){
       if(!deleteModalOpen() || delOkBtn.disabled) return;
-      if(e.key === 'Escape' || e.keyCode === 27) closeDeleteModal();
+      if(e.key === 'Escape' || e.keyCode === 27) dmCancel();
     });
     delOkBtn.addEventListener('click', function(){
       if(delOkBtn.disabled || !delJob) return;
@@ -8097,6 +8695,106 @@
       delOkBtn.disabled = true;
       delOkBtn.textContent = delBusyLabel;
       job(function(){ closeDeleteModal(); });
+    });
+  }
+
+  /* ---------- 꿀팁 신고 모달 ---------- */
+  var reportModal = document.getElementById('reportModal');
+  var rmDetail = document.getElementById('rmDetail');
+  var rmErr = document.getElementById('rmErr');
+  var rmSend = document.getElementById('rmSend');
+  var rmReq = document.getElementById('rmReq');
+  var rmHp = document.getElementById('rmHp');
+  var rmTipId = '';
+  var rmReason = '';
+  var rmBusy = false;
+
+  function rmIsOpen(){ return !!(reportModal && !reportModal.hasAttribute('hidden')); }
+  function rmPaintReasons(){
+    if(!reportModal) return;
+    Array.prototype.forEach.call(reportModal.querySelectorAll('.rm-opt'), function(b){
+      b.setAttribute('aria-checked', b.getAttribute('data-rm-reason') === rmReason ? 'true' : 'false');
+    });
+    if(rmReq) rmReq.textContent = rmReason === 'other' ? '(필수)' : '(선택)';
+  }
+  function rmShowErr(msg){
+    if(!rmErr) return;
+    rmErr.textContent = msg || '';
+    if(msg){ rmErr.removeAttribute('hidden'); } else { rmErr.setAttribute('hidden',''); }
+  }
+  function openReportModal(tipId){
+    if(!reportModal || !tipId) return;
+    rmTipId = tipId;
+    rmReason = '';
+    rmBusy = false;
+    if(rmDetail) rmDetail.value = '';
+    if(rmHp) rmHp.value = '';
+    if(rmSend){ rmSend.disabled = false; rmSend.textContent = '신고하기'; }
+    rmShowErr('');
+    rmPaintReasons();
+    reportModal.removeAttribute('hidden');
+    document.body.classList.add('rm-open');
+    histPush();
+    try { var first = reportModal.querySelector('.rm-opt'); if(first) first.focus(); } catch(e){}
+  }
+  function rmCloseNow(){
+    if(!reportModal) return;
+    reportModal.setAttribute('hidden','');
+    document.body.classList.remove('rm-open');
+    rmTipId = '';
+    rmReason = '';
+    rmBusy = false;
+  }
+  function rmCancel(){
+    if(rmBusy) return;
+    if(HIST_DEPTH > 0){ nmBack(); } else { rmCloseNow(); }
+  }
+  function rmSendReport(){
+    if(!reportModal || rmBusy) return;
+    if(!rmTipId){ rmCancel(); return; }
+    var detail = ((rmDetail && rmDetail.value) || '').trim().slice(0, 300);
+    if(!rmReason){ rmShowErr('어떤 이유로 신고하는지 하나 골라주세요.'); return; }
+    if(rmReason === 'other' && !detail){ rmShowErr('어떤 점이 문제인지 적어주세요.'); if(rmDetail) rmDetail.focus(); return; }
+    rmShowErr('');
+    rmBusy = true;
+    if(rmSend){ rmSend.disabled = true; rmSend.textContent = '보내는 중…'; }
+    apiCall('api/tips/' + encodeURIComponent(rmTipId) + '/report', {
+      method:'POST',
+      body: JSON.stringify({ reason: rmReason, detail: detail, token: authorToken(), website: (rmHp && rmHp.value) || '' })
+    }).then(function(res){
+      rmBusy = false;
+      var j = res.body;
+      if(j && j.ok){
+        rmCloseNow();
+        histDrop();
+        showToast('신고가 접수됐어요. 확인 후 조치할게요.');
+      } else if(j && j.error === 'duplicate_report'){
+        rmCloseNow();
+        histDrop();
+        showToast(apiMessage(j, '이미 신고한 글이에요.'));
+      } else {
+        if(rmSend){ rmSend.disabled = false; rmSend.textContent = '신고하기'; }
+        rmShowErr(apiMessage(j, '신고를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+      }
+    }).catch(function(){
+      rmBusy = false;
+      if(rmSend){ rmSend.disabled = false; rmSend.textContent = '신고하기'; }
+      rmShowErr('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+  if(reportModal){
+    reportModal.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t === reportModal){ rmCancel(); return; }
+      if(t.closest('#rmClose') || t.closest('#rmCancel')){ rmCancel(); return; }
+      var opt = t.closest('.rm-opt');
+      if(opt){ rmReason = opt.getAttribute('data-rm-reason') || ''; rmPaintReasons(); rmShowErr(''); return; }
+      if(t.closest('#rmSend')){ rmSendReport(); return; }
+    });
+    document.addEventListener('keydown', function(e){
+      if(!rmIsOpen() || rmBusy) return;
+      if(e.key === 'Escape' || e.keyCode === 27){ rmCancel(); }
     });
   }
 
@@ -8517,7 +9215,7 @@
   function closeCompose(){
     composer.setAttribute('hidden','');
     if(composeGate){ composeGate.setAttribute('hidden',''); composeGate.innerHTML = ''; }
-    composeToggle.textContent = '＋ 글 남기기';
+    composeToggle.textContent = '＋ 꿀팁 쓰기';
   }
   function openCompose(){
     if(canWritePost()){
@@ -8537,7 +9235,7 @@
   /* 로그인 상태가 바뀌었을 때 열려 있는 글쓰기 자리를 맞춰요 */
   function syncComposeGate(){
     if(!composer || !composeGate) return;
-    if(!composeOpen()){ composeToggle.textContent = '＋ 글 남기기'; return; }
+    if(!composeOpen()){ composeToggle.textContent = '＋ 꿀팁 쓰기'; return; }
     if(canWritePost()){
       if(!composer.hasAttribute('hidden')) return;
       composeGate.setAttribute('hidden','');
@@ -8583,7 +9281,7 @@
       x.setAttribute('aria-pressed', x.dataset.tag === 'good' ? 'true' : 'false');
     });
     composer.setAttribute('hidden','');
-    composeToggle.textContent = '＋ 글 남기기';
+    composeToggle.textContent = '＋ 꿀팁 쓰기';
     if(communityFilter !== 'all' && communityFilter !== rec.c){
       communityFilter = 'all';
       cchips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.c === 'all' ? 'true' : 'false'); });
@@ -8662,6 +9360,572 @@
 
     if(saveLocal(rec)) showToast('올렸어요! 고마워요 🙌');
   });
+
+  /* ---------- 질문하기 (Q&A) — 네이버 지식인처럼 질문 + 공개/비공개 답변 ---------- */
+  var Q_CACHE = 'nihonmate.qnaCache.v1';
+  var qna = { state:'idle', list:[] };
+  var qnaFilter = 'all';
+  var qOpen = {};
+  var qAnsPriv = {};
+  var editQId = '';
+  var editA = null;   /* { qid, aid } */
+
+  var qComposer = document.getElementById('qComposer');
+  var qComposeToggle = document.getElementById('qComposeToggle');
+  var qComposeGate = document.getElementById('qComposeGate');
+  var qComposeCancel = document.getElementById('qComposeCancel');
+  var qCatEl = document.getElementById('qCat');
+  var qTitleEl = document.getElementById('qTitle');
+  var qBodyEl = document.getElementById('qBody');
+  var qStatusEl = document.getElementById('qStatus');
+  var qListEl = document.getElementById('qList');
+  var qNoteEl = document.getElementById('qNote');
+  var qChips = Array.prototype.slice.call(document.querySelectorAll('#pQna .chip'));
+
+  function setQNote(text){
+    if(!qNoteEl) return;
+    if(text && API_BASE !== null){ qNoteEl.textContent = text; qNoteEl.removeAttribute('hidden'); }
+    else { qNoteEl.textContent = ''; qNoteEl.setAttribute('hidden',''); }
+  }
+  function cachedQuestions(){
+    var raw = LS.get(Q_CACHE);
+    if(!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      return o && Array.isArray(o.questions) ? o.questions : null;
+    } catch(e){ return null; }
+  }
+  function qFind(id){
+    for(var i = 0; i < qna.list.length; i++){ if(qna.list[i].id === id) return qna.list[i]; }
+    return null;
+  }
+  function qFindAnswer(q, aid){
+    var arr = (q && q.answers) || [];
+    for(var i = 0; i < arr.length; i++){ if(arr[i].id === aid) return arr[i]; }
+    return null;
+  }
+
+  function loadQuestions(){
+    if(API_BASE === null) return;
+    if(!qna.list.length){
+      var c = cachedQuestions();
+      if(c){ qna.list = c; renderQuestions(); }
+    }
+    apiCall('api/questions')
+      .then(function(res){
+        var j = res.body;
+        if(j && j.ok && Array.isArray(j.questions)){
+          qna.state = 'd1';
+          qna.list = j.questions;
+          LS.set(Q_CACHE, JSON.stringify({ at: Date.now(), questions: j.questions }));
+          setQNote('');
+        } else if(j && j.error === 'db_not_bound'){
+          qna.state = 'unbound';
+          setQNote('공유 서버를 아직 연결하지 않았어요 — 질문을 불러오지 못했어요.');
+        } else {
+          qna.state = 'error';
+          setQNote(qna.list.length
+            ? '질문을 새로 고지 못했어요 — 마지막으로 받은 목록을 보여줘요.'
+            : '질문을 불러오지 못했어요 — 잠시 뒤 다시 시도해 주세요.');
+        }
+        renderQuestions();
+      })
+      .catch(function(){
+        qna.state = 'error';
+        setQNote(qna.list.length
+          ? '연결이 안 돼요 — 마지막으로 받은 목록을 보여줘요.'
+          : '오프라인이에요 — 질문을 불러오지 못했어요.');
+        renderQuestions();
+      });
+  }
+
+  function qEditFormHTML(q){
+    var catOpts = Object.keys(CATS).map(function(k){
+      return '<option value="'+k+'"'+(q.cat===k?' selected':'')+'>'+esc(CATS[k].label)+'</option>';
+    }).join('');
+    return '<form class="edit-form" data-qedit-form="'+esc(q.id)+'">' +
+      '<div class="edit-row"><select class="edit-select" data-q-edit-cat aria-label="카테고리">'+catOpts+'</select></div>' +
+      '<input class="edit-input" type="text" maxlength="80" data-q-edit-title aria-label="질문 제목" placeholder="질문 제목" value="'+esc(q.title)+'">' +
+      '<textarea class="edit-textarea" maxlength="1000" data-q-edit-body aria-label="질문 내용" placeholder="질문 내용">'+esc(q.body)+'</textarea>' +
+      '<div class="edit-actions">' +
+        '<button class="edit-cancel" type="button" data-qedit-cancel="1">취소</button>' +
+        '<button class="edit-save" type="submit">저장</button>' +
+      '</div>' +
+    '</form>';
+  }
+
+  function ansEditFormHTML(a){
+    return '<form class="edit-form" data-aedit-form="'+esc(a.id)+'" data-qid="'+esc(a.question_id)+'">' +
+      '<textarea class="edit-textarea" maxlength="1000" data-a-edit-body aria-label="답변 내용">'+esc(a.body)+'</textarea>' +
+      '<div class="edit-row" role="group" aria-label="답변 공개 범위">' +
+        '<button class="edit-tag" type="button" data-a-edit-priv="0" aria-pressed="'+(a.private?'false':'true')+'">🌐 공개</button>' +
+        '<button class="edit-tag" type="button" data-a-edit-priv="1" aria-pressed="'+(a.private?'true':'false')+'">🔒 비공개</button>' +
+      '</div>' +
+      '<div class="edit-actions">' +
+        '<button class="edit-cancel" type="button" data-aedit-cancel="1">취소</button>' +
+        '<button class="edit-save" type="submit">저장</button>' +
+      '</div>' +
+    '</form>';
+  }
+
+  function qAnsFormHTML(q){
+    var qid = esc(q.id);
+    var priv = !!qAnsPriv[q.id];
+    return '<form class="ans-form" data-aform="'+qid+'">' +
+      '<textarea maxlength="1000" data-a-body aria-label="답변 내용" placeholder="선배로서 도움이 될 답변을 남겨주세요."></textarea>' +
+      '<div class="ans-seg" role="group" aria-label="답변 공개 범위">' +
+        '<button type="button" data-a-priv="0" aria-pressed="'+(priv?'false':'true')+'">🌐 공개 답변</button>' +
+        '<button type="button" data-a-priv="1" aria-pressed="'+(priv?'true':'false')+'">🔒 비공개 답변</button>' +
+      '</div>' +
+      '<p class="ans-seg-hint">'+(priv ? '비공개: 질문 작성자와 나만 볼 수 있어요.' : '공개: 사이트를 보는 누구나 볼 수 있어요.')+'</p>' +
+      '<div class="ans-submit-row"><button class="submit-btn" type="submit">답변 올리기</button></div>' +
+      '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">' +
+    '</form>';
+  }
+
+  function ansItemHTML(q, a){
+    var aid = esc(a.id), qid = esc(q.id);
+    var editing = !!(editA && editA.qid === q.id && editA.aid === a.id);
+    var pill = a.private ? '<span class="ans-pill priv">🔒 비공개</span>' : '<span class="ans-pill pub">🌐 공개</span>';
+    var body;
+    if(a.hidden){
+      body = '<p class="ans-hidden">비공개 답변이에요. 질문 작성자와 답변 작성자만 볼 수 있어요.</p>';
+    } else if(editing){
+      body = ansEditFormHTML(a);
+    } else {
+      body = a.body ? '<p class="ans-body">'+esc(a.body)+'</p>' : '';
+    }
+    var acts = '';
+    if(!a.hidden && !editing){
+      var btns = [];
+      if(a.canToggle){
+        btns.push('<button class="ans-btn" type="button" data-a-toggle="'+aid+'" data-qid="'+qid+'">'+(a.private ? '🌐 공개로 바꾸기' : '🔒 비공개로 바꾸기')+'</button>');
+      }
+      if(a.mine){
+        btns.push('<button class="ans-btn" type="button" data-a-edit="'+aid+'" data-qid="'+qid+'">수정</button>');
+        btns.push('<button class="ans-btn mut" type="button" data-a-del="'+aid+'" data-qid="'+qid+'">삭제</button>');
+      }
+      if(btns.length) acts = '<div class="ans-acts">'+btns.join('')+'</div>';
+    }
+    return '<li class="ans-item'+(a.private?' is-private':'')+'" data-aid="'+aid+'">' +
+      '<div class="ans-top"><b>'+esc(a.author || '익명')+'</b>'+pill+'<span class="ans-date">'+esc(relTime(Date.parse(a.created_at)||0))+'</span></div>' +
+      body + acts +
+    '</li>';
+  }
+
+  function qThreadHTML(q){
+    var ans = q.answers || [];
+    var listHtml = ans.length
+      ? '<ul class="ans-list">'+ans.map(function(a){ return ansItemHTML(q, a); }).join('')+'</ul>'
+      : '<p class="ans-empty">아직 답변이 없어요. 첫 답변을 남겨보세요.</p>';
+    var writer = canWritePost() ? qAnsFormHTML(q) : writeGateHTML();
+    return listHtml + writer;
+  }
+
+  function qCardHTML(q){
+    var c = CATS[q.cat] || CATS.life;
+    var open = !!qOpen[q.id];
+    var editing = editQId === q.id;
+    var ans = q.answers || [];
+    var id = esc(q.id);
+    var mineBtns = (q.mine && !editing)
+      ? '<button class="edit" type="button" data-qedit="'+id+'">수정</button>'+
+        '<button class="del" type="button" data-qdel="'+id+'">삭제</button>'
+      : '';
+    var head = editing
+      ? qEditFormHTML(q)
+      : '<h3 class="post-title">'+esc(q.title)+'</h3><p class="q-body">'+esc(q.body)+'</p>';
+    return '<article class="post q-card" data-qid="'+id+'">' +
+      '<div class="post-top">' +
+        '<span class="pill '+c.cls+'">'+c.label+'</span>' +
+        '<span class="pill q-tag">질문</span>' +
+        '<span class="post-date">'+esc(dateLabel({ at: Date.parse(q.created_at) || 0 }))+'</span>' +
+      '</div>' +
+      head +
+      '<div class="q-foot">' +
+        '<span class="q-nick">'+esc(q.author || '익명')+'</span>' +
+        '<button class="q-toggle" type="button" data-qopen="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span aria-hidden="true">💬</span> 답변 <b>'+ans.length+'</b></button>' +
+        mineBtns +
+      '</div>' +
+      '<div class="q-ans-wrap" id="qans-'+id+'"'+(open?'':' hidden')+'>' + qThreadHTML(q) + '</div>' +
+    '</article>';
+  }
+
+  function renderQuestions(){
+    if(!qListEl) return;
+    var list = qna.list.filter(function(q){ return qnaFilter === 'all' || q.cat === qnaFilter; });
+    if(!list.length){
+      qListEl.innerHTML = '<div class="empty">' + (qnaFilter === 'all' ? '아직 질문이 없어요. 첫 질문을 남겨보세요!' : '이 분류에는 아직 질문이 없어요.') + '</div>';
+      return;
+    }
+    qListEl.innerHTML = list.map(qCardHTML).join('');
+  }
+
+  function qFocus(sel){
+    try {
+      var el = qListEl ? qListEl.querySelector(sel) : null;
+      if(el){ el.focus(); }
+    } catch(e){}
+  }
+
+  function onQDelete(qid){
+    var q = qFind(qid);
+    if(!q) return;
+    openDeleteModal('삭제한 질문과 답변은 되돌릴 수 없어요.', function(done){
+      apiCall('api/questions/' + encodeURIComponent(qid), { method:'DELETE', body: JSON.stringify({ token: authorToken() }) })
+        .then(function(res){
+          done();
+          var j = res.body;
+          if(j && j.ok){
+            qna.list = qna.list.filter(function(x){ return x.id !== qid; });
+            delete qOpen[qid];
+            renderQuestions();
+            showToast('질문을 지웠어요');
+          } else {
+            showToast(apiMessage(j, '질문을 지우지 못했어요.'));
+            renderQuestions();
+          }
+        }).catch(function(){
+          done();
+          showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+          renderQuestions();
+        });
+    });
+  }
+
+  function onAnswerDelete(qid, aid){
+    openDeleteModal('삭제한 답변은 되돌릴 수 없어요.', function(done){
+      apiCall('api/questions/' + encodeURIComponent(qid) + '/answers/' + encodeURIComponent(aid), { method:'DELETE', body: JSON.stringify({ token: authorToken() }) })
+        .then(function(res){
+          done();
+          var j = res.body;
+          var q = qFind(qid);
+          if(j && j.ok){
+            if(q){ q.answers = (q.answers || []).filter(function(a){ return a.id !== aid; }); }
+            qOpen[qid] = true;
+            renderQuestions();
+            showToast('답변을 지웠어요');
+          } else {
+            showToast(apiMessage(j, '답변을 지우지 못했어요.'));
+            renderQuestions();
+          }
+        }).catch(function(){
+          done();
+          showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+          renderQuestions();
+        });
+    });
+  }
+
+  function onAnswerToggle(qid, aid){
+    var q = qFind(qid), a = qFindAnswer(q, aid);
+    if(!q || !a) return;
+    var next = !a.private;
+    apiCall('api/questions/' + encodeURIComponent(qid) + '/answers/' + encodeURIComponent(aid), {
+      method:'PATCH',
+      body: JSON.stringify({ private: next })
+    }).then(function(res){
+      var j = res.body;
+      if(j && j.ok && j.answer){
+        for(var i = 0; i < q.answers.length; i++){
+          if(q.answers[i].id === aid){ q.answers[i] = j.answer; break; }
+        }
+        qOpen[qid] = true;
+        renderQuestions();
+        showToast(next ? '답변을 비공개로 바꿨어요' : '답변을 공개로 바꿨어요');
+      } else if(handleLoginRequired(j)){
+        renderQuestions();
+      } else {
+        showToast(apiMessage(j, '공개 범위를 바꾸지 못했어요.'));
+        renderQuestions();
+      }
+    }).catch(function(){
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  if(qListEl){
+    qListEl.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var qopen = t.closest('[data-qopen]');
+      if(qopen){
+        var qid0 = qopen.getAttribute('data-qopen');
+        qOpen[qid0] = !qOpen[qid0];
+        renderQuestions();
+        return;
+      }
+      var qedit = t.closest('[data-qedit]');
+      if(qedit){ editQId = qedit.getAttribute('data-qedit'); editA = null; qOpen[editQId] = true; renderQuestions(); qFocus('.post-edit-form .edit-input, [data-qedit-form] [data-q-edit-title]'); return; }
+      if(t.closest('[data-qedit-cancel]')){ editQId = ''; renderQuestions(); return; }
+      var qdel = t.closest('[data-qdel]');
+      if(qdel){ onQDelete(qdel.getAttribute('data-qdel')); return; }
+      var atogg = t.closest('[data-a-toggle]');
+      if(atogg){ onAnswerToggle(atogg.getAttribute('data-qid'), atogg.getAttribute('data-a-toggle')); return; }
+      var aedit = t.closest('[data-a-edit]');
+      if(aedit){
+        editA = { qid: aedit.getAttribute('data-qid'), aid: aedit.getAttribute('data-a-edit') };
+        editQId = '';
+        qOpen[editA.qid] = true;
+        renderQuestions();
+        qFocus('[data-aedit-form] [data-a-edit-body]');
+        return;
+      }
+      if(t.closest('[data-aedit-cancel]')){ editA = null; renderQuestions(); return; }
+      var adel = t.closest('[data-a-del]');
+      if(adel){ onAnswerDelete(adel.getAttribute('data-qid'), adel.getAttribute('data-a-del')); return; }
+      var apriv = t.closest('[data-a-priv]');
+      if(apriv){
+        var form = apriv.closest('.ans-form');
+        if(!form) return;
+        var fqid = form.getAttribute('data-aform');
+        qAnsPriv[fqid] = apriv.getAttribute('data-a-priv') === '1';
+        form.querySelectorAll('[data-a-priv]').forEach(function(x){
+          x.setAttribute('aria-pressed', x === apriv ? 'true' : 'false');
+        });
+        var hint = form.querySelector('.ans-seg-hint');
+        if(hint) hint.textContent = qAnsPriv[fqid] ? '비공개: 질문 작성자와 나만 볼 수 있어요.' : '공개: 사이트를 보는 누구나 볼 수 있어요.';
+        return;
+      }
+      var aeTag = t.closest('[data-a-edit-priv]');
+      if(aeTag){
+        var seg = aeTag.parentNode;
+        if(seg){ seg.querySelectorAll('[data-a-edit-priv]').forEach(function(x){ x.setAttribute('aria-pressed', x === aeTag ? 'true' : 'false'); }); }
+        return;
+      }
+    });
+
+    qListEl.addEventListener('submit', function(e){
+      var form = e.target;
+      if(!form || !form.closest) return;
+      /* 질문 수정 */
+      if(form.getAttribute('data-qedit-form')){
+        e.preventDefault();
+        saveQuestionEdit(form);
+        return;
+      }
+      /* 답변 수정 */
+      if(form.getAttribute('data-aedit-form')){
+        e.preventDefault();
+        saveAnswerEdit(form);
+        return;
+      }
+      /* 새 답변 */
+      if(form.getAttribute('data-aform')){
+        e.preventDefault();
+        sendAnswer(form);
+      }
+    });
+  }
+
+  function saveQuestionEdit(form){
+    if(form.getAttribute('data-saving') === '1') return;
+    var qid = form.getAttribute('data-qedit-form');
+    var titleEl = form.querySelector('[data-q-edit-title]');
+    var bodyEl = form.querySelector('[data-q-edit-body]');
+    var catEl = form.querySelector('[data-q-edit-cat]');
+    var title = ((titleEl && titleEl.value) || '').trim().slice(0, 80);
+    var body = ((bodyEl && bodyEl.value) || '').trim().slice(0, 1000);
+    if(!title){ showToast('질문 제목을 적어주세요.'); if(titleEl) titleEl.focus(); return; }
+    if(!body){ showToast('질문 내용을 적어주세요.'); if(bodyEl) bodyEl.focus(); return; }
+    var cat = (catEl && catEl.value) || 'life';
+    editFormBusy(form, true);
+    apiCall('api/questions/' + encodeURIComponent(qid), {
+      method:'PATCH',
+      body: JSON.stringify({ title:title, body:body, cat:cat })
+    }).then(function(res){
+      var j = res.body;
+      if(j && j.ok && j.question){
+        var q = qFind(qid);
+        if(q){ q.title = j.question.title; q.body = j.question.body; q.cat = j.question.cat; }
+        editQId = '';
+        renderQuestions();
+        showToast('질문을 수정했어요');
+      } else if(handleLoginRequired(j)){
+        editQId = ''; renderQuestions();
+      } else {
+        editFormBusy(form, false);
+        showToast(apiMessage(j, '질문을 수정하지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+      }
+    }).catch(function(){
+      editFormBusy(form, false);
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function saveAnswerEdit(form){
+    if(form.getAttribute('data-saving') === '1') return;
+    var aid = form.getAttribute('data-aedit-form');
+    var qid = form.getAttribute('data-qid');
+    var q = qFind(qid), a = qFindAnswer(q, aid);
+    if(!q || !a) return;
+    var bodyEl = form.querySelector('[data-a-edit-body]');
+    var body = ((bodyEl && bodyEl.value) || '').trim().slice(0, 1000);
+    if(!body){ showToast('답변 내용을 적어주세요.'); if(bodyEl) bodyEl.focus(); return; }
+    var privBtn = form.querySelector('[data-a-edit-priv="1"]');
+    var isPrivate = !!(privBtn && privBtn.getAttribute('aria-pressed') === 'true');
+    editFormBusy(form, true);
+    apiCall('api/questions/' + encodeURIComponent(qid) + '/answers/' + encodeURIComponent(aid), {
+      method:'PATCH',
+      body: JSON.stringify({ body: body, private: isPrivate })
+    }).then(function(res){
+      var j = res.body;
+      if(j && j.ok && j.answer){
+        for(var i = 0; i < q.answers.length; i++){
+          if(q.answers[i].id === aid){ q.answers[i] = j.answer; break; }
+        }
+        editA = null;
+        qOpen[qid] = true;
+        renderQuestions();
+        showToast('답변을 수정했어요');
+      } else if(handleLoginRequired(j)){
+        editA = null; renderQuestions();
+      } else if(j && j.error === 'forbidden'){
+        editA = null;
+        showToast(apiMessage(j, '내가 쓴 답변만 수정할 수 있어요.'));
+        loadQuestions();
+      } else {
+        editFormBusy(form, false);
+        showToast(apiMessage(j, '답변을 수정하지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+      }
+    }).catch(function(){
+      editFormBusy(form, false);
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function sendAnswer(form){
+    var qid = form.getAttribute('data-aform');
+    var q = qFind(qid);
+    if(!q) return;
+    var ta = form.querySelector('[data-a-body]');
+    var body = ((ta && ta.value) || '').trim().slice(0, 1000);
+    var btn = form.querySelector('.submit-btn');
+    var hp = form.querySelector('.hp');
+    if(!body){ showToast('답변 내용을 적어주세요.'); if(ta) ta.focus(); return; }
+    if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+    apiCall('api/questions/' + encodeURIComponent(qid) + '/answers', {
+      method:'POST',
+      body: JSON.stringify({ body: body, private: !!qAnsPriv[qid], token: authorToken(), website: (hp && hp.value) || '' })
+    }).then(function(res){
+      if(btn){ btn.disabled = false; btn.textContent = '답변 올리기'; }
+      var j = res.body;
+      if(j && j.ok && j.answer){
+        if(!Array.isArray(q.answers)) q.answers = [];
+        q.answers.push(j.answer);
+        qOpen[qid] = true;
+        renderQuestions();
+        showToast(j.answer.private ? '비공개 답변을 남겼어요' : '답변을 남겼어요');
+      } else if(handleLoginRequired(j)){
+        renderQuestions();
+      } else {
+        showToast(apiMessage(j, '답변을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+        renderQuestions();
+      }
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '답변 올리기'; }
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      renderQuestions();
+    });
+  }
+
+  /* 질문 작성 폼 */
+  function qComposeOpen(){
+    return !!(qComposer && !qComposer.hasAttribute('hidden')) || !!(qComposeGate && !qComposeGate.hasAttribute('hidden'));
+  }
+  function closeQCompose(){
+    if(qComposer) qComposer.setAttribute('hidden','');
+    if(qComposeGate){ qComposeGate.setAttribute('hidden',''); qComposeGate.innerHTML = ''; }
+    if(qComposeToggle) qComposeToggle.textContent = '＋ 질문하기';
+  }
+  function openQCompose(){
+    if(!qComposer) return;
+    if(canWritePost()){
+      if(qComposeGate){ qComposeGate.setAttribute('hidden',''); qComposeGate.innerHTML = ''; }
+      qComposer.removeAttribute('hidden');
+      try { qTitleEl.focus(); } catch(e){}
+    } else {
+      qComposer.setAttribute('hidden','');
+      if(qComposeGate){
+        qComposeGate.innerHTML = writeGateHTML();
+        qComposeGate.removeAttribute('hidden');
+      }
+    }
+    if(qComposeToggle) qComposeToggle.textContent = '− 접기';
+  }
+  function syncQComposeGate(){
+    if(!qComposer || !qComposeGate) return;
+    if(!qComposeOpen()){ if(qComposeToggle) qComposeToggle.textContent = '＋ 질문하기'; return; }
+    if(canWritePost()){
+      if(!qComposer.hasAttribute('hidden')) return;
+      qComposeGate.setAttribute('hidden','');
+      qComposeGate.innerHTML = '';
+      qComposer.removeAttribute('hidden');
+    } else {
+      qComposer.setAttribute('hidden','');
+      qComposeGate.innerHTML = writeGateHTML();
+      qComposeGate.removeAttribute('hidden');
+    }
+    if(qComposeToggle) qComposeToggle.textContent = '− 접기';
+  }
+  if(qComposeToggle){
+    qComposeToggle.addEventListener('click', function(){
+      if(qComposeOpen()) closeQCompose(); else openQCompose();
+    });
+  }
+  if(qComposeCancel){ qComposeCancel.addEventListener('click', closeQCompose); }
+  qChips.forEach(function(c){
+    c.addEventListener('click', function(){
+      qChips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      qnaFilter = c.getAttribute('data-qc') || 'all';
+      renderQuestions();
+    });
+  });
+  if(qComposer){
+    qComposer.addEventListener('submit', function(e){
+      e.preventDefault();
+      var title = ((qTitleEl && qTitleEl.value) || '').trim().slice(0, 80);
+      var body = ((qBodyEl && qBodyEl.value) || '').trim().slice(0, 1000);
+      if(!title || !body){
+        if(qStatusEl) qStatusEl.classList.add('on');
+        if(!title && qTitleEl) qTitleEl.focus(); else if(qBodyEl) qBodyEl.focus();
+        return;
+      }
+      if(qStatusEl) qStatusEl.classList.remove('on');
+      var btn = qComposer.querySelector('.submit-btn');
+      var hp = document.getElementById('qWebsite');
+      if(btn){ btn.disabled = true; btn.textContent = '올리는 중…'; }
+      apiCall('api/questions', {
+        method:'POST',
+        body: JSON.stringify({ title: title, body: body, cat: (qCatEl && qCatEl.value) || 'life', token: authorToken(), website: (hp && hp.value) || '' })
+      }).then(function(res){
+        if(btn){ btn.disabled = false; btn.textContent = '질문 올리기'; }
+        var j = res.body;
+        if(j && j.ok && j.question){
+          qna.list.unshift(j.question);
+          if(qna.state !== 'd1') qna.state = 'd1';
+          if(qTitleEl) qTitleEl.value = '';
+          if(qBodyEl) qBodyEl.value = '';
+          if(hp) hp.value = '';
+          closeQCompose();
+          if(qnaFilter !== 'all' && qnaFilter !== j.question.cat){
+            qnaFilter = 'all';
+            qChips.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-qc') === 'all' ? 'true' : 'false'); });
+          }
+          renderQuestions();
+          showToast('질문을 올렸어요 🙌');
+        } else if(handleLoginRequired(j)){
+          /* 로그인·닉네임 안내 카드로 바뀌어요 */
+        } else {
+          showToast(apiMessage(j, '질문을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+        }
+      }).catch(function(){
+        if(btn){ btn.disabled = false; btn.textContent = '질문 올리기'; }
+        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      });
+    });
+  }
 
   /* ---------- 생활비 계산기 (budget.v1.*) ---------- */
   (function(){
@@ -9303,6 +10567,7 @@
 
   var auth = { loaded:false, user:null, providers:{ google:false, kakao:false }, notice:'' };
   var nickEditOpen = false;
+  var authCardTab = 'login';
 
   function authOrigin(){
     try {
@@ -9540,9 +10805,15 @@
   function refreshAuthUI(){
     fillAuthNicks();
     syncComposeGate();
+    if(typeof syncQComposeGate === 'function'){ syncQComposeGate(); }
     renderPosts();
+    if(typeof renderQuestions === 'function'){ renderQuestions(); }
+    if(typeof loadQuestions === 'function' && API_BASE !== null){ loadQuestions(); }
     refreshCareReviewWrite();
     if(careRev && careRev.mk){ paintCareReviews(); }
+    if(typeof refreshMedReviewWrite === 'function'){ refreshMedReviewWrite(); }
+    if(typeof refreshStars === 'function'){ refreshStars(); }
+    if(typeof renderTipReviews === 'function' && navTab === 'p4'){ renderTipReviews(); }
     if(document.body.classList.contains('mypage-open')) renderMyPage();
   }
 
@@ -9581,6 +10852,12 @@
 
   function loadAuth(){
     if(IS_MINIAPP){ auth.loaded = true; return; }
+    function finishGuest(){
+      if(!auth.user && !IS_MINIAPP){
+        clearGuestFavorites();
+        refreshStars();
+      }
+    }
     authFetch('/api/auth/me').then(function(res){
       auth.loaded = true;
       var j = res.body;
@@ -9591,9 +10868,11 @@
         };
         if(j.user){ setAuthUser(j.user); return; }
       }
+      finishGuest();
       if(document.body.classList.contains('mypage-open')) renderMyPage();
     }).catch(function(){
       auth.loaded = true;
+      finishGuest();
       if(document.body.classList.contains('mypage-open')) renderMyPage();
     });
   }
@@ -9604,6 +10883,7 @@
       auth.user = null;
       auth.notice = '';
       nickEditOpen = false;
+      clearGuestFavorites();
       showToast('로그아웃했어요');
       refreshAuthUI();
       if(done) done();
@@ -9635,7 +10915,7 @@
     return AUTH_ERRORS[code] || '로그인에 실패했어요. 다시 시도해 주세요.';
   }
 
-  /* /#my?auth_error=... 또는 ?auth_error=... 읽기 */
+  /* /#my?auth_error=... · /?auth=1 · ?auth_error=... 읽기 */
   function readAuthHash(){
     var out = { openMy:false, error:'' };
     try {
@@ -9647,7 +10927,9 @@
         var m = qs.match(/(?:^|&)auth_error=([^&]+)/);
         if(m){ out.error = decodeURIComponent(m[1]); }
       }
-      var sm = String(location.search || '').match(/[?&]auth_error=([^&]+)/);
+      var s = String(location.search || '');
+      if(/(?:^|[?&])auth=1(?:&|$)/.test(s)){ out.openMy = true; }
+      var sm = s.match(/[?&]auth_error=([^&]+)/);
       if(sm){ out.error = decodeURIComponent(sm[1]); }
     } catch(e){}
     return out;
@@ -9702,11 +10984,31 @@
     } else {
       var g = !!(auth.providers && auth.providers.google);
       var k = !!(auth.providers && auth.providers.kakao);
-      h += '<div class="acc-btns">' +
-             '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 로그인</a>' +
-             '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 로그인</a>' +
+      var amode = authCardTab === 'signup' ? 'signup' : 'login';
+      h += '<div class="acc-tabs" role="tablist" aria-label="로그인 또는 회원가입">' +
+             '<button class="acc-tab" type="button" role="tab" data-auth-tab="login" aria-selected="' + (amode === 'login' ? 'true' : 'false') + '">로그인</button>' +
+             '<button class="acc-tab" type="button" role="tab" data-auth-tab="signup" aria-selected="' + (amode === 'signup' ? 'true' : 'false') + '">회원가입<small>처음 오셨나요?</small></button>' +
            '</div>';
-      h += '<p class="acc-desc">정보 구경·도움돼요는 로그인 없이도 할 수 있어요. 글·답글·후기 쓰기는 로그인 후 가능해요.</p>';
+      if(amode === 'signup'){
+        h += '<p class="acc-sec-lbl">처음 오셨나요? Google·카카오로 바로 시작해요</p>';
+        h += '<ol class="acc-steps">' +
+               '<li><b>1</b><span>아래 Google·카카오 버튼 중 하나를 누르면 가입이 끝나요.</span></li>' +
+               '<li><b>2</b><span>처음에 닉네임을 정해요 (2~12자 · 한 달에 한 번 변경).</span></li>' +
+               '<li><b>3</b><span>찜 목록과 글·질문·답변·후기를 남길 수 있어요.</span></li>' +
+             '</ol>';
+        h += '<div class="acc-btns" style="margin-top:11px">' +
+               '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 회원가입</a>' +
+               '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 회원가입</a>' +
+             '</div>';
+        h += '<p class="acc-desc">별도 비밀번호는 없어요. Google·카카오 계정으로 본인 확인만 해요.</p>';
+      } else {
+        h += '<p class="acc-sec-lbl">이미 계정이 있으신가요? 간편하게 로그인하세요</p>';
+        h += '<div class="acc-btns">' +
+               '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 로그인</a>' +
+               '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 로그인</a>' +
+             '</div>';
+        h += '<p class="acc-desc">정보 구경·도움돼요는 로그인 없이도 할 수 있어요. 글·질문·후기 쓰기는 로그인 후 가능해요.</p>';
+      }
       if(auth.loaded && !g && !k){
         h += '<p class="acc-note guide">아직 로그인 키 설정 중이에요. 준비되는 대로 바로 쓸 수 있어요.</p>';
       }
@@ -9720,8 +11022,8 @@
   var detailFrom = 'list';
   var clearTimer = null;
 
-  function isMedStar(id){ return LS.get(MED_STAR + id) === '1'; }
-  function isCareStar(mk){ return LS.get('care.' + mk) === '1'; }
+  function isMedStar(id){ return !starLoginBlocked() && LS.get(MED_STAR + id) === '1'; }
+  function isCareStar(mk){ return !starLoginBlocked() && LS.get('care.' + mk) === '1'; }
 
   function starBtnHTML(on, attrName, attrVal, withLabel, extraClass){
     var cls = 'star-btn' + (extraClass ? ' ' + extraClass : '');
@@ -9768,6 +11070,16 @@
   function starLoginBlocked(){
     return !IS_MINIAPP && !(auth && auth.user);
   }
+  /* 공개 웹 비로그인(또는 로그아웃) 상태에서는 이전에 남아 있던 찜을 기기에서도 지워요.
+     찜은 계정 서버에 보관되고, 다시 로그인하면 서버에서 다시 받아요. */
+  function clearGuestFavorites(){
+    if(IS_MINIAPP) return;
+    LS.keys().forEach(function(k){
+      if(!k) return;
+      if(k.indexOf(MED_STAR) === 0){ LS.remove(k); }
+      else if(k.indexOf('care.') === 0 && k.indexOf('care.review.v1.') !== 0){ LS.remove(k); }
+    });
+  }
   function openStarLoginModal(){
     openConfirmModal({
       title:'로그인이 필요해요',
@@ -9775,8 +11087,9 @@
       ok:'로그인하러 가기',
       danger:false
     }, function(done){
-      done();
-      openMyPage();
+      /* 모달을 닫고 그 히스토리 칸을 치운 다음 마이(로그인) 화면으로 이동해요 */
+      doCloseDeleteModal();
+      histDrop(function(){ openMyPage(); });
     });
   }
 
@@ -9845,13 +11158,12 @@
   }
 
   function checkSummary(){
-    var els = document.querySelectorAll('.check');
+    var items = checkItems();
     var done = 0;
-    els.forEach(function(el){
-      var k = el.getAttribute('data-key');
-      if(k && LS.get(k) === '1') done++;
+    items.forEach(function(it){
+      if(it.key && LS.get(it.key) === '1') done++;
     });
-    return { done: done, total: els.length };
+    return { done: done, total: items.length };
   }
 
   /* 홈 화면의 진행 요약 (체크리스트 · 찜 · 한 달 생활비) */
@@ -10002,7 +11314,7 @@
   }
 
   function openMyPage(restore){
-    if(!restore){ myScroll = window.pageYOffset || document.documentElement.scrollTop || 0; }
+    if(!restore){ myScroll = window.pageYOffset || document.documentElement.scrollTop || 0; histPush(); }
     document.body.classList.remove('detail-open');
     document.body.classList.remove('care-open');
     document.body.classList.remove('p1-open');
@@ -10064,7 +11376,7 @@
 
   if(myPill){
     myPill.addEventListener('click', function(){
-      if(document.body.classList.contains('mypage-open')){ closeMyPage(); }
+      if(document.body.classList.contains('mypage-open')){ nmBack(); }
       else { openMyPage(); }
     });
   }
@@ -10073,6 +11385,8 @@
     myBodyEl.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
+      var atab = t.closest('[data-auth-tab]');
+      if(atab){ authCardTab = atab.getAttribute('data-auth-tab') === 'signup' ? 'signup' : 'login'; renderMyPage(); return; }
       if(t.closest('#accLogout')){ openLogoutModal(); return; }
       if(t.closest('#accNickChange')){
         if(!auth.user || !auth.user.nickname_set) return;
@@ -10090,7 +11404,7 @@
         return;
       }
       if(t.closest('[data-nick-cancel]')){ nickEditOpen = false; renderMyPage(); return; }
-      if(t.closest('#myBack')){ closeMyPage(); return; }
+      if(t.closest('#myBack')){ nmBack(); return; }
       var sm = t.closest('[data-star-med]');
       if(sm){ e.stopPropagation(); toggleMedStar(sm.getAttribute('data-star-med')); return; }
       var sc = t.closest('[data-star-care]');
@@ -10148,6 +11462,7 @@
     p1Stack.push(key);
     paintP1View(key);
     document.body.classList.add('p1-open');
+    histPush();
     window.scrollTo(0, 0);
   }
   function closeP1Detail(){
@@ -10205,7 +11520,7 @@
       openP1View(card.getAttribute('data-p1'));
     });
   }
-  if(p1BackBtn){ p1BackBtn.addEventListener('click', p1GoBack); }
+  if(p1BackBtn){ p1BackBtn.addEventListener('click', function(){ nmBack(); }); }
 
   /* ---------- ✈️ 입국 3단계 스테이지 전환 ---------- */
   var P1_STAGE_KEY = 'p1.stage.v1';
@@ -10672,16 +11987,22 @@
     clearTimeout(bugStTimer);
     bugStTimer = setTimeout(function(){ bugStEl.classList.remove('on'); }, 2600);
   }
+  function bugIsOpen(){ return !!(bugModal && !bugModal.hidden); }
+  function bugCloseNow(){
+    if(!bugModal) return;
+    bugModal.hidden = true;
+    document.body.classList.remove('bug-open');
+  }
   function openBug(){
     if(!bugModal) return;
     bugModal.hidden = false;
     document.body.classList.add('bug-open');
+    histPush();
     paintBugList();
   }
   function closeBug(){
-    if(!bugModal) return;
-    bugModal.hidden = true;
-    document.body.classList.remove('bug-open');
+    if(!bugIsOpen()) return;
+    if(HIST_DEPTH > 0){ nmBack(); } else { bugCloseNow(); }
   }
   function sendBug(){
     if(!bugTextEl) return;
@@ -10740,22 +12061,28 @@
   function setSwiftExpanded(open, btn){
     swiftTerms.forEach(function(b){ b.setAttribute('aria-expanded', (open && b === btn) ? 'true' : 'false'); });
   }
-  function openSwift(btn){
-    if(!swiftModal) return;
-    swiftLastBtn = btn || null;
-    swiftModal.hidden = false;
-    document.body.classList.add('swift-open');
-    setSwiftExpanded(true, swiftLastBtn);
-    var x = swiftModal.querySelector('.sw-x');
-    if(x && x.focus) { try{ x.focus({preventScroll:true}); }catch(err){ } }
-  }
-  function closeSwift(){
+  function swiftIsOpen(){ return !!(swiftModal && !swiftModal.hidden); }
+  function swiftCloseNow(){
     if(!swiftModal || swiftModal.hidden) return;
     swiftModal.hidden = true;
     document.body.classList.remove('swift-open');
     setSwiftExpanded(false, null);
     if(swiftLastBtn && swiftLastBtn.focus){ try{ swiftLastBtn.focus({preventScroll:true}); }catch(err){ } }
     swiftLastBtn = null;
+  }
+  function openSwift(btn){
+    if(!swiftModal) return;
+    swiftLastBtn = btn || null;
+    swiftModal.hidden = false;
+    document.body.classList.add('swift-open');
+    histPush();
+    setSwiftExpanded(true, swiftLastBtn);
+    var x = swiftModal.querySelector('.sw-x');
+    if(x && x.focus) { try{ x.focus({preventScroll:true}); }catch(err){ } }
+  }
+  function closeSwift(){
+    if(!swiftIsOpen()) return;
+    if(HIST_DEPTH > 0){ nmBack(); } else { swiftCloseNow(); }
   }
   swiftTerms.forEach(function(b){
     b.addEventListener('click', function(e){
@@ -10812,12 +12139,27 @@
     function apply(animate){
       if(animate){ track.style.transition = ''; }
       else { track.style.transition = 'none'; }
-      track.style.transform = 'translateX(' + (-cur * 100) + '%)';
+      /* 슬라이드 실측 폭으로 이동량을 계산해요 — 넓은 화면에서는 가운데 정렬 + 양옆 미리보기 */
+      var vpEl = root.querySelector('.hero-viewport') || vp;
+      var vpW = (vpEl && vpEl.clientWidth) || 0;
+      var firstSlide = track.querySelector('.hero-slide');
+      var sw = firstSlide ? firstSlide.getBoundingClientRect().width : 0;
+      var gap = 0;
+      try { gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0; } catch(e){}
+      var peek = sw > 0 && vpW > 0 && sw < vpW - 1;
+      var offset = peek ? ((vpW - sw) / 2 - cur * (sw + gap)) : -cur * ((sw || vpW) + gap);
+      track.style.transform = 'translateX(' + offset + 'px)';
       if(!animate){
         void track.offsetWidth;
         track.style.transition = '';
       }
       paintDots();
+      /* 지금 보이는 슬라이드만 선명하게, 양옆 미리보기는 살짝 흐리게 */
+      Array.prototype.forEach.call(track.children, function(el, idx){
+        var on = idx === cur;
+        el.classList.toggle('is-active', on);
+        el.classList.toggle('is-dim', !on);
+      });
     }
     function goTo(idx, animate){ cur = idx; apply(animate); }
     function normalize(){
@@ -10894,6 +12236,7 @@
     document.addEventListener('visibilitychange', function(){
       if(!document.hidden) arm();
     });
+    window.addEventListener('resize', function(){ apply(false); });
 
     apply(false);
     arm();
@@ -10906,15 +12249,20 @@
   /* 꿀팁 게시판 그리기 — 로그인 상태(IS_MINIAPP·auth)가 준비된 뒤에 그려야 안내 카드가 정상으로 나와요 */
   renderPosts();
   loadShared();
+  renderQuestions();
+  loadQuestions();
 
-  /* 로그인 상태 불러오기 + /#my · auth_error 안내 열기 */
+  /* 로그인 상태 불러오기 + /#my · /?auth=1 · auth_error 안내 열기 */
   (function(){
     var info = readAuthHash();
+    /* 주소에 붙은 로그인 표시(#my · ?auth=1 · auth_error)는 한 번 읽고 바로 지워요.
+       그래서 새로고침하면 항상 홈 화면에서 시작해요. */
+    var cleanUrl = location.pathname + ((info.openMy || info.error) ? '' : location.search);
+    histInit(cleanUrl);
     if(info.error){
       /* 로그인 취소·실패는 카드 밑 인라인 대신 화면 하단 가운데 토스트로 잠깐 보여줘요 */
       var errMsg = authErrorText(info.error);
       setTimeout(function(){ showToast(errMsg); }, 300);
-      try { history.replaceState(null, '', location.pathname + (info.openMy ? '#my' : '')); } catch(e){}
     }
     loadAuth();
     if(info.openMy){ openMyPage(); }
