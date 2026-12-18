@@ -12,13 +12,13 @@
 | 경로 | 하는 일 |
 |---|---|
 | `GET /api/tips` | 공유 꿀팁 목록 (글마다 `replies` 배열 포함, 최신 글이 먼저) |
-| `POST /api/tips` | 새 글 — `{ title, body, author?, cat?, tag?, token?, website? }` |
-| `POST /api/tips/:id/replies` | 답글 — `{ body, author?, token?, website? }` |
+| `POST /api/tips` | 새 글 — `{ title, body, author?, cat?, tag?, token?, website? }` (**로그인 필요** — 없으면 `401 login_required`) |
+| `POST /api/tips/:id/replies` | 답글 — `{ body, author?, token?, website? }` (**로그인 필요** — 없으면 `401 login_required`) |
 | `DELETE /api/tips/:id` | 내가 쓴 글 지우기 (답글도 함께) — `x-author-token` 헤더 |
 | `DELETE /api/tips/:id/replies/:replyId` | 내가 쓴 답글 지우기 — `x-author-token` 헤더 |
 | `POST /api/tips/:id/like` | 도움돼요 — `{ delta: 1 \| -1 }` |
 | `GET /api/reviews?product=wash.attack-zero` | 세제·제품 하나의 사용 후기 목록 (최신순, `mode: "d1"`) |
-| `POST /api/reviews` | 새 후기 — `{ product, body, author?, tags?, token?, website? }` |
+| `POST /api/reviews` | 새 후기 — `{ product, body, author?, tags?, token?, website? }` (**로그인 필요** — 없으면 `401 login_required`) |
 | `DELETE /api/reviews/:id` | 내가 쓴 후기 지우기 — `x-author-token` 헤더 |
 | `GET /api/auth/me` | 로그인한 사용자(`{ id, provider, nickname }` 또는 `null`)와 사용 가능한 로그인 수단(`providers.google/kakao`) |
 | `GET /api/auth/google` | 구글 OAuth 로그인 시작 (state 쿠키 저장 후 Google로 리다이렉트) |
@@ -41,8 +41,8 @@
   - `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET` — Redirect URI: `https://nihonmate.pages.dev/api/auth/kakao/callback`
 - 로그인에 성공하면 `users`에 회원을 만들고 `sessions`에 30일 세션을 저장한 뒤 `HttpOnly; Secure; SameSite=Lax; Path=/`인 `nm_session` 쿠키를 줍니다. OAuth `state`는 `nm_oauth_state` 쿠키(`Path=/api/auth`, 10분)에 저장해 callback에서 대조합니다.
 - 로그인한 사람이 쓴 글·답글·후기는 `user_id`가 함께 저장되어, 다른 기기에서 로그인해도 `mine: true`로 보이고 지울 수 있습니다(기존 `x-author-token` 방식과 함께 동작).
-- 찜 목록(약·세제)은 로그인하면 `user_favorites`와 병합 동기화됩니다. 로그인하지 않아도 모든 정보·글쓰기는 그대로 열려 있습니다.
-- 피클 미니앱 화면은 외부 OAuth 리다이렉트가 안 되므로 마이 탭에 공개 웹(`https://nihonmate.pages.dev`)에서 로그인하라는 안내만 보여줍니다.
+- 찜 목록(약·세제)은 로그인하면 `user_favorites`와 병합 동기화됩니다. 읽기·도움돼요는 로그인 없이 가능하고, **꿀팁 글·답글·세제 후기 쓰기**는 로그인해야 합니다(세션 없으면 `401 {"ok":false,"error":"login_required","message":"로그인해야 작성할 수 있어요."}`). 비로그인 화면은 입력 폼 대신 "로그인 후 글을 쓸 수 있어요" 안내 카드와 Google/카카오 로그인 버튼을 보여줍니다.
+- 피클 미니앱 화면은 외부 OAuth 리다이렉트가 안 되므로 마이 탭과 글쓰기 자리에 공개 웹(`https://nihonmate.pages.dev`)에서 로그인하라는 안내만 보여줍니다.
 
 ### 로그인 없는 삭제
 

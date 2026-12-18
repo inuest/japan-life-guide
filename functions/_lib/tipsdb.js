@@ -133,6 +133,11 @@ export function dbMissing() {
   return json({ ok: false, error: 'db_not_bound', message: '공유 서버가 아직 연결되지 않았어요.' }, 503);
 }
 
+/* 글·답글·후기 쓰기는 로그인한 사람만 (읽기·도움돼요는 그대로 열려 있음) */
+export function loginRequired() {
+  return json({ ok: false, error: 'login_required', message: '로그인해야 작성할 수 있어요.' }, 401);
+}
+
 export function dbError(e) {
   const detail = String((e && e.message) || e || '').slice(0, 200);
   return json({ ok: false, error: 'db_error', detail, message: '서버에 잠깐 문제가 있어요. 잠시 뒤 다시 시도해 주세요.' }, 500);

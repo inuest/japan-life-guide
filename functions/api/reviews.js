@@ -16,6 +16,7 @@ import {
   clean,
   readJson,
   newId,
+  loginRequired,
   readToken,
   honeypotHit,
   linkCount,
@@ -106,36 +107,37 @@ export async function onRequestPost(context) {
   const db = context.env && context.env.DB;
   if (!db) return dbMissing();
 
-  const payload = await readJson(context.request);
-  if (!payload) return json({ ok: false, error: 'bad_request', message: '요청을 읽지 못했어요.' }, 400);
-  if (honeypotHit(payload)) return spamRejected();
-
-  const product = clean(payload.product, 60);
-  if (!product || !PRODUCT_RE.test(product)) {
-    return json({ ok: false, error: 'bad_product', message: '제품을 찾지 못했어요.' }, 400);
-  }
-
-  const body = clean(payload.body, 200);
-  const author = clean(payload.author, 24) || '익명';
-  const rawTags = Array.isArray(payload.tags) ? payload.tags : [];
-  const tags = [];
-  for (const t of rawTags) {
-    const c = clean(t, 20);
-    if (PRODUCT_TAGS.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
-    if (tags.length >= 4) break;
-  }
-  const token = readToken(context.request, payload);
-
-  if (!body && !tags.length) {
-    return json({ ok: false, error: 'body_required', message: '후기 내용이나 태그를 하나 남겨주세요.' }, 400);
-  }
-  if (linkCount(body) > 2) return tooManyLinks();
-
-  const tagsKey = JSON.stringify(tags);
-
   try {
     await ensureSchema(db);
     const user = await getSessionUser(context.request, context.env, db);
+    if (!user) return loginRequired();
+
+    const payload = await readJson(context.request);
+    if (!payload) return json({ ok: false, error: 'bad_request', message: '요청을 읽지 못했어요.' }, 400);
+    if (honeypotHit(payload)) return spamRejected();
+
+    const product = clean(payload.product, 60);
+    if (!product || !PRODUCT_RE.test(product)) {
+      return json({ ok: false, error: 'bad_product', message: '제품을 찾지 못했어요.' }, 400);
+    }
+
+    const body = clean(payload.body, 200);
+    const author = clean(payload.author, 24) || clean(user.nickname, 24) || '익명';
+    const rawTags = Array.isArray(payload.tags) ? payload.tags : [];
+    const tags = [];
+    for (const t of rawTags) {
+      const c = clean(t, 20);
+      if (PRODUCT_TAGS.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
+      if (tags.length >= 4) break;
+    }
+    const token = readToken(context.request, payload);
+
+    if (!body && !tags.length) {
+      return json({ ok: false, error: 'body_required', message: '후기 내용이나 태그를 하나 남겨주세요.' }, 400);
+    }
+    if (linkCount(body) > 2) return tooManyLinks();
+
+    const tagsKey = JSON.stringify(tags);
 
     const hash = await ipHash(context.request);
     const rate = await checkRate(db, hash, { action: 'review', ...LIMITS.review });
@@ -159,7 +161,7 @@ export async function onRequestPost(context) {
       .prepare(
         'INSERT INTO product_reviews (id, product, tags, body, author, author_token, user_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
       )
-      .bind(review.id, review.product, tagsKey, review.body, review.author, token || null, user ? user.id : null, review.created_at)
+      .bind(review.id, review.product, tagsKey, review.body, review.author, token || null, user.id, review.created_at)
       .run();
 
     await logEvent(db, hash, 'review');

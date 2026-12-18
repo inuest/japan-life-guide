@@ -2044,6 +2044,21 @@
     .acc-mini-link{color:#6EE7C0}
   }
 
+  /* 로그인 안내 카드 (글·답글·후기 작성 자리) */
+  .lgate{
+    background:var(--surface);border:1px solid var(--line);border-radius:15px;
+    padding:14px 13px;margin:0 0 14px;box-shadow:var(--shadow);
+  }
+  .thread .lgate,.d-reviews .lgate{margin:0;box-shadow:none;background:var(--surface-2);border-radius:12px;padding:12px 11px}
+  .lgate-head{display:flex;align-items:center;gap:7px;margin:0 0 5px}
+  .lgate-ico{flex:none;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:var(--accent-soft)}
+  .lgate-head b{font-size:14px;font-weight:800;letter-spacing:-0.02em;color:var(--text);word-break:keep-all}
+  .lgate-desc{margin:0 2px 10px;font-size:11.5px;line-height:1.55;color:var(--muted);word-break:keep-all}
+  .lgate-btns{display:grid;gap:7px}
+  .lgate .acc-btn{min-height:44px;padding:9px 12px;border-radius:12px;font-size:13px}
+  .lgate-link{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#0F766E;text-decoration:none;word-break:break-all}
+  @media (prefers-color-scheme: dark){.lgate-link{color:#6EE7C0}}
+
   /* 섹션 카드 */
   .mp-grid{display:grid;gap:10px;align-items:start;margin:0 0 10px}
   .mp-sec{
@@ -3187,6 +3202,7 @@
     <p class="lede"><b>직접 겪은 걸 남겨주세요.</b> 「이건 편했어」 「이건 미리 알았으면」 — 다음 사람에게 제일 도움이 되는 건 경험담이에요.</p>
 
     <button class="compose-toggle" id="composeToggle" type="button">＋ 글 남기기</button>
+    <div id="composeGate" hidden></div>
 
     <form class="composer" id="composer" hidden>
       <h3>✍️ 새 글</h3>
@@ -4354,11 +4370,14 @@
     showTab('p4');
     var form = document.getElementById('composer');
     var toggle = document.getElementById('composeToggle');
-    if(form && form.hasAttribute('hidden') && toggle){ toggle.click(); }
+    var gate = document.getElementById('composeGate');
+    var openNow = (form && !form.hasAttribute('hidden')) || (gate && !gate.hasAttribute('hidden'));
+    if(!openNow && toggle){ toggle.click(); }
     fillAuthNicks();
     var ct = document.getElementById('cTitle');
     if(ct){ setTimeout(function(){ try { ct.focus(); } catch(e){} }, 80); }
-    if(form && form.scrollIntoView){ setTimeout(function(){ form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
+    var target = (form && !form.hasAttribute('hidden')) ? form : gate;
+    if(target && target.scrollIntoView){ setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
   }
 
   navBtns.forEach(function(b){
@@ -5714,6 +5733,23 @@
     return '<p class="d-wash">세탁기: <span class="d-wash-box">'+w.box+'</span>'+w.rest+'</p>';
   }
 
+  /* 세제 후기 작성 자리 — 비로그인이면 입력 폼 대신 로그인 안내 카드 */
+  function careReviewWriteHTML(){
+    if(!canWritePost()) return loginGateHTML();
+    return '<div class="rev-chips" id="cRevTags" role="group" aria-label="후기 태그 고르기">'+
+        CARE_REV_TAGS.map(function(t){
+          return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
+        }).join('')+
+      '</div>'+
+      '<textarea id="cRevText" maxlength="200" placeholder="예) 땀 냄새가 확실히 덜 났어요. 향도 세지 않아요."></textarea>'+
+      '<div class="rev-row">'+
+        '<input type="text" id="cRevNick" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off" aria-label="닉네임 (비우면 익명)">'+
+        '<button class="submit-btn" type="button" id="cRevAdd">후기 남기기</button>'+
+      '</div>'+
+      '<input class="hp" type="text" id="cRevHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
+      '<p class="rev-status" id="cRevStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>';
+  }
+
   function buildCareDetail(it){
     var c = it.c, p = it.p, mk = c.key+'.'+p.id;
     return ''+
@@ -5756,18 +5792,7 @@
         '<div class="d-sec d-reviews" id="careReviews">'+
           '<h3>💬 사용 후기 <span class="rev-count" id="cRevCount">0</span></h3>'+
           '<p class="rev-sub">써본 느낌을 남겨주세요. 방문자 모두에게 보여요.</p>'+
-          '<div class="rev-chips" id="cRevTags" role="group" aria-label="후기 태그 고르기">'+
-            CARE_REV_TAGS.map(function(t){
-              return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
-            }).join('')+
-          '</div>'+
-          '<textarea id="cRevText" maxlength="200" placeholder="예) 땀 냄새가 확실히 덜 났어요. 향도 세지 않아요."></textarea>'+
-          '<div class="rev-row">'+
-            '<input type="text" id="cRevNick" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off" aria-label="닉네임 (비우면 익명)">'+
-            '<button class="submit-btn" type="button" id="cRevAdd">후기 남기기</button>'+
-          '</div>'+
-          '<input class="hp" type="text" id="cRevHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
-          '<p class="rev-status" id="cRevStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>'+
+          '<div id="cRevWrite">'+ careReviewWriteHTML() +'</div>'+
           '<p class="rev-note" id="cRevNote" hidden></p>'+
           '<ul class="rev-list" id="cRevList"><li class="rev-empty">후기를 불러오는 중…</li></ul>'+
         '</div>'+
@@ -5947,15 +5972,14 @@
       });
   }
 
-  function bindCareReviews(it, mk){
+  function bindCareReviewWrite(mk){
     var tagWrap = document.getElementById('cRevTags');
     var ta = document.getElementById('cRevText');
     var nick = document.getElementById('cRevNick');
     var addBtn = document.getElementById('cRevAdd');
     var st = document.getElementById('cRevStatus');
-    var listEl = document.getElementById('cRevList');
     var hp = document.getElementById('cRevHp');
-    if(!tagWrap || !ta || !addBtn || !listEl) return;
+    if(!tagWrap || !ta || !addBtn || !st) return;
     if(nick && auth.user && auth.user.nickname && !nick.value){ nick.value = auth.user.nickname; }
 
     var picked = [];
@@ -6028,6 +6052,8 @@
             if(saveLocalReview(author, tags, text)){
               showToast(j.error === 'db_not_bound' ? '이 기기에만 저장했어요' : '연결이 안 돼서 이 기기에만 저장했어요');
             }
+          } else if(handleLoginRequired(j)){
+            /* 로그인 세션이 끝나면 안내 카드로 바뀌어요 */
           } else {
             showToast(apiMessage(j, '후기를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
           }
@@ -6043,7 +6069,20 @@
 
       if(saveLocalReview(author, tags, text)) showToast('이 기기에만 저장했어요');
     });
+  }
 
+  /* 로그인 상태가 바뀌면 후기 작성 자리만 다시 그려요 */
+  function refreshCareReviewWrite(){
+    var box = document.getElementById('cRevWrite');
+    if(!box) return;
+    box.innerHTML = careReviewWriteHTML();
+    if(careRev.mk) bindCareReviewWrite(careRev.mk);
+  }
+
+  function bindCareReviews(it, mk){
+    var listEl = document.getElementById('cRevList');
+    if(!listEl) return;
+    bindCareReviewWrite(mk);
     listEl.addEventListener('click', function(e){
       var btn = (e.target && e.target.closest) ? e.target.closest('[data-crev-del]') : null;
       if(!btn) return;
@@ -7335,12 +7374,14 @@
       '</div>'+
       '<div class="thread" id="thread-'+id+'"'+(open?'':' hidden')+'>'+
         replyListHTML(rp, p.id)+
-        '<form class="reply-form" data-tip="'+id+'">'+
-          '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)">'+
-          '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
-          '<button class="reply-send" type="submit">등록</button>'+
-          '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
-        '</form>'+
+        (canWritePost()
+          ? '<form class="reply-form" data-tip="'+id+'">'+
+              '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)" value="'+esc((auth.user && auth.user.nickname) || '')+'">'+
+              '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
+              '<button class="reply-send" type="submit">등록</button>'+
+              '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
+            '</form>'
+          : loginGateHTML())+
       '</div>'+
     '</article>';
   }
@@ -7662,6 +7703,8 @@
           openThreads[id] = true;
           renderPosts();
           showToast('답글을 남겼어요');
+        } else if(handleLoginRequired(j)){
+          renderPosts();
         } else {
           showToast(apiMessage(j, '답글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
           renderPosts();
@@ -7689,6 +7732,7 @@
   var composer = document.getElementById('composer');
   var composeToggle = document.getElementById('composeToggle');
   var composeCancel = document.getElementById('composeCancel');
+  var composeGate = document.getElementById('composeGate');
   var cNick = document.getElementById('cNick');
   var cCat = document.getElementById('cCat');
   var cTitle = document.getElementById('cTitle');
@@ -7697,22 +7741,51 @@
   var cTag = 'good';
   var toast = document.getElementById('toast');
 
-  composeToggle.addEventListener('click', function(){
-    var open = composer.hasAttribute('hidden');
-    if(open){
+  function composeOpen(){
+    return !composer.hasAttribute('hidden') || !!(composeGate && !composeGate.hasAttribute('hidden'));
+  }
+  function closeCompose(){
+    composer.setAttribute('hidden','');
+    if(composeGate){ composeGate.setAttribute('hidden',''); composeGate.innerHTML = ''; }
+    composeToggle.textContent = '＋ 글 남기기';
+  }
+  function openCompose(){
+    if(canWritePost()){
+      if(composeGate){ composeGate.setAttribute('hidden',''); composeGate.innerHTML = ''; }
       composer.removeAttribute('hidden');
-      composeToggle.textContent = '− 접기';
       fillAuthNicks();
-      cTitle.focus();
+      try { cTitle.focus(); } catch(e){}
     } else {
       composer.setAttribute('hidden','');
-      composeToggle.textContent = '＋ 글 남기기';
+      if(composeGate){
+        composeGate.innerHTML = loginGateHTML();
+        composeGate.removeAttribute('hidden');
+      }
     }
+    composeToggle.textContent = '− 접기';
+  }
+  /* 로그인 상태가 바뀌었을 때 열려 있는 글쓰기 자리를 맞춰요 */
+  function syncComposeGate(){
+    if(!composer || !composeGate) return;
+    if(!composeOpen()){ composeToggle.textContent = '＋ 글 남기기'; return; }
+    if(canWritePost()){
+      if(!composer.hasAttribute('hidden')) return;
+      composeGate.setAttribute('hidden','');
+      composeGate.innerHTML = '';
+      composer.removeAttribute('hidden');
+      fillAuthNicks();
+    } else {
+      composer.setAttribute('hidden','');
+      composeGate.innerHTML = loginGateHTML();
+      composeGate.removeAttribute('hidden');
+    }
+    composeToggle.textContent = '− 접기';
+  }
+
+  composeToggle.addEventListener('click', function(){
+    if(composeOpen()) closeCompose(); else openCompose();
   });
-  composeCancel.addEventListener('click', function(){
-    composer.setAttribute('hidden','');
-    composeToggle.textContent = '＋ 글 남기기';
-  });
+  composeCancel.addEventListener('click', closeCompose);
 
   document.querySelectorAll('#cTagSeg button').forEach(function(b){
     b.addEventListener('click', function(){
@@ -7804,6 +7877,8 @@
             setNote('공유 서버를 아직 연결하지 않았어요 — 지금 남긴 글은 이 기기에만 저장돼요.');
             showToast('이 기기에만 저장했어요');
           }
+        } else if(handleLoginRequired(j)){
+          /* 로그인 세션이 끝나면 안내 카드로 바뀌어요 */
         } else {
           showToast(apiMessage(j, '글을 올리지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
         }
@@ -7818,9 +7893,6 @@
 
     if(saveLocal(rec)) showToast('올렸어요! 고마워요 🙌');
   });
-
-  renderPosts();
-  loadShared();
 
   /* ---------- 생활비 계산기 (budget.v1.*) ---------- */
   (function(){
@@ -8379,14 +8451,54 @@
     }).catch(function(){});
   }
 
+  /* 글·답글·세제 후기 쓰기는 로그인한 사람만 (읽기·도움돼요는 그대로) */
+  function canWritePost(){
+    return !IS_MINIAPP && !!(auth && auth.user);
+  }
+
+  function loginGateHTML(){
+    var mini = !!IS_MINIAPP;
+    var h = '<div class="lgate" role="note">';
+    h += '<div class="lgate-head"><span class="lgate-ico" aria-hidden="true">🔒</span><b>로그인 후 글을 쓸 수 있어요</b></div>';
+    if(mini){
+      h += '<p class="lgate-desc">공개 웹(nihonmate.pages.dev)에서 로그인 후 작성할 수 있어요.</p>';
+      h += '<a class="lgate-link" href="https://nihonmate.pages.dev/#my" target="_blank" rel="noopener">nihonmate.pages.dev에서 로그인하기 ›</a>';
+    } else {
+      h += '<p class="lgate-desc">Google·카카오 계정으로 로그인하면 바로 남길 수 있어요.</p>';
+      h += '<div class="lgate-btns">' +
+             '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 로그인</a>' +
+             '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 로그인</a>' +
+           '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* 로그인 상태가 바뀐 화면(글쓰기·답글·세제 후기·마이)을 다시 그려요 */
+  function refreshAuthUI(){
+    fillAuthNicks();
+    syncComposeGate();
+    renderPosts();
+    refreshCareReviewWrite();
+    if(document.body.classList.contains('mypage-open')) renderMyPage();
+  }
+
+  /* 세션이 끝난 채 쓰려고 하면(401 login_required) 로그아웃 상태로 맞추고 안내 */
+  function handleLoginRequired(j){
+    if(!j || j.error !== 'login_required') return false;
+    auth.user = null;
+    showToast('로그인해야 작성할 수 있어요.');
+    refreshAuthUI();
+    return true;
+  }
+
   function setAuthUser(user){
     auth.user = user || null;
     if(auth.user){
       auth.notice = '';
       mergeFavorites();
-      fillAuthNicks();
     }
-    if(document.body.classList.contains('mypage-open')) renderMyPage();
+    refreshAuthUI();
   }
 
   function loadAuth(){
@@ -8414,7 +8526,7 @@
       auth.user = null;
       auth.notice = '';
       showToast('로그아웃했어요');
-      if(document.body.classList.contains('mypage-open')) renderMyPage();
+      refreshAuthUI();
     }).catch(function(){
       showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
     });
@@ -9504,6 +9616,9 @@
   refreshStars();
   paintHome();
   syncHomeBtn(document.querySelector('.panel.on') ? document.querySelector('.panel.on').id : 'p0');
+  /* 꿀팁 게시판 그리기 — 로그인 상태(IS_MINIAPP·auth)가 준비된 뒤에 그려야 안내 카드가 정상으로 나와요 */
+  renderPosts();
+  loadShared();
 
   /* 로그인 상태 불러오기 + /#my · auth_error 안내 열기 */
   (function(){
