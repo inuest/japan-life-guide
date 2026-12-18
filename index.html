@@ -1906,6 +1906,63 @@
     text-shadow:0 1px 3px rgba(255,255,255,.95), 0 0 10px rgba(255,255,255,.75);
   }
 
+  /* 홈 상단 히어로 캐러셀 */
+  .home-hero-carousel{margin:0 0 14px}
+  .hero-viewport{position:relative;overflow:hidden;border-radius:26px}
+  .hero-track{display:flex;will-change:transform;transition:transform .48s cubic-bezier(.22,.8,.28,1)}
+  .home-hero.hero-slide{
+    flex:0 0 100%;width:100%;min-width:0;margin:0;padding:20px 38px 18px 38px;
+    font-family:inherit;font-size:inherit;color:inherit;text-align:left;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
+    background:linear-gradient(158deg,#EFF5FC,#FFFFFF 78%);
+  }
+  .hero-slide:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .hero-slide .hk,.hero-slide .hh,.hero-slide .hd{display:block}
+  .home-hero.hero-slide-2{background:linear-gradient(150deg,#EAF7F1 0%,#F8FCFA 46%,#E7F1FB 100%)}
+  .home-hero.hero-slide-3{background:linear-gradient(150deg,#F1EEFB 0%,#FAF9FE 46%,#E9F2FC 100%)}
+  .home-hero.hero-slide-4{background:linear-gradient(150deg,#EAF6F2 0%,#F8FCFB 46%,#F3EEFA 100%)}
+  .hero-slide .h-deco{position:absolute;right:0;bottom:0;z-index:-1;width:34%;max-width:120px;height:auto;pointer-events:none;opacity:.82}
+  .hero-slide-2 .h-veil,.hero-slide-3 .h-veil,.hero-slide-4 .h-veil{
+    display:block;opacity:1;
+    background:linear-gradient(96deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.9) 55%, rgba(255,255,255,.56) 72%, rgba(255,255,255,0) 92%);
+  }
+  .hero-slide-2 .h-copy,.hero-slide-3 .h-copy,.hero-slide-4 .h-copy{max-width:78%}
+  .hero-slide .hd{font-weight:650}
+  .hero-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+    width:32px;height:32px;padding:0 0 2px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;
+    font-family:inherit;font-size:21px;font-weight:800;line-height:1;
+    color:#334155;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 2px 10px rgba(15,23,42,.14);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    -webkit-appearance:none;appearance:none;transition:transform .12s, background .15s;
+  }
+  .hero-nav.prev{left:6px}
+  .hero-nav.next{right:6px}
+  .hero-nav:active{transform:translateY(-50%) scale(.92);background:rgba(255,255,255,.92)}
+  .hero-nav:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .hero-dots{display:flex;justify-content:center;align-items:center;gap:2px;margin:7px 0 0}
+  .hero-dot{
+    width:22px;height:22px;padding:0;border:0;background:none;display:grid;place-items:center;
+    cursor:pointer;-webkit-appearance:none;appearance:none;
+  }
+  .hero-dot::before{content:"";display:block;width:6px;height:6px;border-radius:999px;background:var(--h-bar);transition:width .2s, background .2s}
+  .hero-dot[aria-current="true"]::before{width:17px;background:var(--accent)}
+  .hero-dot:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:999px}
+  @media (prefers-color-scheme: dark){
+    .hero-nav{color:#1E293B;background:rgba(255,255,255,.8);border-color:rgba(255,255,255,.9)}
+    .home-hero.hero-slide-2{background:linear-gradient(150deg,#E6F5EE 0%,#F5FBF8 46%,#E3EEF9 100%)}
+    .home-hero.hero-slide-3{background:linear-gradient(150deg,#EFEBFA 0%,#F9F8FE 46%,#E6F0FA 100%)}
+    .home-hero.hero-slide-4{background:linear-gradient(150deg,#E8F4F0 0%,#F7FBFA 46%,#F1ECF9 100%)}
+  }
+  @media (max-width:470px){
+    .home-hero.hero-slide{padding:18px 34px 16px 34px}
+    .hero-nav{width:30px;height:30px;font-size:19px}
+    .hero-nav.prev{left:4px}
+    .hero-nav.next{right:4px}
+  }
+
   .home-sec{display:flex;align-items:baseline;gap:7px;margin:18px 2px 10px}
   .home-sec h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-0.02em;color:var(--h-ink)}
   .home-sec .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--h-sub)}
@@ -2416,13 +2473,84 @@
 
   <!-- ============ 🏠 홈 (랜딩 화면) ============ -->
   <section class="panel on" id="p0" aria-label="홈">
-    <div class="home-hero">
-      <img class="h-art" src="hero-mint-sky.png" alt="" aria-hidden="true" decoding="async">
-      <span class="h-veil" aria-hidden="true"></span>
-      <div class="h-copy">
-        <p class="hk">🍀 유학생 첫 달에 필요한 것만</p>
-        <h2 class="hh">일본 생활,<br>더 이상 어렵지 않아요!</h2>
-        <p class="hd">유학생을 위한 모든 정보가 여기에 ✨</p>
+    <div class="home-hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="니혼메이트 추천 정보">
+      <div class="hero-viewport">
+        <div class="hero-track" id="heroTrack">
+          <button class="home-hero hero-slide hero-slide-1" type="button" data-hero-go="p1" data-hero-stage="1" aria-label="일본 생활 가이드 시작하기">
+            <img class="h-art" src="hero-mint-sky.png" alt="" aria-hidden="true" decoding="async">
+            <span class="h-veil" aria-hidden="true"></span>
+            <span class="h-copy">
+              <span class="hk">🍀 유학생 첫 달에 필요한 것만</span>
+              <span class="hh">일본 생활,<br>더 이상 어렵지 않아요!</span>
+              <span class="hd">유학생을 위한 모든 정보가 여기에 ✨</span>
+            </span>
+          </button>
+          <button class="home-hero hero-slide hero-slide-2" type="button" data-hero-go="p1view" data-hero-view="commuterPass" data-hero-stage="3" aria-label="정기통학권, 어떻게 만들지? 발급 순서 보기">
+            <svg class="h-deco" viewBox="0 0 150 130" aria-hidden="true" focusable="false">
+              <circle cx="112" cy="44" r="44" fill="#D8EFE5" opacity=".7"/>
+              <circle cx="36" cy="108" r="26" fill="#DCEBFA" opacity=".7"/>
+              <g transform="rotate(-8 75 65)">
+                <rect x="30" y="30" width="94" height="62" rx="12" fill="#FFFFFF" stroke="#9FD9C6" stroke-width="2"/>
+                <rect x="40" y="40" width="20" height="15" rx="4" fill="#F5D98B"/>
+                <rect x="40" y="64" width="60" height="6" rx="3" fill="#CFE7DE"/>
+                <rect x="40" y="75" width="40" height="6" rx="3" fill="#E3EEF7"/>
+                <text x="76" y="51" font-size="11" font-weight="800" fill="#248464" font-family="Pretendard, sans-serif">通学</text>
+              </g>
+            </svg>
+            <span class="h-veil" aria-hidden="true"></span>
+            <span class="h-copy">
+              <span class="hk">🚆 통학정기권</span>
+              <span class="hh">정기통학권,<br>어떻게 만들지?</span>
+              <span class="hd">학교 증명서·IC카드만 있으면 5분 완성 · 발급 순서 보기</span>
+            </span>
+          </button>
+          <button class="home-hero hero-slide hero-slide-3" type="button" data-hero-go="p2" aria-label="어떤 약을 먹어야 할지 모를 땐? 증상별 일본 약 추천">
+            <svg class="h-deco" viewBox="0 0 150 130" aria-hidden="true" focusable="false">
+              <circle cx="110" cy="46" r="46" fill="#E4DDF6" opacity=".7"/>
+              <circle cx="34" cy="104" r="26" fill="#DCEBFA" opacity=".7"/>
+              <g transform="rotate(-18 80 70)">
+                <rect x="42" y="42" width="72" height="56" rx="12" fill="#FFFFFF" stroke="#C9BCEB" stroke-width="2"/>
+                <circle cx="62" cy="62" r="10" fill="#F7E8B0"/><circle cx="88" cy="62" r="10" fill="#F7E8B0"/>
+                <circle cx="62" cy="82" r="10" fill="#CDE7DC"/><circle cx="88" cy="82" r="10" fill="#CDE7DC"/>
+              </g>
+              <g transform="rotate(24 116 96)">
+                <rect x="98" y="86" width="38" height="17" rx="8.5" fill="#FFFFFF" stroke="#9DB7E8" stroke-width="2"/>
+                <path d="M98 94.5a8.5 8.5 0 0 1 8.5-8.5h10.5v17h-10.5a8.5 8.5 0 0 1-8.5-8.5Z" fill="#CFE0FB"/>
+              </g>
+            </svg>
+            <span class="h-veil" aria-hidden="true"></span>
+            <span class="h-copy">
+              <span class="hk">💊 일본 약 가이드</span>
+              <span class="hh">어떤 약을 먹어야<br>할지 모를 땐?</span>
+              <span class="hd">증상별 일본 약 추천 &amp; 한국 반입 금지 체크</span>
+            </span>
+          </button>
+          <button class="home-hero hero-slide hero-slide-4" type="button" data-hero-go="p3" data-hero-sub="care" aria-label="세제·유연제, 한자가 헷갈릴 땐? 세제 구별표 보기">
+            <svg class="h-deco" viewBox="0 0 150 130" aria-hidden="true" focusable="false">
+              <circle cx="112" cy="46" r="44" fill="#D8EFE5" opacity=".7"/>
+              <circle cx="36" cy="104" r="27" fill="#E5DDF6" opacity=".7"/>
+              <rect x="58" y="28" width="26" height="14" rx="5" fill="#B9E5D2"/>
+              <path d="M54 46h34c4 0 7 3 8 7l6 30c2 12-5 22-17 22H57c-12 0-19-10-17-22l6-30c1-4 4-7 8-7Z" fill="#FFFFFF" stroke="#9FD9C6" stroke-width="2"/>
+              <rect x="48" y="68" width="46" height="20" rx="6" fill="#EAF7F1"/>
+              <text x="71" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="#248464" font-family="Pretendard, sans-serif">洗濯</text>
+              <circle cx="112" cy="28" r="5" fill="#D3ECE4"/><circle cx="124" cy="44" r="3.5" fill="#D9E9FA"/><circle cx="104" cy="16" r="3" fill="#E6DDF7"/>
+            </svg>
+            <span class="h-veil" aria-hidden="true"></span>
+            <span class="h-copy">
+              <span class="hk">🧴 세제·유연제</span>
+              <span class="hh">세제·유연제,<br>한자가 헷갈릴 땐?</span>
+              <span class="hd">사진과 한국어 뜻으로 한눈에 구별하기</span>
+            </span>
+          </button>
+        </div>
+        <button class="hero-nav prev" type="button" data-hero-nav="-1" aria-label="이전 배너">‹</button>
+        <button class="hero-nav next" type="button" data-hero-nav="1" aria-label="다음 배너">›</button>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="배너 선택">
+        <button class="hero-dot" type="button" role="tab" data-hero-dot="0" aria-label="1번째 배너" aria-current="true"></button>
+        <button class="hero-dot" type="button" role="tab" data-hero-dot="1" aria-label="2번째 배너"></button>
+        <button class="hero-dot" type="button" role="tab" data-hero-dot="2" aria-label="3번째 배너"></button>
+        <button class="hero-dot" type="button" role="tab" data-hero-dot="3" aria-label="4번째 배너"></button>
       </div>
     </div>
 
@@ -3331,7 +3459,7 @@
             </table>
           </div>
           <p class="city-note" id="bCityNote"></p>
-          <p class="b-fine">원룸 월세는 <b>총무성 令和5年 주택·토지통계조사</b>(2023-10, 20~29㎡ 평균, 관리비 별도)예요. 최저시급은 <b>厚生労働省 令和8年度 지역별 최저임금</b> — 도쿄·오사카 2026-10-01, 후쿠오카 2026-10-04 시행. 월 생활비는 이 앱 기준(집세+공과금+식비+간식+통신+교통+기타) 합계고, 집세 외 항목은 3개 도시 통계가 따로 없어 이 앱에서 잡은 추정치예요. 2026년 포털 1K 모집가로는 도쿄 8만~9만 · 오사카 6만 · 후쿠오카 5.5만 수준이라 실제 계약은 더 높을 수 있어요.</p>
+          <p class="b-fine">원룸 월세는 <b>총무성 令和5年 주택·토지통계조사</b>(2023-10, 20~29㎡ 평균, 관리비 별도)예요. 최저시급은 <b>厚生労働省 令和8年度 지역별 최저임금</b> — 도쿄·오사카 2026-10-01, 후쿠오카 2026-10-04 시행. 월 생활비는 이 앱 기준(집세+공과금+식비+간식+통신+교통+생활용품+기타) 합계고, 집세 외 항목은 3개 도시 통계가 따로 없어 이 앱에서 잡은 추정치예요. 2026년 포털 1K 모집가로는 도쿄 8만~9만 · 오사카 6만 · 후쿠오카 5.5만 수준이라 실제 계약은 더 높을 수 있어요.</p>
         </div>
 
         <div class="card">
@@ -8528,7 +8656,8 @@
       { key:'snack',     label:'간식·카페',     ja:'편의점·카페',      ico:'🍪', min:0, max:30000,  step:500,  def:10000,  group:'snack' },
       { key:'phone',     label:'통신비',        ja:'휴대폰·인터넷',     ico:'📱', min:0, max:15000,  step:500,  def:5000,   group:'etc'   },
       { key:'transport', label:'교통비',        ja:'전철·버스·정기권',  ico:'🚃', min:0, max:25000,  step:500,  def:10000,  group:'etc'   },
-      { key:'misc',      label:'생활용품·기타',  ja:'세제·잡화·구급약', ico:'🧴', min:0, max:40000,  step:1000, def:10000,  group:'etc'   }
+      { key:'misc',      label:'생활용품',       ja:'세제·잡화·구급약', ico:'🧴', min:0, max:40000,  step:1000, def:10000,  group:'etc'   },
+      { key:'etc',       label:'기타',          ja:'예비비·그 외 지출', ico:'🧾', min:0, max:50000,  step:1000, def:0,      group:'etc'   }
     ];
     var B_GROUPS = [
       { id:'rent',  label:'집세',           color:'#2D9D78' },
@@ -8541,9 +8670,9 @@
     var B_RATE_MIN = 500, B_RATE_MAX = 1500;
     var B_BASE_MAX = 350000, B_BASE_STEP = 5000;
     var B_PRESETS = [
-      { id:'save', name:'절약형',      v:{ rent:40000, utilities:7000,  food:24000, snack:4000,  phone:2500, transport:4000,  misc:5000  } },
-      { id:'avg',  name:'평균 유학생', v:{ rent:65000, utilities:12000, food:38000, snack:10000, phone:5000, transport:10000, misc:10000 } },
-      { id:'rich', name:'여유형',      v:{ rent:90000, utilities:15000, food:55000, snack:18000, phone:8000, transport:15000, misc:15000 } }
+      { id:'save', name:'절약형',      v:{ rent:40000, utilities:7000,  food:24000, snack:4000,  phone:2500, transport:4000,  misc:5000,  etc:0 } },
+      { id:'avg',  name:'평균 유학생', v:{ rent:65000, utilities:12000, food:38000, snack:10000, phone:5000, transport:10000, misc:10000, etc:0 } },
+      { id:'rich', name:'여유형',      v:{ rent:90000, utilities:15000, food:55000, snack:18000, phone:8000, transport:15000, misc:15000, etc:0 } }
     ];
     var PREFIX = 'budget.v1.';
 
@@ -8551,11 +8680,12 @@
        - rent: 총무성 令和5年 주택·토지통계조사(2023-10) 20〜29㎡ 빌린집 평망 월세
          도쿄23구 75,264 / 오사카시 53,842 / 후쿠오카시 46,656
        - wage: 후생노동성 令和8년도 지역별 최저임금 (도쿄·오사카 2026-10-01, 후쿠오카 2026-10-04 시행)
-       - utilities·food·snack·phone·transport·misc: 도시별 통계가 따로 없어 이 앱에서 잡은 추정치 */
+       - utilities·food·snack·phone·transport·misc: 도시별 통계가 따로 없어 이 앱에서 잡은 추정치
+       - etc(기타): 기본 0엔 — 사용자가 비상비·그 외 지출을 자유롭게 넣는 칸 */
     var B_CITIES = [
-      { id:'tokyo',   name:'도쿄',     ja:'東京', ico:'🗼', rent:75000, utilities:12000, food:38000, snack:10000, phone:5000, transport:10000, misc:10000, wage:1280 },
-      { id:'osaka',   name:'오사카',   ja:'大阪', ico:'🏯', rent:54000, utilities:11000, food:35000, snack:9000,  phone:5000, transport:8000,  misc:9000,  wage:1231 },
-      { id:'fukuoka', name:'후쿠오카', ja:'福岡', ico:'🍜', rent:47000, utilities:10000, food:33000, snack:9000,  phone:5000, transport:7000,  misc:9000,  wage:1114 }
+      { id:'tokyo',   name:'도쿄',     ja:'東京', ico:'🗼', rent:75000, utilities:12000, food:38000, snack:10000, phone:5000, transport:10000, misc:10000, etc:0, wage:1280 },
+      { id:'osaka',   name:'오사카',   ja:'大阪', ico:'🏯', rent:54000, utilities:11000, food:35000, snack:9000,  phone:5000, transport:8000,  misc:9000,  etc:0, wage:1231 },
+      { id:'fukuoka', name:'후쿠오카', ja:'福岡', ico:'🍜', rent:47000, utilities:10000, food:33000, snack:9000,  phone:5000, transport:7000,  misc:9000,  etc:0, wage:1114 }
     ];
 
     var presetWrap = document.getElementById('bPresets');
@@ -8916,7 +9046,7 @@
     function clearPreset(){ markPreset(null); }
 
     /* 도시 비교 */
-    function cityTotal(c){ return c.rent + c.utilities + c.food + c.snack + c.phone + c.transport + c.misc; }
+    function cityTotal(c){ return c.rent + c.utilities + c.food + c.snack + c.phone + c.transport + c.misc + c.etc; }
     function cityIncome(c){ return Math.round(c.wage * 28 * 52 / 12 / 1000) * 1000; }
     function markCity(id){
       if(cityWrap){
@@ -9673,7 +9803,7 @@
 
   function fmtNum(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
-  var BUD_DEF = { rent: 65000, utilities: 12000, food: 38000, snack: 10000, phone: 5000, transport: 10000, misc: 10000 };
+  var BUD_DEF = { rent: 65000, utilities: 12000, food: 38000, snack: 10000, phone: 5000, transport: 10000, misc: 10000, etc: 0 };
 
   function budgetSummary(){
     var rateRaw = parseInt(LS.get('budget.v1.rate'), 10);
@@ -10602,6 +10732,131 @@
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){ closeSwift(); }
   });
+
+  /* ---------- 🏠 홈 히어로 캐러셀 (자동 회전 · 화살표 · 스와이프) ---------- */
+  (function initHeroCarousel(){
+    var root = document.getElementById('heroCarousel');
+    var track = document.getElementById('heroTrack');
+    if(!root || !track) return;
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.hero-slide'));
+    var N = slides.length;
+    if(N < 2) return;
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hero-dot]'));
+    var vp = root.querySelector('.hero-viewport');
+
+    /* 양 끝에 복제 슬라이드를 붙여 마지막→처음도 끊기지 않고 옆으로 넘아가요 */
+    var firstClone = slides[0].cloneNode(true);
+    var lastClone = slides[N - 1].cloneNode(true);
+    [firstClone, lastClone].forEach(function(c){
+      c.classList.add('hero-clone');
+      c.setAttribute('aria-hidden','true');
+      c.setAttribute('tabindex','-1');
+    });
+    track.insertBefore(lastClone, slides[0]);
+    track.appendChild(firstClone);
+
+    var cur = 1;               /* 1..N이 진짜 슬라이드 */
+    var timer = null;
+    var DELAY = 4500;
+    var lastSwipe = 0;
+
+    function realIndex(){ return ((cur - 1) % N + N) % N; }
+    function paintDots(){
+      var ri = realIndex();
+      dots.forEach(function(d, i){
+        if(i === ri) d.setAttribute('aria-current','true');
+        else d.removeAttribute('aria-current');
+      });
+    }
+    function apply(animate){
+      if(animate){ track.style.transition = ''; }
+      else { track.style.transition = 'none'; }
+      track.style.transform = 'translateX(' + (-cur * 100) + '%)';
+      if(!animate){
+        void track.offsetWidth;
+        track.style.transition = '';
+      }
+      paintDots();
+    }
+    function goTo(idx, animate){ cur = idx; apply(animate); }
+    function normalize(){
+      if(cur === N + 1) goTo(1, false);
+      else if(cur === 0) goTo(N, false);
+    }
+    function next(){ normalize(); if(cur >= N + 1) return; goTo(cur + 1, true); }
+    function prev(){ normalize(); if(cur <= 0) return; goTo(cur - 1, true); }
+    function arm(){
+      if(timer) clearInterval(timer);
+      timer = setInterval(function(){
+        if(document.hidden) return;
+        next();
+      }, DELAY);
+    }
+    function userMove(dir){ normalize(); if(dir > 0) next(); else prev(); arm(); }
+
+    track.addEventListener('transitionend', function(e){
+      if(e.target !== track || e.propertyName !== 'transform') return;
+      normalize();
+      arm(); /* 자동 회전 타이머는 전환이 끝난 순간부터 다시 4.5초 */
+    });
+
+    root.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      var nav = t.closest('[data-hero-nav]');
+      if(nav){
+        e.preventDefault(); e.stopPropagation();
+        userMove(parseInt(nav.getAttribute('data-hero-nav'), 10) || 1);
+        return;
+      }
+      var dot = t.closest('[data-hero-dot]');
+      if(dot){
+        e.preventDefault(); e.stopPropagation();
+        var di = parseInt(dot.getAttribute('data-hero-dot'), 10);
+        if(!isNaN(di)){ normalize(); goTo(di + 1, true); arm(); }
+        return;
+      }
+      var slide = t.closest('.hero-slide');
+      if(slide){
+        e.preventDefault();
+        if(Date.now() - lastSwipe < 450) return;
+        var go = slide.getAttribute('data-hero-go');
+        if(!go) return;
+        var view = slide.getAttribute('data-hero-view');
+        var stage = slide.getAttribute('data-hero-stage');
+        var sub = slide.getAttribute('data-hero-sub') || '';
+        if(go === 'p1view' && view){ goP1View(view, stage); }
+        else if(go === 'p1' && stage){ goMenu('p1', sub); setStage(stage, true); }
+        else { goMenu(go, sub); }
+      }
+    });
+
+    /* 스와이프: 좌우로 40px 넘게 밀면 이전/다음 (타이머 리셋) */
+    var tx = 0, ty = 0, touching = false;
+    if(vp){
+      vp.addEventListener('touchstart', function(e){
+        if(!e.touches || !e.touches.length) return;
+        tx = e.touches[0].clientX; ty = e.touches[0].clientY; touching = true;
+      }, { passive:true });
+      vp.addEventListener('touchend', function(e){
+        if(!touching) return; touching = false;
+        var tt = e.changedTouches && e.changedTouches[0];
+        if(!tt) return;
+        var dx = tt.clientX - tx, dy = tt.clientY - ty;
+        if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
+          lastSwipe = Date.now();
+          userMove(dx < 0 ? 1 : -1);
+        }
+      }, { passive:true });
+    }
+
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden) arm();
+    });
+
+    apply(false);
+    arm();
+  })();
 
   /* 첫 화면: 저장된 별표를 반영 */
   refreshStars();
