@@ -1565,7 +1565,7 @@
     border-top:1px solid var(--line);
     padding:7px 8px calc(7px + env(safe-area-inset-bottom));
   }
-  .tabs-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+  .tabs-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
   .tab{
     font-family:inherit;background:none;border:0;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -1914,14 +1914,15 @@
   }
 
   /* 홈 상단 히어로 캐러셀 */
-  .home-hero-carousel{margin:0 0 14px}
-  .hero-viewport{position:relative;overflow:hidden;border-radius:26px}
+  .home-hero-carousel{margin:0 0 14px;border-radius:26px}
+  .hero-viewport{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 10px 26px rgba(15,23,42,.10)}
   .hero-track{display:flex;will-change:transform;transition:transform .48s cubic-bezier(.22,.8,.28,1)}
   .home-hero.hero-slide{
     flex:0 0 100%;width:100%;min-width:0;margin:0;padding:20px 38px 18px 38px;
     font-family:inherit;font-size:inherit;color:inherit;text-align:left;cursor:pointer;
     -webkit-appearance:none;appearance:none;
     background:linear-gradient(158deg,#EFF5FC,#FFFFFF 78%);
+    box-shadow:none;
   }
   .hero-slide:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .hero-slide .hk,.hero-slide .hh,.hero-slide .hd{display:block}
@@ -1969,6 +1970,29 @@
     .hero-nav.prev{left:4px}
     .hero-nav.next{right:4px}
   }
+
+  /* 홈 통합 검색창 (히어로 캐러셀과 '어디부터 볼까요?' 사이) */
+  .home-search{
+    display:flex;align-items:center;gap:8px;margin:0;padding:0 6px 0 13px;height:50px;
+    background:var(--surface);border:1.5px solid color-mix(in srgb,var(--accent) 26%, var(--line));
+    border-radius:16px;box-shadow:0 4px 14px rgba(45,157,120,.10);
+  }
+  .home-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%, transparent)}
+  .hs-ico{flex:none;font-size:16px;opacity:.72;line-height:1}
+  #homeQ{
+    flex:1;min-width:0;border:0;background:transparent;font-family:inherit;
+    font-size:14.5px;font-weight:650;color:var(--text);outline:none;padding:0;height:100%;
+    -webkit-appearance:none;appearance:none;
+  }
+  #homeQ::placeholder{color:var(--muted);font-weight:500}
+  #homeQ::-webkit-search-cancel-button,#homeQ::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .hs-btn{
+    flex:none;font-family:inherit;font-size:13px;font-weight:800;color:#fff;line-height:1;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0;border-radius:12px;
+    padding:11px 15px;cursor:pointer;white-space:nowrap;-webkit-appearance:none;appearance:none;
+  }
+  .hs-btn:active{transform:scale(.97)}
+  @media (prefers-color-scheme: dark){.hs-btn{color:#0b1220}}
 
   .home-sec{display:flex;align-items:baseline;gap:7px;margin:18px 2px 10px}
   .home-sec h2{font-size:15px;margin:0;font-weight:800;letter-spacing:-0.02em;color:var(--h-ink)}
@@ -2043,6 +2067,7 @@
   }
   @media (min-width:720px){
     .home-hero{min-height:300px;padding:30px 30px 26px;border-radius:28px}
+    .home-hero-carousel,.hero-viewport{border-radius:28px}
     .home-hero .hh{font-size:36px}
     .home-hero .h-copy{max-width:58%}
     .home-hero .hd{font-size:14px}
@@ -2560,6 +2585,11 @@
       </div>
     </div>
 
+    <form class="home-search" id="homeSearchForm" role="search" aria-label="통합 검색">
+      <span class="hs-ico" aria-hidden="true">🔍</span>
+      <input id="homeQ" type="search" autocomplete="off" inputmode="search" enterkeyhint="search" placeholder="약·세제·가게·입국·꿀팁 검색" aria-label="통합 검색어 입력">
+      <button class="hs-btn" type="submit">검색</button>
+    </form>
 
     <div class="home-sec">
       <h2>어디부터 볼까요?</h2>
@@ -2640,7 +2670,7 @@
 
     <footer class="end">
       <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
-      <p class="credit">니혼메이트 · 일본 생활 가이드<br>아래 <b>검색</b> 탭에서 무엇이든 찾고, 왼쪽 <b>홈</b> 탭이나 위쪽 로고를 누르면 이 화면으로 돌아와요.</p>
+      <p class="credit">니혼메이트 · 일본 생활 가이드<br>위 <b>검색창</b>에서 무엇이든 찾고, 왼쪽 <b>홈</b> 탭이나 위쪽 로고를 누르면 이 화면으로 돌아와요.</p>
     </footer>
   </section>
 
@@ -4476,9 +4506,6 @@
     <button class="tab on" type="button" data-nav="home" aria-current="page">
       <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10.6 12 4l8 6.6"/><path d="M5.8 9.7V20h12.4V9.7"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="tl">홈</span>
     </button>
-    <button class="tab" type="button" data-nav="search">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 3.9 3.9"/></svg></span><span class="tl">검색</span>
-    </button>
     <button class="tab tab-write" type="button" data-nav="write">
       <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></svg></span><span class="tl">글쓰기</span>
     </button>
@@ -4635,7 +4662,7 @@
       bc.textContent = (onMy || inDetail) ? '← 뒤로' : '← 홈';
       bc.setAttribute('aria-label', (onMy || inDetail) ? '이전 화면으로' : '홈으로');
     }
-    var active = onMy ? 'my' : (navTab === 'pSearch' ? 'search' : (navTab === 'p4' ? 'tips' : 'home'));
+    var active = onMy ? 'my' : (navTab === 'p4' ? 'tips' : 'home');
     navBtns.forEach(function(b){
       var on = b.getAttribute('data-nav') === active;
       b.classList.toggle('on', on);
@@ -4701,7 +4728,6 @@
     b.addEventListener('click', function(){
       var nav = b.getAttribute('data-nav');
       if(nav === 'home'){ goHome(); return; }
-      if(nav === 'search'){ openSearch(); return; }
       if(nav === 'write'){ openWrite(); return; }
       if(nav === 'tips'){ openTips(); return; }
       if(nav === 'my'){ openMyPage(); return; }
@@ -10565,6 +10591,21 @@
       var go = b.getAttribute('data-go');
       if(go === 'mypage'){ openMyPage(); return; }
       goMenu(go, b.getAttribute('data-sub') || '');
+    });
+  }
+  /* 홈 검색창 → 기존 통합 검색 화면을 바로 열어 결과를 보여줍니다 */
+  var homeSearchForm = document.getElementById('homeSearchForm');
+  var homeQEl = document.getElementById('homeQ');
+  function openSearchFor(q){
+    qCurrent = String(q == null ? '' : q).trim();
+    if(qInputEl){ qInputEl.value = qCurrent; }
+    if(qClearEl){ qClearEl.hidden = !qCurrent; }
+    openSearch();
+  }
+  if(homeSearchForm){
+    homeSearchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      openSearchFor((homeQEl && homeQEl.value) || '');
     });
   }
   renderSearch();
