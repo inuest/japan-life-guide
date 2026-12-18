@@ -5287,11 +5287,12 @@
   function revTime(at){
     var d = new Date(at);
     if(isNaN(d.getTime())) return '';
+    var yyyy = d.getFullYear();
     var mm = ('0' + (d.getMonth() + 1)).slice(-2);
     var dd = ('0' + d.getDate()).slice(-2);
     var hh = ('0' + d.getHours()).slice(-2);
     var mi = ('0' + d.getMinutes()).slice(-2);
-    return mm + '.' + dd + ' ' + hh + ':' + mi;
+    return yyyy + '.' + mm + '.' + dd + ' ' + hh + ':' + mi;
   }
 
   function readReviews(medId){
@@ -7308,9 +7309,10 @@
     if(p.at){
       var d = new Date(p.at);
       if(!isNaN(d.getTime())){
+        var yyyy = d.getFullYear();
         var mm = ('0'+(d.getMonth()+1)).slice(-2);
         var dd = ('0'+d.getDate()).slice(-2);
-        return mm + '.' + dd;
+        return yyyy + '.' + mm + '.' + dd;
       }
     }
     return p.date || '';
@@ -7329,7 +7331,7 @@
     if(h < 24) return h + '시간 전';
     var dd = Math.floor(h / 24);
     if(dd < 7) return dd + '일 전';
-    return ('0'+(d.getMonth()+1)).slice(-2) + '.' + ('0'+d.getDate()).slice(-2);
+    return d.getFullYear() + '.' + ('0'+(d.getMonth()+1)).slice(-2) + '.' + ('0'+d.getDate()).slice(-2);
   }
 
   function likeCount(p){
