@@ -1065,6 +1065,9 @@
   @media (prefers-color-scheme: dark){.p1ck-cnt{color:var(--accent)}}
   .p1ck-card .checks{margin:0}
   .p1ck-card .check .t{font-size:13.5px}
+  .p1ck-grp{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:12px 2px 6px}
+  .p1ck-grp:first-child{margin-top:0}
+  .p1ck-grp + .check{margin-top:0}
 
   .mini-steps{list-style:none;counter-reset:ms;margin:11px 0 2px;padding:0}
   .mini-steps li{counter-increment:ms;position:relative;padding:0 0 0 27px;margin:0 0 8px;font-size:13.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
@@ -2826,10 +2829,24 @@
           <div class="p1ck-card">
             <div class="p1ck-head">
               <span class="p1ck-ico" aria-hidden="true">🎒</span>
-              <span class="p1ck-tb"><b>여권 · COE · 입학허가서 챙기기</b><small>출국 전 가방에 넣어둘 것</small></span>
-              <span class="p1ck-cnt" id="cntPre">0 / 7</span>
+              <span class="p1ck-tb"><b>출국 전 준비 체크리스트</b><small>알바·전화번호·송금 준비 + 가방에 넣어둘 것</small></span>
+              <span class="p1ck-cnt" id="cntPre">0 / 10</span>
             </div>
             <div class="checks" data-group="pre">
+                            <div class="p1ck-grp">미리 정해두기</div>
+                            <div class="check" data-key="prep.job" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">일본에서 알바 예정이라면 (자격외활동허가 준비)</span><span class="d">자격외활동허가 신청서 미리 출력·기입 → 공항에서 함께 내기</span></span>
+                            </div>
+                            <div class="check" data-key="prep.phone" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">현재 한국 전화번호 처리 (일시정지·알뜰폰 전환 등)</span><span class="d">한국 은행·카카오 인증문자를 계속 받으려면</span></span>
+                            </div>
+                            <div class="check" data-key="prep.remit" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">한국 → 일본 돈 송금 방법 정하기</span><span class="d">트래블월렛·트래블로그 · MOIN / Wise</span></span>
+                            </div>
+                            <div class="p1ck-grp">가방에 넣어둘 것</div>
                             <div class="check" data-key="airport.cert" role="checkbox" tabindex="0" aria-checked="false">
                               <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
                               <span class="txt"><span class="t">재류자격인정증명서 원본 챙기기</span><span class="d">在留資格認定証明書 · 사본이 아니라 원본이에요</span></span>
@@ -4787,6 +4804,21 @@
     });
     return done + ' / ' + els.length;
   }
+  /* 출국 전 준비 카드의 체크박스(prep.job·prep.phone·prep.remit)와 체크리스트 항목을 같은 저장값으로 맞춘다 */
+  function paintPrepState(key){
+    var on = LS.get(key) === '1';
+    var btn = document.querySelector('[data-prep-check="' + key + '"]');
+    if(btn){
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      var card = btn.closest ? btn.closest('.prep-card') : null;
+      if(card) card.classList.toggle('is-done', on);
+    }
+    var ck = document.querySelector('.checks[data-group="pre"] .check[data-key="' + key + '"]');
+    if(ck){
+      ck.setAttribute('aria-checked', on ? 'true' : 'false');
+      paintCheck(ck);
+    }
+  }
   function paintProgress(){
     var total = checks.length;
     var done = checks.filter(function(c){ return c.getAttribute('aria-checked') === 'true'; }).length;
@@ -4799,7 +4831,7 @@
   }
 
   checks.forEach(function(el){
-    var key = 'airport.' + el.dataset.key.split('.')[1];
+    var key = el.dataset.key;
     if(LS.get(key) === '1'){
       el.setAttribute('aria-checked','true');
       paintCheck(el);
@@ -4809,6 +4841,7 @@
       el.setAttribute('aria-checked', next ? 'true' : 'false');
       paintCheck(el);
       LS.set(key, next ? '1' : '0');
+      if(key.indexOf('prep.') === 0){ paintPrepState(key); }
       paintProgress();
     }
     el.addEventListener('click', function(e){
@@ -4832,12 +4865,15 @@
       if(card) card.classList.toggle('is-done', btn.getAttribute('aria-checked') === 'true');
     }
     if(LS.get(key) === '1'){ btn.setAttribute('aria-checked', 'true'); paintPrepCk(); }
+    paintPrepState(key);
     btn.addEventListener('click', function(e){
       e.stopPropagation();
       var next = btn.getAttribute('aria-checked') !== 'true';
       btn.setAttribute('aria-checked', next ? 'true' : 'false');
       LS.set(key, next ? '1' : '0');
       paintPrepCk();
+      paintPrepState(key);
+      paintProgress();
     });
   });
 
