@@ -6803,21 +6803,6 @@
   var openThreads = {};
   var lastList = [];
 
-  var EXAMPLES = [
-    { id:'ex-airport', nick:'아이우에오', cat:'airport', tag:'good', date:'12.01', likes:12,
-      title:'공항에서 資格外活動許可 같이 내면 알바 허가 끝납니다',
-      body:'입국심사 때 여권에 신청서 끼워서 같이 내면 재류카드 뒷면에 바로 기재돼요. 나중에 출입국청 안 가도 됨. 신청서는 미리 출력해 가세요 — 공항에도 있지만 줄 서서 받으면 늦어요.' },
-    { id:'ex-care', nick:'익명 유학생', cat:'care', tag:'wish', date:'11.30', likes:8,
-      title:'柔軟剤를 세제인 줄 알고 빨래했던 썰',
-      body:'「洗濯用」은 세제, 「柔軟剤」는 마지막 헹굼에 넣는 섬유유연제예요. 병 색만 보고 샀다가 옷에서 거품이 안 빠져서 한참 헹궜어요… 한자 한 자만 확인하면 안 헷갈려요.' },
-    { id:'ex-med', nick:'약사한테 물어본 사람', cat:'med', tag:'good', date:'11.28', likes:15,
-      title:'약국에서 이 한마디면 졸음약 피할 수 있어요',
-      body:'「眠くなりにくいものは ありますか？」라고 하면 ロキソニンS나 アレグラFX처럼 졸음 성분 없는 걸로 골라주세요. 第1類는 카운터에서 설명 듣고 살 수 있어요. イブA錠은 진정 성분이 있어서 밤에 먹는 게 좋다고 하셨어요.' },
-    { id:'ex-life', nick:'익명 유학생', cat:'life', tag:'wish', date:'11.25', likes:6,
-      title:'편의점 「温めますか？」에 굳지 않기',
-      body:'도시락 살 때 「お弁当、温めますか？」라고 물어봐요. 따뜻하게 원하면 「お願いします」, 아니면 「大丈夫です」. 이거 모르고 그냥 서 있으면 줄이 밀려요 ㅋㅋ' }
-  ];
-
   var postList = document.getElementById('postList');
   var p4Note = document.getElementById('p4Note');
   var communityFilter = 'all';
@@ -6916,10 +6901,7 @@
     var loc = readPosts().filter(function(p){ return !seen[sameKey(p.title, p.body)]; });
     var mine = sp.concat(loc);
     mine.sort(function(a,b){ return (b.at||0) - (a.at||0); });
-    var have = {};
-    shared.tips.forEach(function(t){ have[t.id] = 1; });
-    /* 예시 4장은 서버에도 들어 있어요 — 서버 목록에 있으면 화면 코드의 사본은 숨깁니다 */
-    return mine.concat(EXAMPLES.filter(function(e){ return !have[e.id]; }));
+    return mine;
   }
 
   function postById(id){
@@ -7032,7 +7014,10 @@
     if(!raw) return null;
     try {
       var o = JSON.parse(raw);
-      return o && Array.isArray(o.tips) ? o : null;
+      if(!o || !Array.isArray(o.tips)) return null;
+      /* 예전에 캐시에 담겼던 예시 글(ex-*)은 지워진 뒤에도 다시 보이지 않게 거릅니다 */
+      o.tips = o.tips.filter(function(t){ return t && String(t.id || '').indexOf('ex-') !== 0; });
+      return o;
     } catch(e){ return null; }
   }
 
