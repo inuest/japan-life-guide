@@ -7129,7 +7129,8 @@
       headers: headers,
       body: opts.body,
       cache: 'no-store',
-      credentials: 'omit'
+      /* 같은 주소(nihonmate.pages.dev)에서는 로그인 쿠키(nm_session)를 함께 보내 내 글·후기가 로그인 계정에 묶이게 해요 */
+      credentials: !API_BASE ? 'same-origin' : 'omit'
     }).then(function(r){
       return r.json().then(function(j){ return { status:r.status, body:j }; }, function(){ return { status:r.status, body:null }; });
     });
