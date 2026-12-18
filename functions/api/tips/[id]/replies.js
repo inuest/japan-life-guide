@@ -12,6 +12,7 @@ import {
   readJson,
   newId,
   loginRequired,
+  nicknameRequired,
   readToken,
   honeypotHit,
   linkCount,
@@ -40,13 +41,15 @@ export async function onRequestPost(context) {
     await ensureSchema(db);
     const user = await getSessionUser(context.request, context.env, db);
     if (!user) return loginRequired();
+    if (!user.nickname_set) return nicknameRequired();
 
     const payload = await readJson(context.request);
     if (!payload) return json({ ok: false, error: 'bad_request', message: '요청을 읽지 못했어요.' }, 400);
     if (honeypotHit(payload)) return spamRejected();
 
     const body = clean(payload.body, 1000);
-    const author = clean(payload.author, 24) || clean(user.nickname, 24) || '익명';
+    /* 작성자 이름은 화면이 보낸 값이 아니라 로그인 계정에 정해둔 닉네임을 써요 */
+    const author = clean(user.nickname, 24) || '익명';
     const token = readToken(context.request, payload);
     if (!body) return json({ ok: false, error: 'body_required', message: '답글 내용을 적어주세요.' }, 400);
     if (linkCount(body) > 2) return tooManyLinks();

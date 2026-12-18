@@ -10,6 +10,17 @@ export const SESSION_COOKIE = 'nm_session';
 export const STATE_COOKIE = 'nm_oauth_state';
 export const SESSION_SECONDS = 30 * 24 * 60 * 60; /* 30일 */
 
+/* 닉네임은 한 달(30일)에 한 번만 바꿀 수 있어요 */
+export const NICKNAME_CHANGE_DAYS = 30;
+export const NICKNAME_COOLDOWN_MS = NICKNAME_CHANGE_DAYS * 24 * 60 * 60 * 1000;
+
+export function nextNicknameChangeAt(changedAt) {
+  if (!changedAt) return null;
+  const t = Date.parse(changedAt);
+  if (isNaN(t)) return null;
+  return new Date(t + NICKNAME_COOLDOWN_MS).toISOString();
+}
+
 const ID_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
 /* 환경변수에 딸려 들어온 앞뒤 공백·줄바꿈·BOM을 지워요. 없으면 빈 문자열. */
@@ -127,7 +138,8 @@ export async function getSessionUser(request, env, db) {
   try {
     row = await db
       .prepare(
-        'SELECT u.id AS id, u.provider AS provider, u.nickname AS nickname, s.expires_at AS expires_at ' +
+        'SELECT u.id AS id, u.provider AS provider, u.nickname AS nickname, ' +
+          'u.nickname_set AS nickname_set, u.nickname_changed_at AS nickname_changed_at, s.expires_at AS expires_at ' +
           'FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ? LIMIT 1'
       )
       .bind(sid)
@@ -142,25 +154,37 @@ export async function getSessionUser(request, env, db) {
     } catch (e) {}
     return null;
   }
-  return { id: row.id, provider: row.provider, nickname: row.nickname };
+  const nickSet = !!row.nickname_set;
+  const changedAt = row.nickname_changed_at || null;
+  return {
+    id: row.id,
+    provider: row.provider,
+    nickname: row.nickname,
+    nickname_set: nickSet,
+    nickname_changed_at: changedAt,
+    next_nickname_change_at: nickSet ? nextNicknameChangeAt(changedAt) : null
+  };
 }
 
-/* (provider, provider_id)가 같으면 같은 회원으로 보고 닉네임만 새로 맞춰요. */
+/* (provider, provider_id)가 같으면 같은 회원으로 보고, 사용자가 직접 닉네임을 정하기 전(nickname_set=0)에만
+   소셜 프로필 이름을 따라 바꿔요. 한 번 정한 닉네임은 다음 로그인 때 덮어쓰지 않아요. */
 export async function upsertUser(db, provider, providerId, nickname) {
   const now = new Date().toISOString();
   const existing = await db
-    .prepare('SELECT id FROM users WHERE provider = ? AND provider_id = ? LIMIT 1')
+    .prepare('SELECT id, nickname_set, nickname FROM users WHERE provider = ? AND provider_id = ? LIMIT 1')
     .bind(provider, providerId)
     .first();
   if (existing && existing.id) {
-    await db.prepare('UPDATE users SET nickname = ? WHERE id = ?').bind(nickname, existing.id).run();
+    if (!existing.nickname_set) {
+      await db.prepare('UPDATE users SET nickname = ? WHERE id = ?').bind(nickname, existing.id).run();
+    }
     return existing.id;
   }
   const id = 'u' + randomHex(12);
   try {
     await db
       .prepare(
-        'INSERT INTO users (id, provider, provider_id, nickname, created_at) VALUES (?, ?, ?, ?, ?)'
+        'INSERT INTO users (id, provider, provider_id, nickname, nickname_set, nickname_changed_at, created_at) VALUES (?, ?, ?, ?, 0, NULL, ?)'
       )
       .bind(id, provider, providerId, nickname, now)
       .run();

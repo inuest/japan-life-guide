@@ -53,6 +53,8 @@ const DDL = [
      provider TEXT NOT NULL,
      provider_id TEXT NOT NULL,
      nickname TEXT NOT NULL,
+     nickname_set INTEGER NOT NULL DEFAULT 0,
+     nickname_changed_at TEXT,
      created_at TEXT NOT NULL,
      UNIQUE(provider, provider_id)
    )`,
@@ -77,7 +79,10 @@ const ADD_COLUMNS = [
   /* 로그인한 사용자가 쓴 글·답글·후기 — 다른 기기에서도 내 것으로 보이게 */
   ['tips', 'user_id', 'TEXT'],
   ['tip_replies', 'user_id', 'TEXT'],
-  ['product_reviews', 'user_id', 'TEXT']
+  ['product_reviews', 'user_id', 'TEXT'],
+  /* 닉네임: 사용자가 직접 정했는지(nickname_set) · 마지막 변경 시각(30일에 한 번 제한) */
+  ['users', 'nickname_set', 'INTEGER NOT NULL DEFAULT 0'],
+  ['users', 'nickname_changed_at', 'TEXT']
 ];
 
 /* 같은 인스턴스에서 두 번 만들지 않도록 약속을 기억해 둬요. */
@@ -100,6 +105,12 @@ export async function ensureSchema(db) {
       /* 이미 있는 칸이면 그대로 씁니다 */
     }
   }
+  /* 사용자가 직접 정한 닉네임끼리는 대소문자 구분 없이 겹치지 않게 (임시 프로필명 nickname_set=0은 겹칠 수 있어요) */
+  try {
+    await db
+      .prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_nickname_nocase ON users(LOWER(nickname)) WHERE nickname_set = 1')
+      .run();
+  } catch (e) {}
   schemaReady = true;
 }
 
@@ -136,6 +147,11 @@ export function dbMissing() {
 /* 글·답글·후기 쓰기는 로그인한 사람만 (읽기·도움돼요는 그대로 열려 있음) */
 export function loginRequired() {
   return json({ ok: false, error: 'login_required', message: '로그인해야 작성할 수 있어요.' }, 401);
+}
+
+/* 로그인은 했지만 아직 닉네임을 정하지 않은 사람이 글을 쓰려 할 때 */
+export function nicknameRequired() {
+  return json({ ok: false, error: 'nickname_required', message: '먼저 닉네임을 정해주세요.' }, 403);
 }
 
 /* 남의 글을 고치거나 지우려 할 때의 공통 403 응답 */

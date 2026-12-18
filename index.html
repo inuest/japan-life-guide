@@ -544,10 +544,13 @@
   .dm-btn.cancel{color:var(--muted)}
   .dm-btn.danger{background:#D5483F;border-color:#D5483F;color:#fff;box-shadow:0 5px 14px rgba(213,72,63,.22)}
   .dm-btn.danger[disabled]{opacity:.6;cursor:default;box-shadow:none}
+  .dm-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 14px rgba(45,157,120,.22)}
+  .dm-btn.primary[disabled]{opacity:.6;cursor:default;box-shadow:none}
   @media (prefers-color-scheme: dark){
     .dm-wrap{background:rgba(4,8,8,.62)}
     .dm-btn.danger{background:#E2695F;border-color:#E2695F;color:#2A0E0B;box-shadow:0 5px 14px rgba(226,105,95,.16)}
     .dm-btn.danger[disabled]{opacity:.62}
+    .dm-btn.primary{color:#0b1220}
   }
   body.dm-open{overflow:hidden}
 
@@ -1571,6 +1574,7 @@
   @media (prefers-color-scheme: dark){
     .check .box svg{stroke:#0d1220}
     .prep-ck .box svg{stroke:#0d1220}
+    .nick-save{color:#0b1220}
     .mark[aria-pressed="true"]{color:#08281d}
     .like[aria-pressed="true"]{color:#08281d}
     .submit-btn{color:#0b1220}
@@ -2170,6 +2174,42 @@
   .lgate .acc-btn{min-height:44px;padding:9px 12px;border-radius:12px;font-size:13px}
   .lgate-link{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#0F766E;text-decoration:none;word-break:break-all}
   @media (prefers-color-scheme: dark){.lgate-link{color:#6EE7C0}}
+
+  /* 닉네임 정하기 · 변경 */
+  .nick-card{margin:10px 0 0;padding:11px 11px 10px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--p-line)}
+  @media (prefers-color-scheme: dark){.nick-card{background:rgba(255,255,255,.05)}}
+  .nick-card-head{display:flex;align-items:center;gap:6px;margin:0 0 4px}
+  .nick-card-head .em{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1;background:var(--p-blue)}
+  .nick-card-head b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--p-ink)}
+  .nick-card-desc{margin:0 0 9px;font-size:11.5px;line-height:1.55;color:var(--p-sub);word-break:keep-all}
+  .nick-form{margin:0}
+  .nick-row{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
+  .nick-input{
+    flex:1;min-width:0;font-family:inherit;font-size:13.5px;font-weight:650;color:var(--text);
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none;
+  }
+  .nick-input:focus{border-color:var(--accent)}
+  .nick-save{
+    flex:none;font-family:inherit;font-size:12.5px;font-weight:800;color:#fff;background:var(--accent);
+    border:0;border-radius:10px;padding:9px 13px;cursor:pointer;white-space:nowrap;
+  }
+  .nick-save:disabled{opacity:.6}
+  .nick-cancel{
+    flex:none;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap;
+  }
+  .nick-hint{margin:6px 2px 0;font-size:11px;line-height:1.5;color:var(--muted);word-break:keep-all}
+  .nick-err{margin:6px 2px 0;font-size:11.5px;font-weight:750;line-height:1.5;color:var(--danger-text);word-break:keep-all}
+  .nick-change-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:9px 0 0}
+  .nick-change-btn{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--text);background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap;
+  }
+  .nick-change-btn:disabled{opacity:.55;cursor:default;color:var(--muted)}
+  .nick-change-btn:active:not(:disabled){transform:scale(.97)}
+  .nick-change-hint{font-size:11px;line-height:1.45;color:var(--p-sub);font-weight:650;word-break:keep-all}
+  .reply-nick[readonly],#cNick[readonly],#cRevNick[readonly]{color:var(--muted);background:var(--surface);cursor:default}
+  @media (prefers-color-scheme: dark){.nick-save{color:#0b1220}}
 
   /* 섹션 카드 */
   .mp-grid{display:grid;gap:10px;align-items:start;margin:0 0 10px}
@@ -4521,10 +4561,12 @@
     var openNow = (form && !form.hasAttribute('hidden')) || (gate && !gate.hasAttribute('hidden'));
     if(!openNow && toggle){ toggle.click(); }
     fillAuthNicks();
-    var ct = document.getElementById('cTitle');
+    var formOpen = !!(form && !form.hasAttribute('hidden'));
+    var ct = formOpen ? document.getElementById('cTitle') : null;
     if(ct){ setTimeout(function(){ try { ct.focus(); } catch(e){} }, 80); }
-    var target = (form && !form.hasAttribute('hidden')) ? form : gate;
+    var target = formOpen ? form : gate;
     if(target && target.scrollIntoView){ setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
+    if(!formOpen && gate){ var ni = gate.querySelector('[data-nick-input]'); if(ni){ setTimeout(function(){ try { ni.focus(); } catch(e){} }, 120); } }
   }
 
   navBtns.forEach(function(b){
@@ -5906,7 +5948,7 @@
 
   /* 세제 후기 작성 자리 — 비로그인이면 입력 폼 대신 로그인 안내 카드 */
   function careReviewWriteHTML(){
-    if(!canWritePost()) return loginGateHTML();
+    if(!canWritePost()) return writeGateHTML();
     return '<div class="rev-chips" id="cRevTags" role="group" aria-label="후기 태그 고르기">'+
         CARE_REV_TAGS.map(function(t){
           return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
@@ -6170,7 +6212,7 @@
     var st = document.getElementById('cRevStatus');
     var hp = document.getElementById('cRevHp');
     if(!tagWrap || !ta || !addBtn || !st) return;
-    if(nick && auth.user && auth.user.nickname && !nick.value){ nick.value = auth.user.nickname; }
+    if(nick && auth.user && auth.user.nickname){ nick.value = auth.user.nickname; nick.readOnly = true; }
 
     var picked = [];
     tagWrap.querySelectorAll('.rev-chip').forEach(function(c){
@@ -7732,12 +7774,12 @@
         replyListHTML(rp, p.id)+
         (canWritePost()
           ? '<form class="reply-form" data-tip="'+id+'">'+
-              '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)" value="'+esc((auth.user && auth.user.nickname) || '')+'">'+
+              '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)" value="'+esc((auth.user && auth.user.nickname) || '')+'"'+(auth.user ? ' readonly' : '')+'>'+ 
               '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
               '<button class="reply-send" type="submit">등록</button>'+
               '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
             '</form>'
-          : loginGateHTML())+
+          : writeGateHTML())+
       '</div>'+
     '</article>';
   }
@@ -7839,26 +7881,42 @@
     if(rdelBtn){ onDeleteReply(rdelBtn); }
   });
 
-  /* ---------- 삭제 확인 모달 (앱 화면에는 확인 창이 없어서 직접 그립니다) ---------- */
+  /* ---------- 확인 모달 (삭제 · 로그아웃 — 앱 화면에는 확인 창이 없어서 직접 그립니다) ---------- */
   var delModal = document.getElementById('delModal');
+  var delTitleEl = document.getElementById('delTitle');
   var delSubEl = document.getElementById('delSub');
   var delOkBtn = document.getElementById('delOk');
   var delCancelBtn = document.getElementById('delCancel');
   var delJob = null;
+  var delBusyLabel = '지우는 중…';
 
   function deleteModalOpen(){
     return !!(delModal && !delModal.hasAttribute('hidden'));
   }
 
-  function openDeleteModal(sub, job){
+  function openConfirmModal(o, job){
     if(!delModal){ job(function(){}); return; }
-    if(delSubEl) delSubEl.textContent = sub || '삭제한 글과 답글은 되돌릴 수 없어요.';
+    o = o || {};
+    if(delTitleEl) delTitleEl.textContent = o.title || '정말로 삭제하시겠습니까?';
+    if(delSubEl) delSubEl.textContent = o.sub || '삭제한 글과 답글은 되돌릴 수 없어요.';
+    delOkBtn.className = 'dm-btn ' + (o.danger === false ? 'primary' : 'danger');
+    delBusyLabel = o.busy || '지우는 중…';
     delOkBtn.disabled = false;
-    delOkBtn.textContent = '삭제';
+    delOkBtn.textContent = o.ok || '삭제';
     delJob = job;
     delModal.removeAttribute('hidden');
     document.body.classList.add('dm-open');
     try { delCancelBtn.focus(); } catch(e){}
+  }
+
+  function openDeleteModal(sub, job){
+    openConfirmModal({ title:'정말로 삭제하시겠습니까?', sub:sub || '삭제한 글과 답글은 되돌릴 수 없어요.', ok:'삭제', busy:'지우는 중…', danger:true }, job);
+  }
+
+  function openLogoutModal(){
+    openConfirmModal({ title:'정말로 로그아웃하시겠습니까?', sub:'찜 목록과 내 글은 그대로 남아 있고, 다시 로그인하면 이어서 볼 수 있어요.', ok:'로그아웃', busy:'로그아웃 중…', danger:false }, function(done){
+      logoutAuth(done);
+    });
   }
 
   function closeDeleteModal(){
@@ -7887,7 +7945,7 @@
       if(delOkBtn.disabled || !delJob) return;
       var job = delJob;
       delOkBtn.disabled = true;
-      delOkBtn.textContent = '지우는 중…';
+      delOkBtn.textContent = delBusyLabel;
       job(function(){ closeDeleteModal(); });
     });
   }
@@ -8322,7 +8380,7 @@
     } else {
       composer.setAttribute('hidden','');
       if(composeGate){
-        composeGate.innerHTML = loginGateHTML();
+        composeGate.innerHTML = writeGateHTML();
         composeGate.removeAttribute('hidden');
       }
     }
@@ -8340,7 +8398,7 @@
       fillAuthNicks();
     } else {
       composer.setAttribute('hidden','');
-      composeGate.innerHTML = loginGateHTML();
+      composeGate.innerHTML = writeGateHTML();
       composeGate.removeAttribute('hidden');
     }
     composeToggle.textContent = '− 접기';
@@ -9095,6 +9153,7 @@
   var KAKAO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.79 1.82 5.24 4.56 6.64-.2 1.08-.74 2.55-1.02 3.02-.34.58.2 1.2.84.84.9-.5 2.86-1.76 3.74-2.34.61.09 1.24.14 1.88.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>';
 
   var auth = { loaded:false, user:null, providers:{ google:false, kakao:false }, notice:'' };
+  var nickEditOpen = false;
 
   function authOrigin(){
     try {
@@ -9198,9 +9257,117 @@
   }
 
   /* 글·답글·세제 후기 쓰기는 로그인한 사람만 (읽기·도움돼요는 그대로) */
-  function canWritePost(){
+  function hasLogin(){
     return !IS_MINIAPP && !!(auth && auth.user);
   }
+  function canWritePost(){
+    return hasLogin() && !!auth.user.nickname_set;
+  }
+
+  /* UTC ISO → 일본 시간 기준 YYYY.MM.DD */
+  function jstDateLabel(iso){
+    var t = Date.parse(iso || '');
+    if(!iso || isNaN(t)) return '';
+    var d = new Date(t + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + '.' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '.' + ('0' + d.getUTCDate()).slice(-2);
+  }
+
+  function nickFormHTML(mode){
+    var isChange = mode === 'change';
+    var cur = (auth.user && auth.user.nickname) || '';
+    return '<form class="nick-form" data-nick-form="' + mode + '" autocomplete="off">' +
+      '<div class="nick-row">' +
+        '<input class="nick-input" type="text" data-nick-input maxlength="12" minlength="2" placeholder="닉네임 (2~12자)" aria-label="닉네임" value="' + esc(isChange ? cur : '') + '">' +
+        (isChange ? '<button class="nick-cancel" type="button" data-nick-cancel="1">취소</button>' : '') +
+        '<button class="nick-save" type="submit">' + (isChange ? '저장' : '닉네임 정하기') + '</button>' +
+      '</div>' +
+      '<p class="nick-hint">2~12자 · 글·답글·후기에 이 닉네임으로 표시돼요. 한 달(30일)에 한 번만 바꿀 수 있어요.</p>' +
+      '<p class="nick-err" data-nick-err role="alert" hidden></p>' +
+    '</form>';
+  }
+
+  function nicknameGateHTML(){
+    return '<div class="lgate nk-gate" role="note">' +
+      '<div class="lgate-head"><span class="lgate-ico" aria-hidden="true">✏️</span><b>먼저 닉네임을 정해주세요</b></div>' +
+      '<p class="lgate-desc">글·답글·후기를 남기려면 닉네임이 필요해요. 한 달(30일)에 한 번만 바꿀 수 있어요.</p>' +
+      nickFormHTML('setup') +
+    '</div>';
+  }
+
+  /* 로그인하지 않았거나, 로그인은 했는데 아직 닉네임을 정하지 않았을 때 쓰기 자리에 보여줄 안내 */
+  function writeGateHTML(){
+    if(hasLogin() && !auth.user.nickname_set) return nicknameGateHTML();
+    return loginGateHTML();
+  }
+
+  function showNickError(form, msg){
+    var el = form ? form.querySelector('[data-nick-err]') : null;
+    if(!el) return;
+    el.textContent = msg || '';
+    if(msg){ el.removeAttribute('hidden'); } else { el.setAttribute('hidden',''); }
+  }
+
+  function submitNicknameForm(form){
+    if(!form || form.getAttribute('data-saving') === '1') return;
+    var input = form.querySelector('[data-nick-input]');
+    var btn = form.querySelector('.nick-save');
+    var raw = (input && input.value) || '';
+    if(/[\r\n]/.test(raw)){
+      showNickError(form, '닉네임은 한 줄로 2~12자로 적어주세요.');
+      if(input) input.focus();
+      return;
+    }
+    var nickname = raw.replace(/[\t]/g, ' ').replace(/\s+/g, ' ').trim();
+    var chars = Array.from(nickname);
+    if(chars.length < 2 || chars.length > 12){
+      showNickError(form, '닉네임은 2~12자로 적어주세요.');
+      if(input) input.focus();
+      return;
+    }
+    showNickError(form, '');
+    var wasSet = !!(auth.user && auth.user.nickname_set);
+    form.setAttribute('data-saving','1');
+    if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    authFetch('/api/auth/nickname', {
+      method:'PATCH',
+      body: JSON.stringify({ nickname: nickname })
+    }).then(function(res){
+      form.removeAttribute('data-saving');
+      var j = res.body;
+      if(j && j.ok && j.user){
+        auth.user = j.user;
+        auth.notice = '';
+        nickEditOpen = false;
+        showToast(wasSet ? '닉네임을 바꿨어요' : '닉네임을 정했어요');
+        refreshAuthUI();
+        try { loadShared(); } catch(e){}
+        if(typeof careRev !== 'undefined' && careRev && careRev.mk){ loadCareReviews(careRev.mk); }
+        try { if(document.body.classList.contains('mypage-open')) renderMyPage(); } catch(e){}
+        return;
+      }
+      if(btn){ btn.disabled = false; btn.textContent = '저장'; }
+      if(j && j.error === 'login_required'){
+        auth.user = null;
+        showToast(apiMessage(j, '로그인해야 작성할 수 있어요.'));
+        refreshAuthUI();
+        return;
+      }
+      var msg = apiMessage(j, '닉네임을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      showNickError(form, msg);
+      if(j && (j.error === 'nickname_taken' || j.error === 'bad_nickname')){ if(input) input.focus(); }
+    }).catch(function(){
+      form.removeAttribute('data-saving');
+      if(btn){ btn.disabled = false; btn.textContent = '저장'; }
+      showNickError(form, '연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  document.addEventListener('submit', function(e){
+    var nf = (e.target && e.target.closest) ? e.target.closest('.nick-form') : null;
+    if(!nf) return;
+    e.preventDefault();
+    submitNicknameForm(nf);
+  });
 
   function loginGateHTML(){
     var mini = !!IS_MINIAPP;
@@ -9230,10 +9397,22 @@
     if(document.body.classList.contains('mypage-open')) renderMyPage();
   }
 
-  /* 세션이 끝난 채 쓰려고 하면(401 login_required) 로그아웃 상태로 맞추고 안내 */
+  /* 세션이 끝난 채 쓰려고 하면(401 login_required) 로그아웃 상태로 맞추고 안내,
+     닉네임 없이 쓰려고 하면(403 nickname_required) 닉네임 정하기 안내로 바꿔요 */
   function handleLoginRequired(j){
-    if(!j || j.error !== 'login_required') return false;
+    if(!j) return false;
+    if(j.error === 'nickname_required'){
+      if(auth.user) auth.user.nickname_set = false;
+      editPostId = '';
+      editReply = null;
+      editReviewId = '';
+      showToast('먼저 닉네임을 정해주세요.');
+      refreshAuthUI();
+      return true;
+    }
+    if(j.error !== 'login_required') return false;
     auth.user = null;
+    nickEditOpen = false;
     editPostId = '';
     editReply = null;
     editReviewId = '';
@@ -9270,25 +9449,33 @@
     });
   }
 
-  function logoutAuth(){
-    if(!auth.user) return;
+  function logoutAuth(done){
+    if(!auth.user){ if(done) done(); return; }
     authFetch('/api/auth/logout', { method:'POST', body:'{}' }).then(function(){
       auth.user = null;
       auth.notice = '';
+      nickEditOpen = false;
       showToast('로그아웃했어요');
       refreshAuthUI();
+      if(done) done();
     }).catch(function(){
+      if(done) done();
       showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
     });
   }
 
   function fillAuthNicks(){
     var nick = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
-    if(!nick) return;
     var c = document.getElementById('cNick');
-    if(c && !c.value){ c.value = nick; }
+    if(c){
+      if(auth.user){ c.value = nick; c.readOnly = true; }
+      else { c.readOnly = false; }
+    }
     var r = document.getElementById('cRevNick');
-    if(r && !r.value){ r.value = nick; }
+    if(r){
+      if(auth.user){ r.value = nick; r.readOnly = true; }
+      else { r.readOnly = false; }
+    }
   }
 
   var AUTH_ERRORS = {
@@ -9341,11 +9528,38 @@
       var prov = auth.user.provider === 'kakao' ? 'kakao' : 'google';
       var provTxt = prov === 'kakao' ? '카카오' : 'Google';
       var nick = auth.user.nickname || (prov === 'kakao' ? '카카오 사용자' : '구글 사용자');
+      var nickSet = !!auth.user.nickname_set;
       h += '<div class="acc-user">' +
              '<span class="acc-nick">' + esc(nick) + '</span>' +
              '<span class="acc-badge ' + prov + '">' + provTxt + '</span>' +
              '<button class="acc-logout" type="button" id="accLogout">로그아웃</button>' +
            '</div>';
+      if(!nickSet){
+        h += '<div class="nick-card" id="nickSetup">' +
+               '<div class="nick-card-head"><span class="em" aria-hidden="true">✏️</span><b>닉네임을 정해주세요</b></div>' +
+               '<p class="nick-card-desc">글·답글·세제 후기를 남기려면 닉네임이 필요해요. 다른 사람과 겹치지 않는 2~12자로 정해주세요.</p>' +
+               nickFormHTML('setup') +
+             '</div>';
+      } else {
+        var nextIso = auth.user.next_nickname_change_at || '';
+        var nextMs = nextIso ? Date.parse(nextIso) : 0;
+        var locked = !!(nextMs && Date.now() < nextMs);
+        var nextLbl = jstDateLabel(nextIso);
+        var remainDays = locked ? Math.max(1, Math.ceil((nextMs - Date.now()) / 86400000)) : 0;
+        if(nickEditOpen && !locked){
+          h += '<div class="nick-card" id="nickChange">' +
+                 '<div class="nick-card-head"><span class="em" aria-hidden="true">✏️</span><b>닉네임 변경</b></div>' +
+                 nickFormHTML('change') +
+               '</div>';
+        } else {
+          h += '<div class="nick-change-row">' +
+                 '<button class="nick-change-btn" type="button" id="accNickChange"' + (locked ? ' disabled' : '') + '>닉네임 변경</button>' +
+                 (locked
+                   ? '<span class="nick-change-hint">' + esc(nextLbl) + '부터 변경 가능 · ' + remainDays + '일 남음</span>'
+                   : '<span class="nick-change-hint">한 달(30일)에 한 번 바꿀 수 있어요</span>') +
+               '</div>';
+        }
+      }
       h += '<p class="acc-desc">찜 목록과 내 글이 다른 기기에서도 이어져요.</p>';
     } else {
       var g = !!(auth.providers && auth.providers.google);
@@ -9703,7 +9917,23 @@
     myBodyEl.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
-      if(t.closest('#accLogout')){ logoutAuth(); return; }
+      if(t.closest('#accLogout')){ openLogoutModal(); return; }
+      if(t.closest('#accNickChange')){
+        if(!auth.user || !auth.user.nickname_set) return;
+        var nx = auth.user.next_nickname_change_at ? Date.parse(auth.user.next_nickname_change_at) : 0;
+        if(nx && Date.now() < nx){
+          showToast('닉네임은 ' + jstDateLabel(auth.user.next_nickname_change_at) + '부터 바꿀 수 있어요.');
+          return;
+        }
+        nickEditOpen = true;
+        renderMyPage();
+        try {
+          var niEl = document.querySelector('#nickChange [data-nick-input]');
+          if(niEl){ niEl.focus(); var nl = niEl.value.length; try { niEl.setSelectionRange(nl, nl); } catch(e2){} }
+        } catch(e){}
+        return;
+      }
+      if(t.closest('[data-nick-cancel]')){ nickEditOpen = false; renderMyPage(); return; }
       if(t.closest('#myBack')){ closeMyPage(); return; }
       var sm = t.closest('[data-star-med]');
       if(sm){ e.stopPropagation(); toggleMedStar(sm.getAttribute('data-star-med')); return; }
