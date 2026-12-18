@@ -1961,6 +1961,7 @@
   }
   .mp-hero-art{position:absolute;right:-6px;bottom:-8px;width:128px;height:auto;z-index:-1;opacity:.75;pointer-events:none}
   .mp-hero-top{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .mp-guest-top{display:flex;align-items:center;margin:0 0 10px}
   .mp-back{
     flex:none;display:inline-flex;align-items:center;gap:2px;
     font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-0.02em;color:#111827;
@@ -8786,6 +8787,17 @@
   }
 
   function myPageHTML(){
+    /* 공개 웹에서 비로그인일 때는 간편 로그인 카드와 돌아가기 버튼만 보여줘요 (수첩 카드·찜·체크리스트 숨김) */
+    if(!IS_MINIAPP && !(auth && auth.user)){
+      return '<div class="mp-guest-top">' +
+          '<button class="mp-back" type="button" id="myBack">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg>' +
+            '돌아가기' +
+          '</button>' +
+        '</div>' +
+        accountCardHTML();
+    }
+
     var meds = starredMeds();
     var care = starredCare();
     var totalStars = meds.length + care.length;
