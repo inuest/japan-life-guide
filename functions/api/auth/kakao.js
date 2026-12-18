@@ -9,7 +9,8 @@ import {
   randomHex,
   redirect,
   stateCookie,
-  authErrorRedirect
+  authErrorRedirect,
+  kakaoConfig
 } from '../../_lib/auth.js';
 
 export function onRequestOptions() {
@@ -18,7 +19,7 @@ export function onRequestOptions() {
 
 export async function onRequestGet(context) {
   const env = (context && context.env) || {};
-  const clientId = env.KAKAO_CLIENT_ID;
+  const clientId = kakaoConfig(env).clientId;
   if (!clientId) return authErrorRedirect('kakao_not_configured');
 
   const state = randomHex(16);

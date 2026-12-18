@@ -12,7 +12,8 @@ import {
   authErrorRedirect,
   safeEqual,
   upsertUser,
-  createSession
+  createSession,
+  googleConfig
 } from '../../../_lib/auth.js';
 
 export function onRequestOptions() {
@@ -24,7 +25,8 @@ export async function onRequestGet(context) {
   const request = context.request;
   const url = new URL(request.url);
 
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+  const cfg = googleConfig(env);
+  if (!cfg.clientId || !cfg.clientSecret) {
     return authErrorRedirect('google_not_configured');
   }
   if (url.searchParams.get('error')) {
@@ -48,8 +50,8 @@ export async function onRequestGet(context) {
       },
       body: new URLSearchParams({
         code,
-        client_id: env.GOOGLE_CLIENT_ID,
-        client_secret: env.GOOGLE_CLIENT_SECRET,
+        client_id: cfg.clientId,
+        client_secret: cfg.clientSecret,
         redirect_uri: SITE_ORIGIN + '/api/auth/google/callback',
         grant_type: 'authorization_code'
       }).toString()

@@ -12,7 +12,8 @@ import {
   authErrorRedirect,
   safeEqual,
   upsertUser,
-  createSession
+  createSession,
+  kakaoConfig
 } from '../../../_lib/auth.js';
 
 export function onRequestOptions() {
@@ -24,7 +25,8 @@ export async function onRequestGet(context) {
   const request = context.request;
   const url = new URL(request.url);
 
-  if (!env.KAKAO_CLIENT_ID) {
+  const cfg = kakaoConfig(env);
+  if (!cfg.clientId) {
     return authErrorRedirect('kakao_not_configured');
   }
   if (url.searchParams.get('error')) {
@@ -42,11 +44,11 @@ export async function onRequestGet(context) {
   try {
     const form = new URLSearchParams({
       grant_type: 'authorization_code',
-      client_id: env.KAKAO_CLIENT_ID,
+      client_id: cfg.clientId,
       redirect_uri: SITE_ORIGIN + '/api/auth/kakao/callback',
       code
     });
-    if (env.KAKAO_CLIENT_SECRET) form.set('client_secret', env.KAKAO_CLIENT_SECRET);
+    if (cfg.clientSecret) form.set('client_secret', cfg.clientSecret);
     const tokenRes = await fetch('https://kauth.kakao.com/oauth/token', {
       method: 'POST',
       headers: {

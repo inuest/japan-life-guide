@@ -3,7 +3,7 @@
  * 응답: { ok: true, mode: "d1", user: { id, provider, nickname } | null, providers: { google, kakao } }
  */
 import { ensureSchema, json, preflight, dbError } from '../../_lib/tipsdb.js';
-import { getSessionUser } from '../../_lib/auth.js';
+import { getSessionUser, oauthProviders } from '../../_lib/auth.js';
 
 export function onRequestOptions() {
   return preflight();
@@ -11,10 +11,7 @@ export function onRequestOptions() {
 
 export async function onRequestGet(context) {
   const env = (context && context.env) || {};
-  const providers = {
-    google: !!env.GOOGLE_CLIENT_ID,
-    kakao: !!env.KAKAO_CLIENT_ID
-  };
+  const providers = oauthProviders(env);
   const db = env.DB;
   if (!db) {
     return json({ ok: true, mode: 'local', user: null, providers });

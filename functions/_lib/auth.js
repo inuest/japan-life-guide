@@ -12,6 +12,35 @@ export const SESSION_SECONDS = 30 * 24 * 60 * 60; /* 30일 */
 
 const ID_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
+/* 환경변수에 딸려 들어온 앞뒤 공백·줄바꿈·BOM을 지워요. 없으면 빈 문자열. */
+export function envValue(env, name) {
+  const raw = env && env[name];
+  if (raw == null) return '';
+  return String(raw).replace(/^\uFEFF/, '').trim();
+}
+
+/* 화면이 물어보는 "지금 쓸 수 있는 로그인 수단" — 공백만 든 값은 없는 것으로 쳐요. */
+export function oauthProviders(env) {
+  return {
+    google: !!envValue(env, 'GOOGLE_CLIENT_ID'),
+    kakao: !!envValue(env, 'KAKAO_CLIENT_ID')
+  };
+}
+
+export function googleConfig(env) {
+  return {
+    clientId: envValue(env, 'GOOGLE_CLIENT_ID'),
+    clientSecret: envValue(env, 'GOOGLE_CLIENT_SECRET')
+  };
+}
+
+export function kakaoConfig(env) {
+  return {
+    clientId: envValue(env, 'KAKAO_CLIENT_ID'),
+    clientSecret: envValue(env, 'KAKAO_CLIENT_SECRET')
+  };
+}
+
 export function getCookie(request, name) {
   let raw = '';
   try {
