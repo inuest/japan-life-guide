@@ -11,6 +11,7 @@ import {
   readJson,
   readToken
 } from '../../../../_lib/tipsdb.js';
+import { getSessionUser } from '../../../../_lib/auth.js';
 
 export function onRequestOptions() {
   return preflight();
@@ -29,14 +30,17 @@ export async function onRequestDelete(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const row = await db
-      .prepare('SELECT id, tip_id, author_token FROM tip_replies WHERE id = ? AND tip_id = ?')
+      .prepare('SELECT id, tip_id, author_token, user_id FROM tip_replies WHERE id = ? AND tip_id = ?')
       .bind(replyId, tipId)
       .first();
     if (!row) return json({ ok: false, error: 'reply_not_found', message: '이미 지워졌어요.' }, 404);
-    if (!token || !row.author_token || row.author_token !== token) {
-      return json({ ok: false, error: 'forbidden', message: '이 기기에서 쓴 답글만 지울 수 있어요.' }, 403);
+    const tokenOk = !!(token && row.author_token && row.author_token === token);
+    const userOk = !!(user && row.user_id && row.user_id === user.id);
+    if (!tokenOk && !userOk) {
+      return json({ ok: false, error: 'forbidden', message: '내가 쓴 답글만 지울 수 있어요.' }, 403);
     }
 
     await db.prepare('DELETE FROM tip_replies WHERE id = ?').bind(replyId).run();

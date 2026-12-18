@@ -25,6 +25,7 @@ import {
   spamRejected,
   tooManyLinks
 } from '../_lib/tipsdb.js';
+import { getSessionUser } from '../_lib/auth.js';
 
 export function onRequestOptions() {
   return preflight();
@@ -38,15 +39,16 @@ export async function onRequestGet(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const tips = await db
       .prepare(
-        'SELECT id, cat, tag, title, body, author, author_token, likes, created_at FROM tips ORDER BY created_at DESC, rowid DESC LIMIT 200'
+        'SELECT id, cat, tag, title, body, author, author_token, user_id, likes, created_at FROM tips ORDER BY created_at DESC, rowid DESC LIMIT 200'
       )
       .all();
     const replies = await db
       .prepare(
-        'SELECT id, tip_id, body, author, author_token, created_at FROM tip_replies ORDER BY created_at ASC, rowid ASC LIMIT 2000'
+        'SELECT id, tip_id, body, author, author_token, user_id, created_at FROM tip_replies ORDER BY created_at ASC, rowid ASC LIMIT 2000'
       )
       .all();
 
@@ -58,7 +60,10 @@ export async function onRequestGet(context) {
         body: r.body,
         author: r.author,
         created_at: r.created_at,
-        mine: !!(token && r.author_token && r.author_token === token)
+        mine: !!(
+          (token && r.author_token && r.author_token === token) ||
+          (user && r.user_id && r.user_id === user.id)
+        )
       });
     }
 
@@ -71,7 +76,10 @@ export async function onRequestGet(context) {
       author: t.author,
       likes: t.likes || 0,
       created_at: t.created_at,
-      mine: !!(token && t.author_token && t.author_token === token),
+      mine: !!(
+        (token && t.author_token && t.author_token === token) ||
+        (user && t.user_id && t.user_id === user.id)
+      ),
       replies: byTip[t.id] || []
     }));
 
@@ -102,6 +110,7 @@ export async function onRequestPost(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const hash = await ipHash(context.request);
     const rate = await checkRate(db, hash, { action: 'tip', ...LIMITS.tip });
@@ -126,9 +135,9 @@ export async function onRequestPost(context) {
 
     await db
       .prepare(
-        'INSERT INTO tips (id, cat, tag, title, body, author, author_token, likes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)'
+        'INSERT INTO tips (id, cat, tag, title, body, author, author_token, user_id, likes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)'
       )
-      .bind(tip.id, tip.cat, tip.tag, tip.title, tip.body, tip.author, token || null, tip.created_at)
+      .bind(tip.id, tip.cat, tip.tag, tip.title, tip.body, tip.author, token || null, user ? user.id : null, tip.created_at)
       .run();
 
     await logEvent(db, hash, 'tip');

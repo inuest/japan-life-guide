@@ -2002,6 +2002,48 @@
     .mp-clear{background:rgba(255,255,255,.06);color:#ff9c90;border-color:rgba(255,120,110,.35)}
   }
 
+  /* 계정 · 간편 로그인 카드 */
+  .acc-card{
+    background:var(--p-tile);border:1px solid var(--p-line);border-radius:22px;
+    padding:13px 14px 14px;margin:0 0 12px;box-shadow:var(--p-shadow);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .acc-head{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  .acc-head .em{flex:none;width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:14px;line-height:1;background:var(--p-blue)}
+  .acc-head h2{font-size:13.5px;margin:0;font-weight:800;letter-spacing:-0.02em;color:var(--p-ink)}
+  .acc-btns{display:grid;gap:8px}
+  .acc-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    min-height:46px;padding:10px 12px;border-radius:13px;text-decoration:none;
+    font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:transform .12s;
+  }
+  .acc-btn:active{transform:scale(.98)}
+  .acc-btn svg{width:18px;height:18px;flex:none;display:block}
+  .acc-btn.google{background:#FFFFFF;color:#1F2937;border:1px solid #D5DBE3}
+  .acc-btn.kakao{background:#FEE500;color:#191600;border:1px solid #F4DC00}
+  .acc-desc{margin:10px 2px 0;font-size:11.5px;line-height:1.55;color:var(--p-sub);word-break:keep-all}
+  .acc-user{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .acc-nick{font-size:15px;font-weight:800;letter-spacing:-0.02em;color:var(--p-ink);word-break:break-all;min-width:0}
+  .acc-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .acc-badge.google{background:#F1F5F9;color:#334155;border-color:#DDE3EA}
+  .acc-badge.kakao{background:#FEE500;color:#191600;border-color:#F4DC00}
+  .acc-logout{margin-left:auto;flex:none;font-family:inherit;font-size:11.5px;font-weight:800;color:#475569;background:#FFFFFF;border:1px solid var(--p-line);border-radius:999px;padding:7px 11px;cursor:pointer}
+  .acc-logout:active{transform:scale(.96)}
+  .acc-note{margin:9px 0 0;padding:8px 10px;border-radius:11px;font-size:11.5px;font-weight:750;line-height:1.45;word-break:keep-all}
+  .acc-note.err{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+  .acc-note.guide{background:rgba(233,239,247,.7);border:1px solid var(--p-line);color:var(--p-sub)}
+  .acc-mini-link{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12px;font-weight:800;color:#0F766E;text-decoration:none;word-break:break-all}
+  @media (prefers-color-scheme: dark){
+    .acc-btn.google{background:rgba(255,255,255,.1);color:#F1F5F9;border-color:rgba(255,255,255,.18)}
+    .acc-btn.kakao{background:#FEE500;color:#191600;border-color:#FEE500}
+    .acc-badge.google{background:rgba(255,255,255,.1);color:#E2E8F0;border-color:rgba(255,255,255,.16)}
+    .acc-logout{background:rgba(255,255,255,.08);color:#CBD5E1}
+    .acc-note.err{background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.35);color:#FCA5A5}
+    .acc-note.guide{background:rgba(255,255,255,.05)}
+    .acc-mini-link{color:#6EE7C0}
+  }
+
   /* 섹션 카드 */
   .mp-grid{display:grid;gap:10px;align-items:start;margin:0 0 10px}
   .mp-sec{
@@ -4313,6 +4355,7 @@
     var form = document.getElementById('composer');
     var toggle = document.getElementById('composeToggle');
     if(form && form.hasAttribute('hidden') && toggle){ toggle.click(); }
+    fillAuthNicks();
     var ct = document.getElementById('cTitle');
     if(ct){ setTimeout(function(){ try { ct.focus(); } catch(e){} }, 80); }
     if(form && form.scrollIntoView){ setTimeout(function(){ form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); }
@@ -5913,6 +5956,7 @@
     var listEl = document.getElementById('cRevList');
     var hp = document.getElementById('cRevHp');
     if(!tagWrap || !ta || !addBtn || !listEl) return;
+    if(nick && auth.user && auth.user.nickname && !nick.value){ nick.value = auth.user.nickname; }
 
     var picked = [];
     tagWrap.querySelectorAll('.rev-chip').forEach(function(c){
@@ -5926,7 +5970,7 @@
 
     function resetForm(){
       ta.value = '';
-      nick.value = '';
+      nick.value = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
       if(hp) hp.value = '';
       picked = [];
       tagWrap.querySelectorAll('.rev-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
@@ -7657,6 +7701,7 @@
     if(open){
       composer.removeAttribute('hidden');
       composeToggle.textContent = '− 접기';
+      fillAuthNicks();
       cTitle.focus();
     } else {
       composer.setAttribute('hidden','');
@@ -7687,7 +7732,7 @@
   function afterPost(rec){
     cTitle.value = '';
     cBody.value = '';
-    cNick.value = '';
+    cNick.value = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
     var hp = document.getElementById('cWebsite');
     if(hp) hp.value = '';
     cTag = 'good';
@@ -8211,6 +8256,251 @@
 
   })();
 
+  /* ---------- 🔐 구글·카카오 간편 로그인 · 찜 목록 서버 동기화 ---------- */
+  var IS_MINIAPP = (function(){
+    try {
+      if(location.protocol === 'pickle:') return true;
+      var h = location.hostname || '';
+      if(!h) return false; /* 로컬 파일 */
+      if(h === 'nihonmate.pages.dev' || /\.github\.io$/i.test(h) || h === 'localhost' || h === '127.0.0.1') return false;
+      return true; /* 피클 미니앱 화면 (외부 OAuth 불가) */
+    } catch(e){ return false; }
+  })();
+
+  var GOOGLE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
+    '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
+    '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
+    '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>' +
+  '</svg>';
+  var KAKAO_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.79 1.82 5.24 4.56 6.64-.2 1.08-.74 2.55-1.02 3.02-.34.58.2 1.2.84.84.9-.5 2.86-1.76 3.74-2.34.61.09 1.24.14 1.88.14 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>';
+
+  var auth = { loaded:false, user:null, providers:{ google:false, kakao:false }, notice:'' };
+
+  function authOrigin(){
+    try {
+      if(location.protocol === 'https:' && API_BASE === '') return '';
+    } catch(e){}
+    return 'https://nihonmate.pages.dev';
+  }
+
+  function authHref(path){
+    return authOrigin() + path;
+  }
+
+  function authFetch(path, opts){
+    opts = opts || {};
+    var origin = authOrigin();
+    var headers = { 'accept':'application/json' };
+    if(opts.body) headers['content-type'] = 'application/json';
+    return fetch(origin + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body,
+      cache: 'no-store',
+      credentials: origin === '' ? 'same-origin' : 'omit'
+    }).then(function(r){
+      return r.json().then(function(j){ return { status:r.status, body:j }; }, function(){ return { status:r.status, body:null }; });
+    });
+  }
+
+  var favPushTimer = null;
+
+  function localFavData(){
+    var med = [], care = [];
+    try {
+      LS.keys().forEach(function(k){
+        if(!k) return;
+        if(k.indexOf(MED_STAR) === 0 && LS.get(k) === '1'){
+          med.push(k.slice(MED_STAR.length));
+        } else if(k.indexOf('care.') === 0 && k.indexOf('care.review.v1.') !== 0 && LS.get(k) === '1'){
+          care.push(k.slice('care.'.length));
+        }
+      });
+    } catch(e){}
+    return { med: med, care: care };
+  }
+
+  function applyServerFavorites(data){
+    if(!data) return;
+    var changed = false;
+    (Array.isArray(data.med) ? data.med : []).forEach(function(id){
+      if(typeof id !== 'string' || !id) return;
+      if(LS.get(MED_STAR + id) !== '1'){ LS.set(MED_STAR + id, '1'); changed = true; }
+    });
+    (Array.isArray(data.care) ? data.care : []).forEach(function(mk){
+      if(typeof mk !== 'string' || !mk) return;
+      if(LS.get('care.' + mk) !== '1'){ LS.set('care.' + mk, '1'); changed = true; }
+    });
+    if(changed){ refreshStars(); }
+  }
+
+  function pushFavoritesSoon(){
+    if(!auth.user || IS_MINIAPP) return;
+    clearTimeout(favPushTimer);
+    favPushTimer = setTimeout(pushFavorites, 500);
+  }
+
+  function pushFavorites(){
+    if(!auth.user || IS_MINIAPP) return;
+    var data = localFavData();
+    authFetch('/api/favorites', { method:'PUT', body: JSON.stringify({ med:data.med, care:data.care }) }).catch(function(){});
+  }
+
+  function mergeFavorites(){
+    if(!auth.user || IS_MINIAPP) return;
+    authFetch('/api/favorites').then(function(res){
+      var j = res.body;
+      if(!j || !j.ok || !j.favorites) return;
+      var server = j.favorites;
+      var sMed = Array.isArray(server.med) ? server.med : [];
+      var sCare = Array.isArray(server.care) ? server.care : [];
+      applyServerFavorites({ med:sMed, care:sCare });
+      var localNow = localFavData();
+      var merged = { med:[], care:[] };
+      var seenMed = {}, seenCare = {};
+      localNow.med.concat(sMed).forEach(function(id){
+        if(typeof id === 'string' && id && !seenMed[id]){ seenMed[id] = 1; merged.med.push(id); }
+      });
+      localNow.care.concat(sCare).forEach(function(mk){
+        if(typeof mk === 'string' && mk && !seenCare[mk]){ seenCare[mk] = 1; merged.care.push(mk); }
+      });
+      var needPut = merged.med.length !== sMed.length || merged.care.length !== sCare.length;
+      if(!needPut){
+        for(var i = 0; i < merged.med.length; i++){ if(sMed.indexOf(merged.med[i]) < 0){ needPut = true; break; } }
+      }
+      if(!needPut){
+        for(var j2 = 0; j2 < merged.care.length; j2++){ if(sCare.indexOf(merged.care[j2]) < 0){ needPut = true; break; } }
+      }
+      if(needPut){
+        authFetch('/api/favorites', { method:'PUT', body: JSON.stringify(merged) }).catch(function(){});
+      }
+    }).catch(function(){});
+  }
+
+  function setAuthUser(user){
+    auth.user = user || null;
+    if(auth.user){
+      auth.notice = '';
+      mergeFavorites();
+      fillAuthNicks();
+    }
+    if(document.body.classList.contains('mypage-open')) renderMyPage();
+  }
+
+  function loadAuth(){
+    if(IS_MINIAPP){ auth.loaded = true; return; }
+    authFetch('/api/auth/me').then(function(res){
+      auth.loaded = true;
+      var j = res.body;
+      if(j && j.ok){
+        auth.providers = {
+          google: !!(j.providers && j.providers.google),
+          kakao: !!(j.providers && j.providers.kakao)
+        };
+        if(j.user){ setAuthUser(j.user); return; }
+      }
+      if(document.body.classList.contains('mypage-open')) renderMyPage();
+    }).catch(function(){
+      auth.loaded = true;
+      if(document.body.classList.contains('mypage-open')) renderMyPage();
+    });
+  }
+
+  function logoutAuth(){
+    if(!auth.user) return;
+    authFetch('/api/auth/logout', { method:'POST', body:'{}' }).then(function(){
+      auth.user = null;
+      auth.notice = '';
+      showToast('로그아웃했어요');
+      if(document.body.classList.contains('mypage-open')) renderMyPage();
+    }).catch(function(){
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
+  function fillAuthNicks(){
+    var nick = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
+    if(!nick) return;
+    var c = document.getElementById('cNick');
+    if(c && !c.value){ c.value = nick; }
+    var r = document.getElementById('cRevNick');
+    if(r && !r.value){ r.value = nick; }
+  }
+
+  var AUTH_ERRORS = {
+    google_not_configured: '아직 로그인 키 설정 중이에요',
+    kakao_not_configured: '아직 로그인 키 설정 중이에요',
+    state_mismatch: '로그인이 만료됐어요. 다시 시도해 주세요.',
+    google_cancelled: '로그인을 취소했어요.',
+    kakao_cancelled: '로그인을 취소했어요.',
+    google_failed: '로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요.',
+    kakao_failed: '로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요.',
+    server_error: '서버에 잠깐 문제가 있어요. 잠시 뒤 다시 시도해 주세요.',
+    db_error: '서버에 잠깐 문제가 있어요. 잠시 뒤 다시 시도해 주세요.'
+  };
+
+  function authErrorText(code){
+    if(!code) return '';
+    return AUTH_ERRORS[code] || '로그인에 실패했어요. 다시 시도해 주세요.';
+  }
+
+  /* /#my?auth_error=... 또는 ?auth_error=... 읽기 */
+  function readAuthHash(){
+    var out = { openMy:false, error:'' };
+    try {
+      var hash = String(location.hash || '');
+      var hm = hash.match(/^#my(?:\?(.*))?$/);
+      if(hm){
+        out.openMy = true;
+        var qs = hm[1] || '';
+        var m = qs.match(/(?:^|&)auth_error=([^&]+)/);
+        if(m){ out.error = decodeURIComponent(m[1]); }
+      }
+      var sm = String(location.search || '').match(/[?&]auth_error=([^&]+)/);
+      if(sm){ out.error = decodeURIComponent(sm[1]); }
+    } catch(e){}
+    return out;
+  }
+
+  function accountCardHTML(){
+    var h = '<div class="acc-card" id="accCard">';
+    h += '<div class="acc-head"><span class="em" aria-hidden="true">👤</span><h2>계정 · 간편 로그인</h2></div>';
+    if(IS_MINIAPP){
+      h += '<p class="acc-desc" style="margin-top:0">간편 로그인은 공개 웹사이트에서 할 수 있어요. 로그인하면 찜 목록과 내 글이 다른 기기에서도 이어져요.</p>';
+      h += '<a class="acc-mini-link" href="https://nihonmate.pages.dev/#my" target="_blank" rel="noopener">공개 웹에서 로그인하기 · nihonmate.pages.dev ›</a>';
+      h += '</div>';
+      return h;
+    }
+    if(auth.user){
+      var prov = auth.user.provider === 'kakao' ? 'kakao' : 'google';
+      var provTxt = prov === 'kakao' ? '카카오' : 'Google';
+      var nick = auth.user.nickname || (prov === 'kakao' ? '카카오 사용자' : '구글 사용자');
+      h += '<div class="acc-user">' +
+             '<span class="acc-nick">' + esc(nick) + '</span>' +
+             '<span class="acc-badge ' + prov + '">' + provTxt + '</span>' +
+             '<button class="acc-logout" type="button" id="accLogout">로그아웃</button>' +
+           '</div>';
+      h += '<p class="acc-desc">찜 목록과 내 글이 다른 기기에서도 이어져요.</p>';
+    } else {
+      var g = !!(auth.providers && auth.providers.google);
+      var k = !!(auth.providers && auth.providers.kakao);
+      h += '<div class="acc-btns">' +
+             '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 로그인</a>' +
+             '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 로그인</a>' +
+           '</div>';
+      h += '<p class="acc-desc">로그인 없이도 모든 정보·글쓰기가 가능해요. 로그인하면 찜 목록과 내 글이 다른 기기에서도 이어집니다.</p>';
+      if(auth.loaded && !g && !k){
+        h += '<p class="acc-note guide">아직 로그인 키 설정 중이에요. 준비되는 대로 바로 쓸 수 있어요.</p>';
+      }
+    }
+    if(auth.notice){
+      h += '<p class="acc-note err" role="status">' + esc(auth.notice) + '</p>';
+    }
+    h += '</div>';
+    return h;
+  }
+
   /* ---------- ⭐ 별표 찜하기 · ⭐ 마이페이지 (med.star.v1.* / care.*) ---------- */
   var myScroll = 0;
   var detailFrom = 'list';
@@ -8266,6 +8556,7 @@
     var on = !isMedStar(id);
     LS.set(MED_STAR + id, on ? '1' : '0');
     refreshStars();
+    pushFavoritesSoon();
     showToast(on ? '★ ' + m.name + ' 찜했어요' : '찜을 풀었어요');
   }
 
@@ -8275,6 +8566,7 @@
     var on = !isCareStar(mk);
     LS.set('care.' + mk, on ? '1' : '0');
     refreshStars();
+    pushFavoritesSoon();
     showToast(on ? '★ ' + item.p.name + ' 찜했어요' : '찜을 풀었어요');
   }
 
@@ -8389,7 +8681,7 @@
     var bs = budgetSummary();
     var pct = cs.total ? Math.round(cs.done / cs.total * 100) : 0;
 
-    var h = '<div class="mp-hero">' +
+    var h = accountCardHTML() + '<div class="mp-hero">' +
       '<svg class="mp-hero-art" viewBox="0 0 130 92" aria-hidden="true">' +
         '<path d="M4 92 50 24q4-6 8 0l46 68Z" fill="#C9E6F6"/>' +
         '<path d="M50 24 61 41l-5-2.8-3 3.2-2-4.2-2 4.2-3-3.2-5 2.8Z" fill="#fff"/>' +
@@ -8518,6 +8810,7 @@
     });
     renderMeds(currentMedFilter);
     refreshStars();
+    pushFavoritesSoon();
     showToast('찜 목록을 비웠어요.');
   }
 
@@ -8537,6 +8830,7 @@
     myBodyEl.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
+      if(t.closest('#accLogout')){ logoutAuth(); return; }
       if(t.closest('#myBack')){ closeMyPage(); return; }
       var sm = t.closest('[data-star-med]');
       if(sm){ e.stopPropagation(); toggleMedStar(sm.getAttribute('data-star-med')); return; }
@@ -9209,6 +9503,21 @@
   refreshStars();
   paintHome();
   syncHomeBtn(document.querySelector('.panel.on') ? document.querySelector('.panel.on').id : 'p0');
+
+  /* 로그인 상태 불러오기 + /#my · auth_error 안내 열기 */
+  (function(){
+    var info = readAuthHash();
+    if(info.error){
+      auth.notice = authErrorText(info.error);
+      setTimeout(function(){ showToast(auth.notice); }, 300);
+      try { history.replaceState(null, '', location.pathname + (info.openMy ? '#my' : '')); } catch(e){}
+    }
+    loadAuth();
+    if(info.openMy){
+      openMyPage();
+      if(auth.notice) renderMyPage();
+    }
+  })();
 
 })();
 </script>

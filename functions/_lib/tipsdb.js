@@ -46,13 +46,38 @@ const DDL = [
      action TEXT NOT NULL,
      created_at INTEGER NOT NULL
    )`,
-  `CREATE INDEX IF NOT EXISTS idx_post_events_ip ON post_events (ip_hash, action, created_at)`
+  `CREATE INDEX IF NOT EXISTS idx_post_events_ip ON post_events (ip_hash, action, created_at)`,
+  /* 구글·카카오 간편 로그인 — 회원 · 세션 · 기기 간 찜 목록 */
+  `CREATE TABLE IF NOT EXISTS users (
+     id TEXT PRIMARY KEY,
+     provider TEXT NOT NULL,
+     provider_id TEXT NOT NULL,
+     nickname TEXT NOT NULL,
+     created_at TEXT NOT NULL,
+     UNIQUE(provider, provider_id)
+   )`,
+  `CREATE TABLE IF NOT EXISTS sessions (
+     id TEXT PRIMARY KEY,
+     user_id TEXT NOT NULL,
+     expires_at TEXT NOT NULL,
+     created_at TEXT NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)`,
+  `CREATE TABLE IF NOT EXISTS user_favorites (
+     user_id TEXT PRIMARY KEY,
+     data_json TEXT NOT NULL,
+     updated_at TEXT NOT NULL
+   )`
 ];
 
 /* 이미 만들어진 표에도 조용히 칸을 더해요 (있으면 오류만 무시). */
 const ADD_COLUMNS = [
   ['tips', 'author_token', 'TEXT'],
-  ['tip_replies', 'author_token', 'TEXT']
+  ['tip_replies', 'author_token', 'TEXT'],
+  /* 로그인한 사용자가 쓴 글·답글·후기 — 다른 기기에서도 내 것으로 보이게 */
+  ['tips', 'user_id', 'TEXT'],
+  ['tip_replies', 'user_id', 'TEXT'],
+  ['product_reviews', 'user_id', 'TEXT']
 ];
 
 /* 같은 인스턴스에서 두 번 만들지 않도록 약속을 기억해 둬요. */
@@ -81,7 +106,7 @@ export async function ensureSchema(db) {
 export function cors() {
   return {
     'access-control-allow-origin': '*',
-    'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'access-control-allow-headers': 'content-type, x-author-token',
     'access-control-max-age': '86400'
   };

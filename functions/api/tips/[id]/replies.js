@@ -22,6 +22,7 @@ import {
   spamRejected,
   tooManyLinks
 } from '../../../_lib/tipsdb.js';
+import { getSessionUser } from '../../../_lib/auth.js';
 
 export function onRequestOptions() {
   return preflight();
@@ -46,6 +47,7 @@ export async function onRequestPost(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const found = await db.prepare('SELECT id FROM tips WHERE id = ?').bind(tipId).first();
     if (!found) return json({ ok: false, error: 'tip_not_found', message: '이미 지워진 글이에요.' }, 404);
@@ -68,8 +70,8 @@ export async function onRequestPost(context) {
     };
 
     await db
-      .prepare('INSERT INTO tip_replies (id, tip_id, body, author, author_token, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(reply.id, reply.tip_id, reply.body, reply.author, token || null, reply.created_at)
+      .prepare('INSERT INTO tip_replies (id, tip_id, body, author, author_token, user_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .bind(reply.id, reply.tip_id, reply.body, reply.author, token || null, user ? user.id : null, reply.created_at)
       .run();
 
     await logEvent(db, hash, 'reply');

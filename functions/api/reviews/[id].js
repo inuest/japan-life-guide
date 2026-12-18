@@ -12,6 +12,7 @@ import {
   readJson,
   readToken
 } from '../../_lib/tipsdb.js';
+import { getSessionUser } from '../../_lib/auth.js';
 
 export function onRequestOptions() {
   return preflight();
@@ -29,11 +30,14 @@ export async function onRequestDelete(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
-    const row = await db.prepare('SELECT id, author_token FROM product_reviews WHERE id = ?').bind(reviewId).first();
+    const row = await db.prepare('SELECT id, author_token, user_id FROM product_reviews WHERE id = ?').bind(reviewId).first();
     if (!row) return json({ ok: false, error: 'review_not_found', message: '이미 지워졌어요.' }, 404);
-    if (!token || !row.author_token || row.author_token !== token) {
-      return json({ ok: false, error: 'forbidden', message: '이 기기에서 쓴 후기만 지울 수 있어요.' }, 403);
+    const tokenOk = !!(token && row.author_token && row.author_token === token);
+    const userOk = !!(user && row.user_id && row.user_id === user.id);
+    if (!tokenOk && !userOk) {
+      return json({ ok: false, error: 'forbidden', message: '내가 쓴 후기만 지울 수 있어요.' }, 403);
     }
 
     await db.prepare('DELETE FROM product_reviews WHERE id = ?').bind(reviewId).run();

@@ -27,6 +27,7 @@ import {
   spamRejected,
   tooManyLinks
 } from '../_lib/tipsdb.js';
+import { getSessionUser } from '../_lib/auth.js';
 
 /* 화면의 태그 칩과 같은 목록 — 여기 없는 태그는 저장하지 않아요 */
 export const PRODUCT_TAGS = ['세정력 좋음', '냄새 잡힘', '순해요', '가성비', '재구매'];
@@ -67,17 +68,18 @@ export async function onRequestGet(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const rows = product
       ? await db
           .prepare(
-            'SELECT id, product, tags, body, author, author_token, created_at FROM product_reviews WHERE product = ? ORDER BY created_at DESC, rowid DESC LIMIT 100'
+            'SELECT id, product, tags, body, author, author_token, user_id, created_at FROM product_reviews WHERE product = ? ORDER BY created_at DESC, rowid DESC LIMIT 100'
           )
           .bind(product)
           .all()
       : await db
           .prepare(
-            'SELECT id, product, tags, body, author, author_token, created_at FROM product_reviews ORDER BY created_at DESC, rowid DESC LIMIT 300'
+            'SELECT id, product, tags, body, author, author_token, user_id, created_at FROM product_reviews ORDER BY created_at DESC, rowid DESC LIMIT 300'
           )
           .all();
 
@@ -88,7 +90,10 @@ export async function onRequestGet(context) {
       body: r.body,
       author: r.author,
       created_at: r.created_at,
-      mine: !!(token && r.author_token && r.author_token === token)
+      mine: !!(
+        (token && r.author_token && r.author_token === token) ||
+        (user && r.user_id && r.user_id === user.id)
+      )
     }));
 
     return json({ ok: true, mode: 'd1', product: product || null, reviews });
@@ -130,6 +135,7 @@ export async function onRequestPost(context) {
 
   try {
     await ensureSchema(db);
+    const user = await getSessionUser(context.request, context.env, db);
 
     const hash = await ipHash(context.request);
     const rate = await checkRate(db, hash, { action: 'review', ...LIMITS.review });
@@ -151,9 +157,9 @@ export async function onRequestPost(context) {
 
     await db
       .prepare(
-        'INSERT INTO product_reviews (id, product, tags, body, author, author_token, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+        'INSERT INTO product_reviews (id, product, tags, body, author, author_token, user_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
       )
-      .bind(review.id, review.product, tagsKey, review.body, review.author, token || null, review.created_at)
+      .bind(review.id, review.product, tagsKey, review.body, review.author, token || null, user ? user.id : null, review.created_at)
       .run();
 
     await logEvent(db, hash, 'review');

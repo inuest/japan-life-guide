@@ -20,11 +20,29 @@
 | `GET /api/reviews?product=wash.attack-zero` | 세제·제품 하나의 사용 후기 목록 (최신순, `mode: "d1"`) |
 | `POST /api/reviews` | 새 후기 — `{ product, body, author?, tags?, token?, website? }` |
 | `DELETE /api/reviews/:id` | 내가 쓴 후기 지우기 — `x-author-token` 헤더 |
+| `GET /api/auth/me` | 로그인한 사용자(`{ id, provider, nickname }` 또는 `null`)와 사용 가능한 로그인 수단(`providers.google/kakao`) |
+| `GET /api/auth/google` | 구글 OAuth 로그인 시작 (state 쿠키 저장 후 Google로 리다이렉트) |
+| `GET /api/auth/google/callback` | 구글 콜백 — 토큰 교환 → `users` upsert → 30일 세션 + `nm_session` 쿠키 → `/#my` |
+| `GET /api/auth/kakao` | 카카오 OAuth 로그인 시작 (state 쿠키 저장 후 Kakao로 리다이렉트) |
+| `GET /api/auth/kakao/callback` | 카카오 콜백 — 토큰 교환 → `users` upsert → 30일 세션 + `nm_session` 쿠키 → `/#my` |
+| `POST /api/auth/logout` | 로그인 세션 삭제 + `nm_session` 쿠키 만료 |
+| `GET /api/favorites` | 로그인한 사용자의 찜 목록(약·세제) 조회 (없으면 401) |
+| `PUT /api/favorites` | 찜 목록 저장 — `{ med: [...], care: [...] }` (없으면 401) |
 
-- 표(`tips`, `tip_replies`, `product_reviews`, `post_events`)는 첫 요청 때 `functions/_lib/tipsdb.js`가 자동으로 만듭니다. 따로 SQL을 돌릴 필요가 없습니다. `author_token` 칸은 이미 있는 표에도 `PRAGMA table_info` 확인 후 `ALTER TABLE`로 안전하게 더합니다.
+- 표(`tips`, `tip_replies`, `product_reviews`, `post_events`, `users`, `sessions`, `user_favorites`)는 첫 요청 때 `functions/_lib/tipsdb.js`가 자동으로 만듭니다. 따로 SQL을 돌릴 필요가 없습니다. `author_token`·`user_id` 칸은 이미 있는 표에도 `PRAGMA table_info` 확인 후 `ALTER TABLE`로 안전하게 더합니다.
 - Pages 프로젝트에 D1 데이터베이스를 **`DB`** 라는 이름으로 바인딩해야 합니다. 바인딩이 없으면 `GET /api/tips`가 `503 {"ok":false,"error":"db_not_bound"}`를 돌려주고, 화면은 자동으로 이 기기 저장(localStorage)으로 넘어갑니다.
 - 글·답글 본문은 저장할 때 그대로 두고 화면에서만 `esc()`로 이스케이프합니다. 길이 제한은 글 제목 80자·내용 2000자, 답글 1000자, 닉네임 24자입니다.
 - `author_token`은 응답에 절대 넣지 않습니다. 대신 요청에 `x-author-token`이 있으면 각 글·답글에 `mine: true/false`만 붙여 줍니다.
+
+### 구글·카카오 간편 로그인
+
+- Cloudflare Pages 프로젝트의 **환경변수**에 아래 네 개를 넣으면 바로 동작합니다(없어도 화면은 에러 없이 "아직 로그인 키 설정 중이에요" 안내만 보여요).
+  - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — 승인된 리디렉션 URI: `https://nihonmate.pages.dev/api/auth/google/callback`
+  - `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET` — Redirect URI: `https://nihonmate.pages.dev/api/auth/kakao/callback`
+- 로그인에 성공하면 `users`에 회원을 만들고 `sessions`에 30일 세션을 저장한 뒤 `HttpOnly; Secure; SameSite=Lax; Path=/`인 `nm_session` 쿠키를 줍니다. OAuth `state`는 `nm_oauth_state` 쿠키(`Path=/api/auth`, 10분)에 저장해 callback에서 대조합니다.
+- 로그인한 사람이 쓴 글·답글·후기는 `user_id`가 함께 저장되어, 다른 기기에서 로그인해도 `mine: true`로 보이고 지울 수 있습니다(기존 `x-author-token` 방식과 함께 동작).
+- 찜 목록(약·세제)은 로그인하면 `user_favorites`와 병합 동기화됩니다. 로그인하지 않아도 모든 정보·글쓰기는 그대로 열려 있습니다.
+- 피클 미니앱 화면은 외부 OAuth 리다이렉트가 안 되므로 마이 탭에 공개 웹(`https://nihonmate.pages.dev`)에서 로그인하라는 안내만 보여줍니다.
 
 ### 로그인 없는 삭제
 
