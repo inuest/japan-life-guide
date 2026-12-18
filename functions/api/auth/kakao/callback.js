@@ -91,7 +91,8 @@ export async function onRequestGet(context) {
     await ensureSchema(db);
     const userId = await upsertUser(db, 'kakao', providerId, nickname);
     const sessionId = await createSession(db, userId);
-    const res = redirect(SITE_ORIGIN + '/#my');
+    /* 로그인 직후에만 마이 화면을 열어요 (새로고침하면 홈으로 열리도록 주소를 바로 정리해요) */
+    const res = redirect(SITE_ORIGIN + '/?auth=1');
     res.headers.append('set-cookie', clearStateCookie());
     res.headers.append('set-cookie', sessionCookie(sessionId));
     return res;

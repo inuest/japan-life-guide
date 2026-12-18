@@ -88,7 +88,9 @@ export async function onRequestGet(context) {
     await ensureSchema(db);
     const userId = await upsertUser(db, 'google', providerId, nickname);
     const sessionId = await createSession(db, userId);
-    const res = redirect(SITE_ORIGIN + '/#my');
+    /* 로그인 직후에만 마이 화면을 열어요. 주소를 깨끗한 /?auth=1 로 돌려보내고,
+       화면이 안내를 읽은 뒤 주소를 / 로 바꿔서 새로고침하면 항상 홈으로 열리게 해요. */
+    const res = redirect(SITE_ORIGIN + '/?auth=1');
     res.headers.append('set-cookie', clearStateCookie());
     res.headers.append('set-cookie', sessionCookie(sessionId));
     return res;

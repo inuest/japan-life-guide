@@ -28,7 +28,42 @@ const DDL = [
      created_at TEXT NOT NULL
    )`,
   `CREATE INDEX IF NOT EXISTS idx_tip_replies_tip ON tip_replies (tip_id, created_at)`,
-  /* 세제·제품별 사용 후기 (제품 키 = 세제 분류 key + '.' + 제품 id) */
+  /* 꿀팁 신고 — 같은 글이 여러 번 신고되면 여기에 쌓여요 */
+  `CREATE TABLE IF NOT EXISTS tip_reports (
+     id TEXT PRIMARY KEY,
+     tip_id TEXT NOT NULL,
+     reason TEXT NOT NULL,
+     detail TEXT NOT NULL DEFAULT '',
+     reporter_user_id TEXT,
+     reporter_token TEXT,
+     ip_hash TEXT,
+     created_at TEXT NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_tip_reports_tip ON tip_reports (tip_id, created_at DESC)`,
+  /* 질문하기(Q&A) — 질문과 답변(공개/비공개) */
+  `CREATE TABLE IF NOT EXISTS questions (
+     id TEXT PRIMARY KEY,
+     cat TEXT NOT NULL DEFAULT 'life',
+     title TEXT NOT NULL,
+     body TEXT NOT NULL,
+     author TEXT NOT NULL DEFAULT '익명',
+     author_token TEXT,
+     user_id TEXT,
+     created_at TEXT NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_questions_created ON questions (created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS question_answers (
+     id TEXT PRIMARY KEY,
+     question_id TEXT NOT NULL,
+     body TEXT NOT NULL,
+     author TEXT NOT NULL DEFAULT '익명',
+     author_token TEXT,
+     user_id TEXT,
+     is_private INTEGER NOT NULL DEFAULT 0,
+     created_at TEXT NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_question_answers_q ON question_answers (question_id, created_at ASC)`,
+  /* 세제·약 후기 (제품 키 = 세제 분류 key + '.' + 제품 id, 약은 'med.' + 약 id) */
   `CREATE TABLE IF NOT EXISTS product_reviews (
      id TEXT PRIMARY KEY,
      product TEXT NOT NULL,
@@ -230,12 +265,20 @@ export function readToken(request, payload) {
 
 /* 세제·제품 후기 태그 — 화면의 태그 칩과 같은 목록 */
 export const PRODUCT_TAGS = ['세정력 좋음', '냄새 잡힘', '순해요', '가성비', '재구매'];
+/* 약 후기 태그 — 약 상세 페이지의 「먹어본 후기」 칩과 같은 목록 */
+export const MED_PRODUCT_TAGS = ['효과 좋음', '졸림 있음', '속 편함', '쓴맛/냄새', '재구매'];
 
-export function parseProductTags(raw) {
+/* 제품 키가 'med.'로 시작하면 약 후기, 아니면 세제·생활용품 후기 */
+export function tagsForProduct(product) {
+  return String(product || '').indexOf('med.') === 0 ? MED_PRODUCT_TAGS : PRODUCT_TAGS;
+}
+
+export function parseProductTags(raw, allowed) {
+  const list = Array.isArray(allowed) ? allowed : PRODUCT_TAGS;
   try {
     const a = JSON.parse(raw || '[]');
     return Array.isArray(a)
-      ? a.filter((t) => PRODUCT_TAGS.indexOf(t) >= 0).slice(0, 4)
+      ? a.filter((t) => list.indexOf(t) >= 0).slice(0, 4)
       : [];
   } catch (e) {
     return [];
@@ -361,7 +404,10 @@ export async function isDuplicateReview(db, product, body, tagsKey, windowMs) {
 export const LIMITS = {
   tip: { limit: 5, windowMs: 10 * 60 * 1000, cooldownMs: 10 * 1000 },
   reply: { limit: 15, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 },
-  review: { limit: 10, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 }
+  review: { limit: 10, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 },
+  report: { limit: 10, windowMs: 10 * 60 * 1000, cooldownMs: 3 * 1000 },
+  question: { limit: 5, windowMs: 10 * 60 * 1000, cooldownMs: 10 * 1000 },
+  answer: { limit: 15, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 }
 };
 
 export function tooFast(retryAfter) {

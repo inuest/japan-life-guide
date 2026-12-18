@@ -22,7 +22,8 @@ import {
   spamRejected,
   tooManyLinks,
   PRODUCT_TAGS,
-  parseProductTags
+  parseProductTags,
+  tagsForProduct
 } from '../../_lib/tipsdb.js';
 import { getSessionUser } from '../../_lib/auth.js';
 
@@ -57,17 +58,18 @@ export async function onRequestPatch(context) {
     const token = readToken(context.request, null);
     if (!ownsRow(row, user, token)) return forbidden('내가 쓴 후기만 수정할 수 있어요.');
 
+    const allowedTags = tagsForProduct(row.product);
     const body = payload.body === undefined ? String(row.body || '') : clean(payload.body, 200);
     let tags;
     if (Array.isArray(payload.tags)) {
       tags = [];
       for (const t of payload.tags) {
         const c = clean(t, 20);
-        if (PRODUCT_TAGS.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
+        if (allowedTags.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
         if (tags.length >= 4) break;
       }
     } else {
-      tags = parseProductTags(row.tags);
+      tags = parseProductTags(row.tags, allowedTags);
     }
 
     if (!body && !tags.length) {

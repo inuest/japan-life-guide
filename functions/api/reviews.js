@@ -30,6 +30,7 @@ import {
   tooManyLinks,
   PRODUCT_TAGS,
   parseProductTags,
+  tagsForProduct,
   ownsRow
 } from '../_lib/tipsdb.js';
 import { getSessionUser } from '../_lib/auth.js';
@@ -80,7 +81,7 @@ export async function onRequestGet(context) {
     const reviews = ((rows && rows.results) || []).map((r) => ({
       id: r.id,
       product: r.product,
-      tags: parseProductTags(r.tags),
+      tags: parseProductTags(r.tags, tagsForProduct(r.product)),
       body: r.body,
       author: r.author,
       created_at: r.created_at,
@@ -115,11 +116,12 @@ export async function onRequestPost(context) {
     const body = clean(payload.body, 200);
     /* 작성자 이름은 화면이 보낸 값이 아니라 로그인 계정에 정해둔 닉네임을 써요 */
     const author = clean(user.nickname, 24) || '익명';
+    const allowedTags = tagsForProduct(product);
     const rawTags = Array.isArray(payload.tags) ? payload.tags : [];
     const tags = [];
     for (const t of rawTags) {
       const c = clean(t, 20);
-      if (PRODUCT_TAGS.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
+      if (allowedTags.indexOf(c) >= 0 && tags.indexOf(c) < 0) tags.push(c);
       if (tags.length >= 4) break;
     }
     const token = readToken(context.request, payload);
