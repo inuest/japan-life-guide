@@ -106,7 +106,7 @@ export async function ensureSchema(db) {
 export function cors() {
   return {
     'access-control-allow-origin': '*',
-    'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'access-control-allow-headers': 'content-type, x-author-token',
     'access-control-max-age': '86400'
   };
@@ -136,6 +136,20 @@ export function dbMissing() {
 /* 글·답글·후기 쓰기는 로그인한 사람만 (읽기·도움돼요는 그대로 열려 있음) */
 export function loginRequired() {
   return json({ ok: false, error: 'login_required', message: '로그인해야 작성할 수 있어요.' }, 401);
+}
+
+/* 남의 글을 고치거나 지우려 할 때의 공통 403 응답 */
+export function forbidden(message) {
+  return json({ ok: false, error: 'forbidden', message: message || '내가 쓴 글만 수정할 수 있어요.' }, 403);
+}
+
+/* 서버 세션의 계정과 글 주인이 분명히 같을 때만 허용해요.
+   - user_id가 있는 글: 반드시 로그인한 계정의 id와 같아야 함 (토큰만으로는 못 건드림)
+   - user_id가 없는 로그인 전 예전 글: 로그인한 사람이 쓰던 브라우저 토큰(author_token)이 같을 때만 */
+export function ownsRow(row, user, token) {
+  if (!user || !row) return false;
+  if (row.user_id) return row.user_id === user.id;
+  return !!(token && row.author_token && row.author_token === token);
 }
 
 export function dbError(e) {
@@ -196,6 +210,20 @@ export function readToken(request, payload) {
   raw = String(raw || '').trim();
   /* 브라우저가 만든 UUID 모양만 받아요 */
   return /^[A-Za-z0-9_-]{16,64}$/.test(raw) ? raw : '';
+}
+
+/* 세제·제품 후기 태그 — 화면의 태그 칩과 같은 목록 */
+export const PRODUCT_TAGS = ['세정력 좋음', '냄새 잡힘', '순해요', '가성비', '재구매'];
+
+export function parseProductTags(raw) {
+  try {
+    const a = JSON.parse(raw || '[]');
+    return Array.isArray(a)
+      ? a.filter((t) => PRODUCT_TAGS.indexOf(t) >= 0).slice(0, 4)
+      : [];
+  } catch (e) {
+    return [];
+  }
 }
 
 /* ---------- 스팸 방지 ---------- */

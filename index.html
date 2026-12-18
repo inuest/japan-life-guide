@@ -211,11 +211,13 @@
   .check .box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:.15s;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .check.done .box{background:var(--accent);border-color:var(--accent)}
   .check.done .box svg{opacity:1;transform:scale(1)}
-  .check .txt{min-width:0}
-  .check .t{font-size:14px;font-weight:600;line-height:1.4}
+  .check .txt{min-width:0;flex:1}
+  .check .t{display:block;font-size:14px;font-weight:600;line-height:1.4}
   .check.done .t{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--muted) 60%, transparent)}
-  .check .d{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .check .d{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
   .check .d code{font-family:inherit;font-weight:600;color:var(--text);background:var(--surface);padding:1px 5px;border-radius:5px;border:1px solid var(--line)}
+  .check .d a.chk-link{color:var(--accent-2);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){.check .d a.chk-link{color:var(--accent)}}
 
   /* affiliate slot */
   .slot{
@@ -498,7 +500,7 @@
   .post-date{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
   .post-title{font-size:15px;font-weight:750;line-height:1.4;margin:8px 0 5px;letter-spacing:-0.02em;word-break:keep-all}
   .post-body{font-size:13px;color:var(--muted);line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word}
-  .post-foot{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .post-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;row-gap:7px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
   .post-nick{font-size:11.5px;font-weight:650;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .like{
     flex:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
@@ -593,11 +595,61 @@
   }
   .reply-del.confirm{color:var(--danger-text)}
   .reply-del:disabled{opacity:.5}
+  /* 글·답글·후기 수정 */
+  .edit{
+    flex:none;font-family:inherit;font-size:11.5px;font-weight:700;color:var(--text);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 10px;cursor:pointer;transition:.15s;
+  }
+  .edit:active{transform:scale(.97)}
+  .edit:disabled{opacity:.5}
+  .reply-edit{
+    flex:none;font-family:inherit;font-size:10.5px;font-weight:700;color:var(--muted);
+    background:none;border:0;padding:1px 4px;margin-left:2px;cursor:pointer;
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .reply-edit:disabled{opacity:.5}
+  .edit-form{display:grid;gap:8px;margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .edit-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .edit-select,.edit-input,.edit-textarea{
+    width:100%;min-width:0;font-family:inherit;font-size:13.5px;color:var(--text);
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none;
+  }
+  .edit-select{flex:1;min-width:110px;font-weight:700}
+  .edit-input{font-size:14.5px;font-weight:750}
+  .edit-textarea{min-height:92px;line-height:1.55;resize:vertical}
+  .edit-select:focus,.edit-input:focus,.edit-textarea:focus{border-color:var(--accent)}
+  .edit-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .edit-tag{
+    font-family:inherit;font-size:11.5px;font-weight:700;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:6px 9px;cursor:pointer;white-space:nowrap;transition:.15s;-webkit-appearance:none;appearance:none;
+  }
+  .edit-tag[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+  @media (prefers-color-scheme: dark){.edit-tag[aria-pressed="true"]{color:var(--ink-text)}}
+  .edit-tag:active{transform:scale(.97)}
+  .edit-actions{display:flex;gap:7px;justify-content:flex-end}
+  .edit-save{
+    font-family:inherit;font-size:12.5px;font-weight:800;color:#fff;background:var(--accent);
+    border:0;border-radius:10px;padding:9px 16px;cursor:pointer;white-space:nowrap;
+  }
+  .edit-save:disabled{opacity:.6}
+  .edit-cancel{
+    font-family:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap;
+  }
+  .reply-edit-form{margin-top:7px;padding:8px;gap:6px}
+  .reply-edit-form .edit-textarea{min-height:62px;font-size:12.5px}
+  .rev-item .edit-form{margin-top:0;background:var(--surface)}
+  .rev-edit-form .edit-textarea{min-height:74px;font-size:13.5px}
+  .rev-edit{flex:none;font-family:inherit;font-size:11px;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+  .rev-edit:active{transform:scale(.97)}
   /* 스팸 방지용 빈 칸(허니팟) — 사람에게는 보이지 않아요 */
   .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
   @media (max-width:359px){
     .reply-form{grid-template-columns:minmax(0,1fr) auto}
     .reply-nick{grid-column:1 / -1}
+    .like,.rp-toggle,.edit,.del{padding:5px 8px;font-size:11px}
   }
 
   /* ===== 입국 → 첫 주 정착 흐름 (stepper) ===== */
@@ -918,6 +970,29 @@
   .prep-card.open .prep-go{transform:rotate(90deg)}
   .prep-body{display:none;padding:0 13px 14px;border-top:1px solid var(--line)}
   .prep-card.open .prep-body{display:block;animation:fade .18s ease}
+  /* 출국 전 준비 카드 체크박스 */
+  .prep-check-row{display:flex;align-items:center;width:100%}
+  .prep-card-check .prep-head{flex:1;min-width:0;width:auto;padding-left:2px}
+  .prep-card-check .prep-link{
+    flex:1;min-width:0;width:auto;display:flex;align-items:center;gap:11px;
+    padding:13px 13px 13px 2px;background:none;border:0;border-radius:0;box-shadow:none;
+    font-family:inherit;font-size:inherit;color:inherit;text-align:left;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
+  }
+  .prep-ck{
+    flex:none;display:grid;place-items:center;width:34px;height:34px;margin-left:7px;padding:0;
+    background:none;border:0;cursor:pointer;border-radius:9px;-webkit-appearance:none;appearance:none;
+  }
+  .prep-ck .box{
+    width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--surface);
+    display:grid;place-items:center;transition:.15s;
+  }
+  .prep-ck .box svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:.15s;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .prep-ck[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
+  .prep-ck[aria-checked="true"] .box svg{opacity:1;transform:scale(1)}
+  .prep-ck:active .box{transform:scale(.94)}
+  .prep-ck:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .prep-card.is-done .prep-t{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,var(--muted) 60%, transparent)}
   .pb-lead{font-size:13.5px;line-height:1.6;color:var(--muted);margin:11px 0 10px}
   .pb-lead b{color:var(--text);font-weight:750}
 
@@ -1495,6 +1570,7 @@
 
   @media (prefers-color-scheme: dark){
     .check .box svg{stroke:#0d1220}
+    .prep-ck .box svg{stroke:#0d1220}
     .mark[aria-pressed="true"]{color:#08281d}
     .like[aria-pressed="true"]{color:#08281d}
     .submit-btn{color:#0b1220}
@@ -2477,15 +2553,18 @@
 
         <div class="prep-list">
 
-          <div class="prep-card" id="prepJob">
-            <button class="prep-head" type="button" id="prepJobHead" data-fold aria-expanded="false" aria-controls="prepJobBody">
-              <span class="prep-ico" aria-hidden="true">💼</span>
-              <span class="prep-tb">
-                <span class="prep-t">일본에서 알바할 예정이라면?</span>
-                <span class="prep-s">資格外活動許可申請書 미리 출력·기입 → 공항에서 끝내기</span>
-              </span>
-              <span class="prep-go" aria-hidden="true">›</span>
-            </button>
+          <div class="prep-card prep-card-check" id="prepJob">
+            <div class="prep-check-row">
+              <button class="prep-ck" type="button" role="checkbox" aria-checked="false" data-prep-check="prep.job" aria-label="일본에서 알바할 예정이라면? 체크"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span></button>
+              <button class="prep-head" type="button" id="prepJobHead" data-fold aria-expanded="false" aria-controls="prepJobBody">
+                <span class="prep-ico" aria-hidden="true">💼</span>
+                <span class="prep-tb">
+                  <span class="prep-t">일본에서 알바할 예정이라면?</span>
+                  <span class="prep-s">資格外活動許可申請書 미리 출력·기입 → 공항에서 끝내기</span>
+                </span>
+                <span class="prep-go" aria-hidden="true">›</span>
+              </button>
+            </div>
             <div class="prep-body" id="prepJobBody">
               <p class="pb-lead">입국심사 창구에서 <b>「資格外活動許可申請書」</b>를 여권에 끼워 같이 내면 재류카드 뒷면에 「許可：原則週28時間以内」가 찍혀요. <b>수수료 없음 · 그 자리에서 즉시.</b></p>
               <ol class="mini-steps">
@@ -2527,29 +2606,39 @@
             </div>
           </div>
 
-          <button class="prep-card prep-link" type="button" data-p1="phone">
-            <span class="prep-ico" aria-hidden="true">📵</span>
-            <span class="prep-tb">
-              <span class="prep-t">현재 전화번호 처리 어떻게 할 것인지</span>
-              <span class="prep-s">한국 은행·카카오 인증문자를 계속 받으려면?</span>
-            </span>
-            <span class="prep-go" aria-hidden="true">›</span>
-          </button>
+          <div class="prep-card prep-card-check">
+            <div class="prep-check-row">
+              <button class="prep-ck" type="button" role="checkbox" aria-checked="false" data-prep-check="prep.phone" aria-label="현재 전화번호 처리 어떻게 할 것인지 체크"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span></button>
+              <button class="prep-link" type="button" data-p1="phone">
+                <span class="prep-ico" aria-hidden="true">📵</span>
+                <span class="prep-tb">
+                  <span class="prep-t">현재 전화번호 처리 어떻게 할 것인지</span>
+                  <span class="prep-s">한국 은행·카카오 인증문자를 계속 받으려면?</span>
+                </span>
+                <span class="prep-go" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
 
-          <button class="prep-card prep-link" type="button" data-p1="remit">
-            <span class="prep-ico" aria-hidden="true">💸</span>
-            <span class="prep-tb">
-              <span class="prep-t">한국에서 일본으로 돈 송금 어떻게 할 것인지</span>
-              <span class="prep-s">트래블월렛·트래블로그 · MOIN / Wise</span>
-            </span>
-            <span class="prep-go" aria-hidden="true">›</span>
-          </button>
+          <div class="prep-card prep-card-check">
+            <div class="prep-check-row">
+              <button class="prep-ck" type="button" role="checkbox" aria-checked="false" data-prep-check="prep.remit" aria-label="한국에서 일본으로 돈 송금 어떻게 할 것인지 체크"><span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span></button>
+              <button class="prep-link" type="button" data-p1="remit">
+                <span class="prep-ico" aria-hidden="true">💸</span>
+                <span class="prep-tb">
+                  <span class="prep-t">한국에서 일본으로 돈 송금 어떻게 할 것인지</span>
+                  <span class="prep-s">트래블월렛·트래블로그 · MOIN / Wise</span>
+                </span>
+                <span class="prep-go" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
 
           <div class="p1ck-card">
             <div class="p1ck-head">
               <span class="p1ck-ico" aria-hidden="true">🎒</span>
               <span class="p1ck-tb"><b>여권 · COE · 입학허가서 챙기기</b><small>출국 전 가방에 넣어둘 것</small></span>
-              <span class="p1ck-cnt" id="cntPre">0 / 4</span>
+              <span class="p1ck-cnt" id="cntPre">0 / 7</span>
             </div>
             <div class="checks" data-group="pre">
                             <div class="check" data-key="airport.cert" role="checkbox" tabindex="0" aria-checked="false">
@@ -2567,6 +2656,18 @@
                             <div class="check" data-key="airport.address" role="checkbox" tabindex="0" aria-checked="false">
                               <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
                               <span class="txt"><span class="t">일본 주소를 일본어로 적어두기</span><span class="d">입국 기록 · 전입신고 때 바로 써요</span></span>
+                            </div>
+                            <div class="check" data-key="airport.card" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">일본에서 사용 가능한 카드 (신용·트래블·체크)</span><span class="d">해외 결제가 되는 카드를 챙겨요 · 신용카드, 트래블월렛·트래블로그 같은 트래블 카드, 해외 사용 가능 체크카드</span></span>
+                            </div>
+                            <div class="check" data-key="airport.vjw" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">비짓재팬(Visit Japan Web) 등록</span><span class="d">입국심사·세관 신고를 미리 등록해 두면 QR로 빨라요 · <a class="chk-link" href="https://services.digital.go.jp/visit-japan-web/" target="_blank" rel="noopener noreferrer">디지털청 공식 안내 ↗</a></span></span>
+                            </div>
+                            <div class="check" data-key="airport.meds" role="checkbox" tabindex="0" aria-checked="false">
+                              <span class="box"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"/></svg></span>
+                              <span class="txt"><span class="t">비상약 (평소 복용 약·상비약 등)</span><span class="d">평소 먹는 약은 넉넉히, 감기·소화·진통 상비약도 챙기기</span></span>
                             </div>
                           </div>
           </div>
@@ -4529,12 +4630,35 @@
       LS.set(key, next ? '1' : '0');
       paintProgress();
     }
-    el.addEventListener('click', toggle);
+    el.addEventListener('click', function(e){
+      /* 항목 안의 공식 링크를 누를 때는 체크가 토글되지 않게 해요 */
+      if(e.target && e.target.closest && e.target.closest('a')) return;
+      toggle();
+    });
     el.addEventListener('keydown', function(e){
+      if(e.target !== el) return;
       if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); toggle(); }
     });
   });
   paintProgress();
+
+  /* 출국 전 준비 카드 3개(알바·전화번호·송금) 체크박스 — 상세를 열지 않고 체크만 토글 */
+  var prepCks = Array.prototype.slice.call(document.querySelectorAll('[data-prep-check]'));
+  prepCks.forEach(function(btn){
+    var key = btn.getAttribute('data-prep-check');
+    var card = btn.closest ? btn.closest('.prep-card') : null;
+    function paintPrepCk(){
+      if(card) card.classList.toggle('is-done', btn.getAttribute('aria-checked') === 'true');
+    }
+    if(LS.get(key) === '1'){ btn.setAttribute('aria-checked', 'true'); paintPrepCk(); }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var next = btn.getAttribute('aria-checked') !== 'true';
+      btn.setAttribute('aria-checked', next ? 'true' : 'false');
+      LS.set(key, next ? '1' : '0');
+      paintPrepCk();
+    });
+  });
 
   /* ---------- medicines (verified from manufacturer pages / PMDA, 2026-12) ---------- */
   var MEDS = [
@@ -5948,6 +6072,20 @@
     else { el.textContent = ''; el.setAttribute('hidden', ''); }
   }
 
+  function reviewEditFormHTML(r){
+    var chips = CARE_REV_TAGS.map(function(t){
+      return '<button class="edit-tag" type="button" data-edit-tag="'+esc(t)+'" aria-pressed="'+(r.tags.indexOf(t) >= 0 ? 'true' : 'false')+'">'+esc(t)+'</button>';
+    }).join('');
+    return '<form class="edit-form rev-edit-form" data-edit-form="review" data-rid="'+esc(r.id)+'">'+
+      '<div class="edit-tags" role="group" aria-label="후기 태그 고르기">'+chips+'</div>'+
+      '<textarea class="edit-textarea" maxlength="200" data-edit-body aria-label="후기 내용" placeholder="후기 내용">'+esc(r.text)+'</textarea>'+
+      '<div class="edit-actions">'+
+        '<button class="edit-cancel" type="button" data-edit-cancel="1">취소</button>'+
+        '<button class="edit-save" type="submit">저장</button>'+
+      '</div>'+
+    '</form>';
+  }
+
   function paintCareReviews(){
     var listEl = document.getElementById('cRevList');
     if(!listEl) return;
@@ -5959,6 +6097,9 @@
       return;
     }
     listEl.innerHTML = list.map(function(r){
+      if(editReviewId === r.id){
+        return '<li class="rev-item is-editing" data-crev="'+esc(r.id)+'">'+reviewEditFormHTML(r)+'</li>';
+      }
       var top = '<div class="rev-item-top">'+
         (r.local ? '<span class="rev-tag seed">이 기기에만</span>' : '')+
         r.tags.map(function(t){ return '<span class="rev-tag">'+esc(t)+'</span>'; }).join('')+
@@ -5966,7 +6107,8 @@
       '</div>';
       var body = r.text ? '<p class="rev-text">'+esc(r.text)+'</p>' : '';
       var del = r.mine
-        ? '<button class="rev-del" type="button" data-crev-del="'+esc(r.id)+'">삭제</button>'
+        ? '<button class="rev-edit" type="button" data-crev-edit="'+esc(r.id)+'">수정</button>'+
+          '<button class="rev-del" type="button" data-crev-del="'+esc(r.id)+'">삭제</button>'
         : '';
       return '<li class="rev-item" data-crev="'+esc(r.id)+'">'+ top + body +
         '<div class="rev-foot"><span class="rev-nick">'+esc(r.nick || '익명')+'</span>'+ del +'</div>'+
@@ -5977,6 +6119,7 @@
   function loadCareReviews(mk){
     careRev.mk = mk;
     careRev.state = 'loading';
+    editReviewId = '';
     var local = readCareLocal(mk);
     var cache = readCareCache(mk);
     careRev.list = (cache ? cache.map(mapCareReview) : []).concat(local);
@@ -6126,11 +6269,132 @@
     if(careRev.mk) bindCareReviewWrite(careRev.mk);
   }
 
+  function saveReviewEdit(form, mk){
+    if(form.getAttribute('data-saving') === '1') return;
+    var rid = form.getAttribute('data-rid');
+    if(!rid) return;
+    var item = null;
+    for(var i = 0; i < careRev.list.length; i++){
+      if(careRev.list[i].id === rid){ item = careRev.list[i]; break; }
+    }
+    if(!item) return;
+    var bodyEl = form.querySelector('[data-edit-body]');
+    var text = ((bodyEl && bodyEl.value) || '').trim().slice(0, 200);
+    var tags = [];
+    form.querySelectorAll('.edit-tag[aria-pressed="true"]').forEach(function(b){
+      var t = b.getAttribute('data-edit-tag');
+      if(CARE_REV_TAGS.indexOf(t) >= 0 && tags.indexOf(t) < 0 && tags.length < 4) tags.push(t);
+    });
+    if(!text && !tags.length){
+      showToast('후기 내용이나 태그를 하나 남겨주세요.');
+      if(bodyEl) bodyEl.focus();
+      return;
+    }
+
+    if(item.local){
+      /* 이 기기에만 저장된 후기 */
+      var key = CARE_REV_PREFIX + mk + '.' + rid;
+      var raw = LS.get(key);
+      if(raw){
+        try {
+          var o = JSON.parse(raw);
+          if(o){ o.t = tags; o.b = text; LS.set(key, JSON.stringify(o)); }
+        } catch(e){}
+      }
+      item.tags = tags; item.text = text;
+      editReviewId = '';
+      paintCareReviews();
+      showToast('후기를 수정했어요.');
+      return;
+    }
+
+    if(API_BASE === null){
+      showToast('이 화면에서는 수정할 수 없어요.');
+      return;
+    }
+    editFormBusy(form, true);
+    apiCall('api/reviews/' + encodeURIComponent(rid), {
+      method:'PATCH',
+      body:JSON.stringify({ tags:tags, body:text })
+    }).then(function(res){
+      var j = res.body;
+      if(j && j.ok){
+        var ntags = (j.review && Array.isArray(j.review.tags)) ? j.review.tags : tags;
+        var ntext = (j.review && typeof j.review.body === 'string') ? j.review.body : text;
+        for(var k = 0; k < careRev.list.length; k++){
+          if(careRev.list[k].id === rid){
+            careRev.list[k].tags = ntags;
+            careRev.list[k].text = ntext;
+            break;
+          }
+        }
+        /* 다음에 열 때 옛 내용이 잠깐 보이지 않게 캐시도 맞춰 둬요 */
+        var cache = readCareCache(mk);
+        if(cache){
+          var changed = false;
+          for(var c = 0; c < cache.length; c++){
+            if(cache[c] && cache[c].id === rid){
+              cache[c].tags = ntags;
+              cache[c].body = ntext;
+              changed = true;
+              break;
+            }
+          }
+          if(changed) LS.set(CARE_REV_CACHE + mk, JSON.stringify({ at: Date.now(), reviews: cache }));
+        }
+        editReviewId = '';
+        paintCareReviews();
+        showToast('후기를 수정했어요.');
+      } else if(handleLoginRequired(j)){
+        /* 로그인 세션이 끝나면 안내 카드로 바뀌어요 */
+      } else if(j && j.error === 'forbidden'){
+        editReviewId = '';
+        showToast(apiMessage(j, '내가 쓴 후기만 수정할 수 있어요.'));
+        loadCareReviews(mk);
+      } else {
+        editFormBusy(form, false);
+        showToast(apiMessage(j, '후기를 수정하지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+      }
+    }).catch(function(){
+      editFormBusy(form, false);
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
   function bindCareReviews(it, mk){
     var listEl = document.getElementById('cRevList');
     if(!listEl) return;
     bindCareReviewWrite(mk);
+    listEl.addEventListener('submit', function(e){
+      var form = (e.target && e.target.closest) ? e.target.closest('.rev-edit-form') : null;
+      if(!form) return;
+      e.preventDefault();
+      saveReviewEdit(form, mk);
+    });
     listEl.addEventListener('click', function(e){
+      var cancelBtn = (e.target && e.target.closest) ? e.target.closest('.edit-cancel') : null;
+      if(cancelBtn && listEl.contains(cancelBtn)){
+        editReviewId = '';
+        paintCareReviews();
+        return;
+      }
+      var etag = (e.target && e.target.closest) ? e.target.closest('.edit-tag') : null;
+      if(etag && listEl.contains(etag)){
+        onEditTag(etag, true);
+        return;
+      }
+      var editBtn = (e.target && e.target.closest) ? e.target.closest('[data-crev-edit]') : null;
+      if(editBtn){
+        var eid = editBtn.getAttribute('data-crev-edit');
+        if(!eid) return;
+        editReviewId = eid;
+        paintCareReviews();
+        try {
+          var ta = listEl.querySelector('.rev-edit-form .edit-textarea');
+          if(ta){ ta.focus(); var n = ta.value.length; try { ta.setSelectionRange(n, n); } catch(err){} }
+        } catch(err){}
+        return;
+      }
       var btn = (e.target && e.target.closest) ? e.target.closest('[data-crev-del]') : null;
       if(!btn) return;
       var id = btn.getAttribute('data-crev-del');
@@ -7243,6 +7507,9 @@
   var shared = { state:'idle', tips:[] };   /* state: idle | d1 | unbound | error */
   var openThreads = {};
   var lastList = [];
+  var editPostId = '';
+  var editReply = null;   /* { tipId, rid } */
+  var editReviewId = '';
 
   var postList = document.getElementById('postList');
   var p4Note = document.getElementById('p4Note');
@@ -7386,17 +7653,51 @@
   }
 
   /* ---------- 그리기 ---------- */
+  function replyEditFormHTML(r, tipId){
+    return '<form class="edit-form reply-edit-form" data-edit-form="reply" data-tip="'+esc(tipId)+'" data-rid="'+esc(r.id)+'">'+
+      '<textarea class="edit-textarea" maxlength="1000" data-edit-body aria-label="답글 내용" placeholder="답글 내용">'+esc(r.b)+'</textarea>'+
+      '<div class="edit-actions">'+
+        '<button class="edit-cancel" type="button" data-edit-cancel="1">취소</button>'+
+        '<button class="edit-save" type="submit">저장</button>'+
+      '</div>'+
+    '</form>';
+  }
+
   function replyListHTML(list, tipId){
     if(!list.length){ return '<p class="reply-empty">아직 답글이 없어요. 첫 답글을 남겨보세요.</p>'; }
     return '<ul class="reply-list">' + list.map(function(r){
-      var del = (r.id && r.mine)
+      var editing = !!(editReply && editReply.tipId === tipId && editReply.rid === r.id);
+      var canEdit = !!(r.id && r.mine && !editing);
+      var edit = canEdit
+        ? '<button class="reply-edit" type="button" data-redit="'+esc(r.id)+'" data-tip="'+esc(tipId)+'" aria-label="답글 수정">수정</button>'
+        : '';
+      var del = canEdit
         ? '<button class="reply-del" type="button" data-rdel="'+esc(r.id)+'" data-tip="'+esc(tipId)+'" aria-label="답글 삭제">삭제</button>'
         : '';
       return '<li class="reply">'+
-        '<div class="reply-top"><b>'+esc(r.n || '익명')+'</b>'+del+'<span class="reply-at">'+esc(relTime(r.at))+'</span></div>'+
-        '<p class="reply-body">'+esc(r.b)+'</p>'+
+        '<div class="reply-top"><b>'+esc(r.n || '익명')+'</b>'+edit+del+'<span class="reply-at">'+esc(relTime(r.at))+'</span></div>'+
+        (editing ? replyEditFormHTML(r, tipId) : '<p class="reply-body">'+esc(r.b)+'</p>')+
       '</li>';
     }).join('') + '</ul>';
+  }
+
+  function postEditFormHTML(p){
+    var catOpts = Object.keys(CATS).map(function(k){
+      return '<option value="'+k+'"'+(p.cat===k?' selected':'')+'>'+esc(CATS[k].label)+'</option>';
+    }).join('');
+    var tagBtns = Object.keys(TAGS).map(function(k){
+      return '<button class="edit-tag" type="button" data-edit-tag="'+k+'" aria-pressed="'+(p.tag===k?'true':'false')+'">'+esc(TAGS[k].label)+'</button>';
+    }).join('');
+    return '<div class="edit-row">'+
+        '<select class="edit-select" data-edit-cat aria-label="분류">'+catOpts+'</select>'+
+        '<div class="edit-tags" role="group" aria-label="태그 고르기">'+tagBtns+'</div>'+
+      '</div>'+
+      '<input class="edit-input" type="text" maxlength="80" data-edit-title aria-label="제목" placeholder="제목" value="'+esc(p.title)+'">'+
+      '<textarea class="edit-textarea" maxlength="2000" data-edit-body aria-label="내용" placeholder="내용">'+esc(p.body)+'</textarea>'+
+      '<div class="edit-actions">'+
+        '<button class="edit-cancel" type="button" data-edit-cancel="1">취소</button>'+
+        '<button class="edit-save" type="submit">저장</button>'+
+      '</div>';
   }
 
   function renderPostHTML(p){
@@ -7406,19 +7707,26 @@
     var rp = repliesOf(p);
     var open = !!openThreads[p.id];
     var id = esc(p.id);
+    var editing = (editPostId === p.id);
+    var mineBtns = (p.mine && !editing)
+      ? '<button class="edit" type="button" data-edit="'+id+'" aria-label="글 수정">수정</button>'+
+        '<button class="del" type="button" data-del="'+id+'" aria-label="글 삭제">삭제</button>'
+      : '';
     return '<article class="post" data-tip="'+id+'">'+
       '<div class="post-top">'+
         '<span class="pill '+c.cls+'">'+c.label+'</span>'+
         '<span class="pill '+t.cls+'">'+t.label+'</span>'+
         '<span class="post-date">'+esc(dateLabel(p))+'</span>'+
       '</div>'+
-      '<h3 class="post-title">'+esc(p.title)+'</h3>'+
-      '<p class="post-body">'+esc(p.body)+'</p>'+
+      (editing
+        ? '<form class="edit-form post-edit-form" data-edit-form="post" data-tip="'+id+'">'+postEditFormHTML(p)+'</form>'
+        : '<h3 class="post-title">'+esc(p.title)+'</h3>'+
+          '<p class="post-body">'+esc(p.body)+'</p>')+
       '<div class="post-foot">'+
         '<span class="post-nick">'+esc(p.nick || '익명')+'</span>'+
         '<button class="like" type="button" data-like="'+id+'" aria-pressed="'+(lk.liked?'true':'false')+'">👍 도움돼요 <b>'+lk.n+'</b></button>'+
         '<button class="rp-toggle" type="button" data-thread="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span aria-hidden="true">💬</span> 답글 <b>'+rp.length+'</b></button>'+
-        (p.mine ? '<button class="del" type="button" data-del="'+id+'" aria-label="글 삭제">삭제</button>' : '')+
+        mineBtns+
       '</div>'+
       '<div class="thread" id="thread-'+id+'"'+(open?'':' hidden')+'>'+
         replyListHTML(rp, p.id)+
@@ -7511,12 +7819,20 @@
     });
   });
 
-  /* ---------- 글 카드: 도움돼요 · 답글 · 삭제 ---------- */
+  /* ---------- 글 카드: 도움돼요 · 답글 · 수정 · 삭제 ---------- */
   postList.addEventListener('click', function(e){
     var likeBtn = up(e.target, '.like');
     if(likeBtn){ onLike(likeBtn); return; }
     var rpBtn = up(e.target, '.rp-toggle');
     if(rpBtn){ toggleThread(rpBtn); return; }
+    var editBtn = up(e.target, '.edit');
+    if(editBtn){ onEditPost(editBtn); return; }
+    var reditBtn = up(e.target, '.reply-edit');
+    if(reditBtn){ onEditReply(reditBtn); return; }
+    var cancelBtn = up(e.target, '.edit-cancel');
+    if(cancelBtn){ onCancelEdit(cancelBtn); return; }
+    var etagBtn = up(e.target, '.edit-tag');
+    if(etagBtn){ onEditTag(etagBtn, false); return; }
     var delBtn = up(e.target, '.del');
     if(delBtn){ onDeletePost(delBtn); return; }
     var rdelBtn = up(e.target, '.reply-del');
@@ -7653,6 +7969,204 @@
     });
   }
 
+  /* ---------- 글·답글 수정 ---------- */
+  function focusEdit(selector){
+    try {
+      var el = postList.querySelector(selector);
+      if(el){
+        el.focus();
+        if(el.setSelectionRange && el.value){ var n = el.value.length; try { el.setSelectionRange(n, n); } catch(e){} }
+      }
+    } catch(e){}
+  }
+
+  function onEditPost(btn){
+    var id = btn.getAttribute('data-edit');
+    if(!id) return;
+    editPostId = id;
+    editReply = null;
+    renderPosts();
+    focusEdit('.post-edit-form .edit-input');
+  }
+
+  function onEditReply(btn){
+    var rid = btn.getAttribute('data-redit');
+    var tipId = btn.getAttribute('data-tip');
+    if(!rid || !tipId) return;
+    editReply = { tipId:tipId, rid:rid };
+    editPostId = '';
+    openThreads[tipId] = true;
+    renderPosts();
+    focusEdit('.reply-edit-form .edit-textarea');
+  }
+
+  function onCancelEdit(btn){
+    var form = up(btn, '.edit-form');
+    if(form && form.getAttribute('data-edit-form') === 'reply'){
+      var tipId = form.getAttribute('data-tip');
+      if(tipId) openThreads[tipId] = true;
+    }
+    editPostId = '';
+    editReply = null;
+    renderPosts();
+  }
+
+  /* 편집 폼의 태그 버튼: 글은 하나만, 후기는 여러 개(최대 4개) */
+  function onEditTag(btn, multi){
+    if(!multi){
+      var wrap = up(btn, '.edit-tags');
+      if(wrap){
+        wrap.querySelectorAll('.edit-tag').forEach(function(x){ x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+      }
+      return;
+    }
+    var on = btn.getAttribute('aria-pressed') === 'true';
+    if(!on){
+      var box = up(btn, '.edit-tags');
+      var count = box ? box.querySelectorAll('.edit-tag[aria-pressed="true"]').length : 0;
+      if(count >= 4){ showToast('태그는 최대 4개까지 골라요.'); return; }
+    }
+    btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+  }
+
+  function editFormBusy(form, busy, label){
+    var save = form.querySelector('.edit-save');
+    if(!save) return;
+    if(busy){
+      form.setAttribute('data-saving','1');
+      save.disabled = true;
+      save.textContent = label || '저장 중…';
+    } else {
+      form.removeAttribute('data-saving');
+      save.disabled = false;
+      save.textContent = '저장';
+    }
+  }
+
+  function submitEditForm(form){
+    if(form.getAttribute('data-saving') === '1') return;
+    var kind = form.getAttribute('data-edit-form');
+    if(kind === 'post') savePostEdit(form);
+    else if(kind === 'reply') saveReplyEdit(form);
+  }
+
+  function savePostEdit(form){
+    var id = form.getAttribute('data-tip');
+    var p = postById(id);
+    if(!p) return;
+    var titleEl = form.querySelector('[data-edit-title]');
+    var bodyEl = form.querySelector('[data-edit-body]');
+    var catEl = form.querySelector('[data-edit-cat]');
+    var tagEl = form.querySelector('.edit-tag[aria-pressed="true"]');
+    var title = ((titleEl && titleEl.value) || '').trim().slice(0, 80);
+    var body = ((bodyEl && bodyEl.value) || '').trim().slice(0, 2000);
+    var cat = (catEl && catEl.value) || p.cat;
+    if(!CATS[cat]) cat = p.cat;
+    var tag = (tagEl && tagEl.getAttribute('data-edit-tag')) || p.tag;
+    if(!TAGS[tag]) tag = p.tag;
+    if(!title){ showToast('제목을 적어주세요.'); if(titleEl) titleEl.focus(); return; }
+    if(!body){ showToast('내용을 적어주세요.'); if(bodyEl) bodyEl.focus(); return; }
+
+    if(p.shared && API_BASE !== null){
+      editFormBusy(form, true);
+      apiCall('api/tips/' + encodeURIComponent(id), {
+        method:'PATCH',
+        body:JSON.stringify({ title:title, body:body, cat:cat, tag:tag })
+      }).then(function(res){
+        var j = res.body;
+        if(j && j.ok){
+          for(var i=0;i<shared.tips.length;i++){
+            if(shared.tips[i].id === id){
+              shared.tips[i].title = title;
+              shared.tips[i].body = body;
+              shared.tips[i].cat = cat;
+              shared.tips[i].tag = tag;
+              break;
+            }
+          }
+          editPostId = '';
+          renderPosts();
+          showToast('글을 수정했어요');
+        } else if(handleLoginRequired(j)){
+          /* 로그인 세션이 끝나면 안내 카드로 바뀌어요 */
+        } else if(j && j.error === 'forbidden'){
+          editPostId = '';
+          showToast(apiMessage(j, '내가 쓴 글만 수정할 수 있어요.'));
+          loadShared();
+        } else {
+          editFormBusy(form, false);
+          showToast(apiMessage(j, '글을 수정하지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+        }
+      }).catch(function(){
+        editFormBusy(form, false);
+        showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+      });
+      return;
+    }
+
+    /* 이 기기에만 저장된 글 */
+    var raw = LS.get(POST_PREFIX + id);
+    if(raw){
+      try {
+        var o = JSON.parse(raw);
+        if(o){
+          o.ti = title; o.b = body; o.c = cat; o.t = tag;
+          LS.set(POST_PREFIX + id, JSON.stringify(o));
+        }
+      } catch(e){}
+    }
+    editPostId = '';
+    renderPosts();
+    showToast('글을 수정했어요');
+  }
+
+  function saveReplyEdit(form){
+    var tipId = form.getAttribute('data-tip');
+    var rid = form.getAttribute('data-rid');
+    var bodyEl = form.querySelector('[data-edit-body]');
+    var body = ((bodyEl && bodyEl.value) || '').trim().slice(0, 1000);
+    if(!body){ showToast('답글 내용을 적어주세요.'); if(bodyEl) bodyEl.focus(); return; }
+    if(!tipId || !rid) return;
+    if(API_BASE === null){
+      showToast('이 화면에서는 수정할 수 없어요.');
+      return;
+    }
+    editFormBusy(form, true);
+    apiCall('api/tips/' + encodeURIComponent(tipId) + '/replies/' + encodeURIComponent(rid), {
+      method:'PATCH',
+      body:JSON.stringify({ body:body })
+    }).then(function(res){
+      var j = res.body;
+      if(j && j.ok){
+        for(var i=0;i<shared.tips.length;i++){
+          if(shared.tips[i].id === tipId){
+            var rs = shared.tips[i].replies || [];
+            for(var k=0;k<rs.length;k++){
+              if(rs[k].id === rid){ rs[k].body = body; break; }
+            }
+            break;
+          }
+        }
+        editReply = null;
+        openThreads[tipId] = true;
+        renderPosts();
+        showToast('답글을 수정했어요');
+      } else if(handleLoginRequired(j)){
+        /* 로그인 세션이 끝나면 안내 카드로 바뀌어요 */
+      } else if(j && j.error === 'forbidden'){
+        editReply = null;
+        showToast(apiMessage(j, '내가 쓴 답글만 수정할 수 있어요.'));
+        loadShared();
+      } else {
+        editFormBusy(form, false);
+        showToast(apiMessage(j, '답글을 수정하지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+      }
+    }).catch(function(){
+      editFormBusy(form, false);
+      showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+    });
+  }
+
   function toggleThread(btn){
     var id = btn.getAttribute('data-thread');
     var art = up(btn, 'article.post');
@@ -7710,6 +8224,8 @@
   }
 
   postList.addEventListener('submit', function(e){
+    var eform = up(e.target, '.edit-form');
+    if(eform){ e.preventDefault(); submitEditForm(eform); return; }
     var form = up(e.target, '.reply-form');
     if(!form) return;
     e.preventDefault();
@@ -8710,6 +9226,7 @@
     syncComposeGate();
     renderPosts();
     refreshCareReviewWrite();
+    if(careRev && careRev.mk){ paintCareReviews(); }
     if(document.body.classList.contains('mypage-open')) renderMyPage();
   }
 
@@ -8717,6 +9234,9 @@
   function handleLoginRequired(j){
     if(!j || j.error !== 'login_required') return false;
     auth.user = null;
+    editPostId = '';
+    editReply = null;
+    editReviewId = '';
     showToast('로그인해야 작성할 수 있어요.');
     refreshAuthUI();
     return true;
@@ -9273,6 +9793,7 @@
     p1El.addEventListener('click', function(e){
       var t = e.target;
       if(!t || !t.closest) return;
+      if(t.closest('[data-prep-check]')) return;
       var fh = t.closest('[data-fold]');
       if(fh){
         var fcard = fh.closest('.prep-card');

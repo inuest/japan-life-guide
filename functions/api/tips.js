@@ -24,7 +24,8 @@ import {
   isDuplicateTip,
   tooFast,
   spamRejected,
-  tooManyLinks
+  tooManyLinks,
+  ownsRow
 } from '../_lib/tipsdb.js';
 import { getSessionUser } from '../_lib/auth.js';
 
@@ -61,10 +62,7 @@ export async function onRequestGet(context) {
         body: r.body,
         author: r.author,
         created_at: r.created_at,
-        mine: !!(
-          (token && r.author_token && r.author_token === token) ||
-          (user && r.user_id && r.user_id === user.id)
-        )
+        mine: ownsRow(r, user, token)
       });
     }
 
@@ -77,10 +75,7 @@ export async function onRequestGet(context) {
       author: t.author,
       likes: t.likes || 0,
       created_at: t.created_at,
-      mine: !!(
-        (token && t.author_token && t.author_token === token) ||
-        (user && t.user_id && t.user_id === user.id)
-      ),
+      mine: ownsRow(t, user, token),
       replies: byTip[t.id] || []
     }));
 

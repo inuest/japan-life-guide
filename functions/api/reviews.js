@@ -26,26 +26,18 @@ import {
   isDuplicateReview,
   tooFast,
   spamRejected,
-  tooManyLinks
+  tooManyLinks,
+  PRODUCT_TAGS,
+  parseProductTags,
+  ownsRow
 } from '../_lib/tipsdb.js';
 import { getSessionUser } from '../_lib/auth.js';
 
 /* 화면의 태그 칩과 같은 목록 — 여기 없는 태그는 저장하지 않아요 */
-export const PRODUCT_TAGS = ['세정력 좋음', '냄새 잡힘', '순해요', '가성비', '재구매'];
+export { PRODUCT_TAGS };
 
 /* 예: wash.attack-zero, clean.daiso-pipe */
 const PRODUCT_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
-
-function parseTags(raw) {
-  try {
-    const a = JSON.parse(raw || '[]');
-    return Array.isArray(a)
-      ? a.filter((t) => PRODUCT_TAGS.indexOf(t) >= 0).slice(0, 4)
-      : [];
-  } catch (e) {
-    return [];
-  }
-}
 
 export function onRequestOptions() {
   return preflight();
@@ -87,14 +79,11 @@ export async function onRequestGet(context) {
     const reviews = ((rows && rows.results) || []).map((r) => ({
       id: r.id,
       product: r.product,
-      tags: parseTags(r.tags),
+      tags: parseProductTags(r.tags),
       body: r.body,
       author: r.author,
       created_at: r.created_at,
-      mine: !!(
-        (token && r.author_token && r.author_token === token) ||
-        (user && r.user_id && r.user_id === user.id)
-      )
+      mine: ownsRow(r, user, token)
     }));
 
     return json({ ok: true, mode: 'd1', product: product || null, reviews });
