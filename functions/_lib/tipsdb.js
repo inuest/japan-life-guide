@@ -28,6 +28,17 @@ const DDL = [
      created_at TEXT NOT NULL
    )`,
   `CREATE INDEX IF NOT EXISTS idx_tip_replies_tip ON tip_replies (tip_id, created_at)`,
+  /* 세제·제품별 사용 후기 (제품 키 = 세제 분류 key + '.' + 제품 id) */
+  `CREATE TABLE IF NOT EXISTS product_reviews (
+     id TEXT PRIMARY KEY,
+     product TEXT NOT NULL,
+     tags TEXT NOT NULL DEFAULT '[]',
+     body TEXT NOT NULL DEFAULT '',
+     author TEXT NOT NULL DEFAULT '익명',
+     author_token TEXT,
+     created_at TEXT NOT NULL
+   )`,
+  `CREATE INDEX IF NOT EXISTS idx_product_reviews_product ON product_reviews (product, created_at DESC)`,
   /* 스팸 방지용 기록: 어느 IP(해시)가 언제 몇 번 썼는지 */
   `CREATE TABLE IF NOT EXISTS post_events (
      id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -263,9 +274,20 @@ export async function isDuplicateReply(db, tipId, body, windowMs) {
   return !!row;
 }
 
+/* 같은 제품에 같은 내용·태그의 후기가 방금 올라갔는지 (5분) */
+export async function isDuplicateReview(db, product, body, tagsKey, windowMs) {
+  const since = new Date(Date.now() - windowMs).toISOString();
+  const row = await db
+    .prepare('SELECT id FROM product_reviews WHERE product = ? AND body = ? AND tags = ? AND created_at > ? LIMIT 1')
+    .bind(product, body, tagsKey, since)
+    .first();
+  return !!row;
+}
+
 export const LIMITS = {
   tip: { limit: 5, windowMs: 10 * 60 * 1000, cooldownMs: 10 * 1000 },
-  reply: { limit: 15, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 }
+  reply: { limit: 15, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 },
+  review: { limit: 10, windowMs: 10 * 60 * 1000, cooldownMs: 5 * 1000 }
 };
 
 export function tooFast(retryAfter) {

@@ -793,6 +793,9 @@
   @media (prefers-color-scheme: dark){.rev-chip[aria-pressed="true"]{color:var(--ink-text)}}
   .rev-chip:active{transform:scale(.97)}
   #revText{min-height:74px;font-size:13.5px}
+  #cRevText{min-height:74px;font-size:13.5px}
+  .rev-sub{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 11px;word-break:keep-all}
+  .rev-note{font-size:12px;line-height:1.5;color:var(--warn-text);margin:8px 0 0;word-break:keep-all}
   .rev-row{display:flex;gap:7px;margin-top:8px}
   .rev-row input{flex:1;min-width:0;font-family:inherit;font-size:13px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none}
   .rev-row input:focus{border-color:var(--accent);background:var(--surface)}
@@ -5707,6 +5710,24 @@
         '<div class="d-sec">'+
           '<h3>🔠 병에서 이 글자를 찾으세요</h3>'+ careChipsHTML(c) +
         '</div>'+
+        '<div class="d-sec d-reviews" id="careReviews">'+
+          '<h3>💬 사용 후기 <span class="rev-count" id="cRevCount">0</span></h3>'+
+          '<p class="rev-sub">써본 느낌을 남겨주세요. 방문자 모두에게 보여요.</p>'+
+          '<div class="rev-chips" id="cRevTags" role="group" aria-label="후기 태그 고르기">'+
+            CARE_REV_TAGS.map(function(t){
+              return '<button class="rev-chip" type="button" data-tag="'+esc(t)+'" aria-pressed="false">'+esc(t)+'</button>';
+            }).join('')+
+          '</div>'+
+          '<textarea id="cRevText" maxlength="200" placeholder="예) 땀 냄새가 확실히 덜 났어요. 향도 세지 않아요."></textarea>'+
+          '<div class="rev-row">'+
+            '<input type="text" id="cRevNick" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off" aria-label="닉네임 (비우면 익명)">'+
+            '<button class="submit-btn" type="button" id="cRevAdd">후기 남기기</button>'+
+          '</div>'+
+          '<input class="hp" type="text" id="cRevHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
+          '<p class="rev-status" id="cRevStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>'+
+          '<p class="rev-note" id="cRevNote" hidden></p>'+
+          '<ul class="rev-list" id="cRevList"><li class="rev-empty">후기를 불러오는 중…</li></ul>'+
+        '</div>'+
       '</div>'+
       '<button class="d-back-big" type="button" id="cBack2">← 세제 구별표로 돌아가기</button>';
   }
@@ -5730,6 +5751,7 @@
       var on = isCareStar(mk);
       paintCareMark(sb, on);
     }
+    bindCareReviews(it, mk);
   }
 
   function closeCareDetail(skipRestore){
@@ -5754,6 +5776,275 @@
       if(st){ toggleCareStar(st.getAttribute('data-mk')); return; }
       if(t.closest('#cBack2')){ closeCareDetail(); }
     });
+  }
+
+  /* ---------- 세제·제품별 사용 후기 (D1 공유 + 이 기기 폴백) ---------- */
+  var CARE_REV_TAGS = ['세정력 좋음','냄새 잡힘','순해요','가성비','재구매'];
+  var CARE_REV_PREFIX = 'care.review.v1.';
+  var MY_CARE_REVIEWS = 'nihonmate.myCareReviews.v1';
+  var CARE_REV_CACHE = 'nihonmate.careRevCache.v1.';
+  var careRev = { mk:'', state:'idle', list:[] };
+
+  function readCareLocal(mk){
+    var out = [];
+    var p = CARE_REV_PREFIX + mk + '.';
+    LS.keys().forEach(function(k){
+      if(!k || k.indexOf(p) !== 0) return;
+      var raw = LS.get(k);
+      if(!raw) return;
+      try {
+        var o = JSON.parse(raw);
+        if(!o) return;
+        var tags = Array.isArray(o.t) ? o.t.filter(function(t){ return CARE_REV_TAGS.indexOf(t) !== -1; }).slice(0, 4) : [];
+        var text = typeof o.b === 'string' ? o.b : '';
+        if(!tags.length && !text) return;
+        out.push({ id:k.slice(p.length), tags:tags, text:text, nick:(o.n || ''), at:(o.at || 0), mine:true, local:true });
+      } catch(e){}
+    });
+    out.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+
+  function readCareCache(mk){
+    var raw = LS.get(CARE_REV_CACHE + mk);
+    if(!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      return o && Array.isArray(o.reviews) ? o.reviews : null;
+    } catch(e){ return null; }
+  }
+
+  function mapCareReview(r){
+    var tags = Array.isArray(r.tags) ? r.tags.filter(function(t){ return CARE_REV_TAGS.indexOf(t) !== -1; }).slice(0, 4) : [];
+    return {
+      id: r.id,
+      tags: tags,
+      text: r.body || '',
+      nick: r.author || '익명',
+      at: Date.parse(r.created_at) || 0,
+      mine: !!r.mine || isMine(MY_CARE_REVIEWS, r.id)
+    };
+  }
+
+  function setCareRevNote(text){
+    var el = document.getElementById('cRevNote');
+    if(!el) return;
+    if(text){ el.textContent = text; el.removeAttribute('hidden'); }
+    else { el.textContent = ''; el.setAttribute('hidden', ''); }
+  }
+
+  function paintCareReviews(){
+    var listEl = document.getElementById('cRevList');
+    if(!listEl) return;
+    var cntEl = document.getElementById('cRevCount');
+    var list = careRev.list;
+    if(cntEl){ cntEl.textContent = String(list.length); }
+    if(!list.length){
+      listEl.innerHTML = '<li class="rev-empty">아직 후기가 없어요. 첫 번째 후기를 남겨보세요.</li>';
+      return;
+    }
+    listEl.innerHTML = list.map(function(r){
+      var top = '<div class="rev-item-top">'+
+        (r.local ? '<span class="rev-tag seed">이 기기에만</span>' : '')+
+        r.tags.map(function(t){ return '<span class="rev-tag">'+esc(t)+'</span>'; }).join('')+
+        '<span class="rev-date">'+esc(revTime(r.at))+'</span>'+
+      '</div>';
+      var body = r.text ? '<p class="rev-text">'+esc(r.text)+'</p>' : '';
+      var del = r.mine
+        ? '<button class="rev-del" type="button" data-crev-del="'+esc(r.id)+'">삭제</button>'
+        : '';
+      return '<li class="rev-item" data-crev="'+esc(r.id)+'">'+ top + body +
+        '<div class="rev-foot"><span class="rev-nick">'+esc(r.nick || '익명')+'</span>'+ del +'</div>'+
+      '</li>';
+    }).join('');
+  }
+
+  function loadCareReviews(mk){
+    careRev.mk = mk;
+    careRev.state = 'loading';
+    var local = readCareLocal(mk);
+    var cache = readCareCache(mk);
+    careRev.list = (cache ? cache.map(mapCareReview) : []).concat(local);
+    paintCareReviews();
+    setCareRevNote('');
+    if(API_BASE === null) return;
+
+    apiCall('api/reviews?product=' + encodeURIComponent(mk))
+      .then(function(res){
+        if(careRev.mk !== mk) return;
+        var j = res.body;
+        if(j && j.ok && Array.isArray(j.reviews)){
+          careRev.state = (j.mode === 'cache') ? 'cache' : 'd1';
+          var server = j.reviews.map(mapCareReview);
+          var localNow = readCareLocal(mk);
+          careRev.list = server.concat(localNow);
+          paintCareReviews();
+          if(j.mode !== 'cache'){
+            LS.set(CARE_REV_CACHE + mk, JSON.stringify({ at: Date.now(), reviews: j.reviews }));
+            setCareRevNote(localNow.length ? '이 기기에만 남은 후기는 다른 사람에게 보이지 않아요.' : '');
+          } else {
+            setCareRevNote('연결이 안 돼요 — 마지막으로 받은 후기를 보여줘요.');
+          }
+        } else if(j && j.error === 'db_not_bound'){
+          careRev.state = 'unbound';
+          setCareRevNote('공유 서버를 아직 연결하지 않았어요 — 지금 남긴 후기는 이 기기에만 저장돼요.');
+        } else {
+          careRev.state = 'error';
+          setCareRevNote(cache
+            ? '후기를 새로 고지 못했어요 — 마지막으로 받은 목록을 보여줘요.'
+            : '후기를 불러오지 못했어요 — 남긴 후기는 이 기기에만 저장돼요.');
+        }
+      })
+      .catch(function(){
+        if(careRev.mk !== mk) return;
+        careRev.state = 'error';
+        setCareRevNote(cache
+          ? '연결이 안 돼요 — 마지막으로 받은 후기를 보여줘요.'
+          : '오프라인이에요 — 남긴 후기는 이 기기에만 저장돼요.');
+      });
+  }
+
+  function bindCareReviews(it, mk){
+    var tagWrap = document.getElementById('cRevTags');
+    var ta = document.getElementById('cRevText');
+    var nick = document.getElementById('cRevNick');
+    var addBtn = document.getElementById('cRevAdd');
+    var st = document.getElementById('cRevStatus');
+    var listEl = document.getElementById('cRevList');
+    var hp = document.getElementById('cRevHp');
+    if(!tagWrap || !ta || !addBtn || !listEl) return;
+
+    var picked = [];
+    tagWrap.querySelectorAll('.rev-chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        var t = c.getAttribute('data-tag');
+        var i = picked.indexOf(t);
+        if(i === -1){ picked.push(t); } else { picked.splice(i, 1); }
+        c.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+      });
+    });
+
+    function resetForm(){
+      ta.value = '';
+      nick.value = '';
+      if(hp) hp.value = '';
+      picked = [];
+      tagWrap.querySelectorAll('.rev-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+    }
+
+    function saveLocalReview(author, tags, text){
+      var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var rec = { n:author, t:tags, b:text, at:Date.now() };
+      if(!LS.set(CARE_REV_PREFIX + mk + '.' + id, JSON.stringify(rec))){
+        st.textContent = '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.';
+        st.classList.add('on');
+        return false;
+      }
+      var servers = careRev.list.filter(function(x){ return !x.local; });
+      careRev.list = servers.concat(readCareLocal(mk));
+      resetForm();
+      paintCareReviews();
+      return true;
+    }
+
+    addBtn.addEventListener('click', function(){
+      var text = ta.value.trim().slice(0, 200);
+      var author = (nick.value.trim() || '익명').slice(0, 20);
+      if(!picked.length && !text){
+        st.textContent = '한 줄 후기나 태그를 하나 골라 주세요.';
+        st.classList.add('on');
+        ta.focus();
+        return;
+      }
+      st.classList.remove('on');
+      var tags = picked.slice(0, 4);
+
+      if(API_BASE !== null){
+        addBtn.disabled = true;
+        addBtn.textContent = '남기는 중…';
+        apiCall('api/reviews', {
+          method:'POST',
+          body:JSON.stringify({
+            product:mk, body:text, author:author, tags:tags,
+            token:authorToken(), website:(hp && hp.value) || ''
+          })
+        }).then(function(res){
+          addBtn.disabled = false;
+          addBtn.textContent = '후기 남기기';
+          var j = res.body;
+          if(j && j.ok && j.review){
+            var mine = mapCareReview(j.review);
+            mine.mine = true;
+            addMine(MY_CARE_REVIEWS, j.review.id);
+            careRev.list = [mine].concat(careRev.list);
+            resetForm();
+            paintCareReviews();
+            showToast('후기 남겼어요. 고마워요 🙌');
+          } else if(j && (j.error === 'offline' || j.error === 'db_not_bound')){
+            if(saveLocalReview(author, tags, text)){
+              showToast(j.error === 'db_not_bound' ? '이 기기에만 저장했어요' : '연결이 안 돼서 이 기기에만 저장했어요');
+            }
+          } else {
+            showToast(apiMessage(j, '후기를 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'));
+          }
+        }).catch(function(){
+          addBtn.disabled = false;
+          addBtn.textContent = '후기 남기기';
+          if(saveLocalReview(author, tags, text)){
+            showToast('연결이 안 돼서 이 기기에만 저장했어요');
+          }
+        });
+        return;
+      }
+
+      if(saveLocalReview(author, tags, text)) showToast('이 기기에만 저장했어요');
+    });
+
+    listEl.addEventListener('click', function(e){
+      var btn = (e.target && e.target.closest) ? e.target.closest('[data-crev-del]') : null;
+      if(!btn) return;
+      var id = btn.getAttribute('data-crev-del');
+      if(!id) return;
+      var item = null;
+      for(var i = 0; i < careRev.list.length; i++){
+        if(careRev.list[i].id === id){ item = careRev.list[i]; break; }
+      }
+      if(!item) return;
+
+      if(item.local){
+        openDeleteModal('삭제한 후기는 되돌릴 수 없어요.', function(done){
+          LS.remove(CARE_REV_PREFIX + mk + '.' + id);
+          careRev.list = careRev.list.filter(function(x){ return !(x.id === id && x.local); });
+          paintCareReviews();
+          done();
+          showToast('후기를 지웠어요.');
+        });
+        return;
+      }
+
+      openDeleteModal('삭제한 후기는 되돌릴 수 없어요.', function(done){
+        apiCall('api/reviews/' + encodeURIComponent(id), {
+          method:'DELETE',
+          body:JSON.stringify({ token:authorToken() })
+        }).then(function(res){
+          done();
+          var j = res.body;
+          if(j && j.ok){
+            careRev.list = careRev.list.filter(function(x){ return x.id !== id; });
+            dropMine(MY_CARE_REVIEWS, id);
+            paintCareReviews();
+            showToast('후기를 지웠어요.');
+          } else {
+            showToast(apiMessage(j, '후기를 지우지 못했어요.'));
+          }
+        }).catch(function(){
+          done();
+          showToast('연결이 안 돼요. 잠시 뒤 다시 시도해 주세요.');
+        });
+      });
+    });
+
+    loadCareReviews(mk);
   }
 
   /* ---------- 입국 → 첫 주 정착 흐름 (단계 완료 표시) ---------- */
