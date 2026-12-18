@@ -8547,6 +8547,8 @@
     state_mismatch: '로그인이 만료됐어요. 다시 시도해 주세요.',
     google_cancelled: '로그인을 취소했어요.',
     kakao_cancelled: '로그인을 취소했어요.',
+    access_denied: '로그인을 취소했어요.',
+    cancelled: '로그인을 취소했어요.',
     google_failed: '로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요.',
     kakao_failed: '로그인에 실패했어요. 잠시 뒤 다시 시도해 주세요.',
     server_error: '서버에 잠깐 문제가 있어요. 잠시 뒤 다시 시도해 주세요.',
@@ -8580,7 +8582,7 @@
     var h = '<div class="acc-card" id="accCard">';
     h += '<div class="acc-head"><span class="em" aria-hidden="true">👤</span><h2>계정 · 간편 로그인</h2></div>';
     if(IS_MINIAPP){
-      h += '<p class="acc-desc" style="margin-top:0">간편 로그인은 공개 웹사이트에서 할 수 있어요. 로그인하면 찜 목록과 내 글이 다른 기기에서도 이어져요.</p>';
+      h += '<p class="acc-desc" style="margin-top:0">간편 로그인은 공개 웹사이트에서 할 수 있어요. 글·답글·후기 쓰기도 공개 웹에서 로그인 후 가능해요.</p>';
       h += '<a class="acc-mini-link" href="https://nihonmate.pages.dev/#my" target="_blank" rel="noopener">공개 웹에서 로그인하기 · nihonmate.pages.dev ›</a>';
       h += '</div>';
       return h;
@@ -8602,13 +8604,10 @@
              '<a class="acc-btn google" href="' + esc(authHref('/api/auth/google')) + '">' + GOOGLE_SVG + 'Google로 로그인</a>' +
              '<a class="acc-btn kakao" href="' + esc(authHref('/api/auth/kakao')) + '">' + KAKAO_SVG + '카카오로 로그인</a>' +
            '</div>';
-      h += '<p class="acc-desc">로그인 없이도 모든 정보·글쓰기가 가능해요. 로그인하면 찜 목록과 내 글이 다른 기기에서도 이어집니다.</p>';
+      h += '<p class="acc-desc">정보 구경·도움돼요는 로그인 없이도 할 수 있어요. 글·답글·후기 쓰기는 로그인 후 가능해요.</p>';
       if(auth.loaded && !g && !k){
         h += '<p class="acc-note guide">아직 로그인 키 설정 중이에요. 준비되는 대로 바로 쓸 수 있어요.</p>';
       }
-    }
-    if(auth.notice){
-      h += '<p class="acc-note err" role="status">' + esc(auth.notice) + '</p>';
     }
     h += '</div>';
     return h;
@@ -9624,15 +9623,13 @@
   (function(){
     var info = readAuthHash();
     if(info.error){
-      auth.notice = authErrorText(info.error);
-      setTimeout(function(){ showToast(auth.notice); }, 300);
+      /* 로그인 취소·실패는 카드 밑 인라인 대신 화면 하단 가운데 토스트로 잠깐 보여줘요 */
+      var errMsg = authErrorText(info.error);
+      setTimeout(function(){ showToast(errMsg); }, 300);
       try { history.replaceState(null, '', location.pathname + (info.openMy ? '#my' : '')); } catch(e){}
     }
     loadAuth();
-    if(info.openMy){
-      openMyPage();
-      if(auth.notice) renderMyPage();
-    }
+    if(info.openMy){ openMyPage(); }
   })();
 
 })();
