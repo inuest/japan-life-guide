@@ -572,12 +572,12 @@
   .reply-at{margin-left:auto;flex:none;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .reply-body{margin:3px 0 0;font-size:12.5px;line-height:1.58;color:var(--text);white-space:pre-wrap;word-break:break-word}
   .reply-empty{font-size:12px;color:var(--muted);margin:0 0 9px}
-  .reply-form{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px}
-  .reply-nick,.reply-input{
+  .reply-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .reply-input{
     width:100%;min-width:0;font-family:inherit;font-size:12.5px;color:var(--text);
     background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 9px;outline:none;
   }
-  .reply-nick:focus,.reply-input:focus{border-color:var(--accent);background:var(--surface)}
+  .reply-input:focus{border-color:var(--accent);background:var(--surface)}
   .reply-send{
     font-family:inherit;font-size:12px;font-weight:800;color:#fff;background:var(--accent);
     border:0;border-radius:9px;padding:0 11px;cursor:pointer;white-space:nowrap;
@@ -650,8 +650,6 @@
   /* 스팸 방지용 빈 칸(허니팟) — 사람에게는 보이지 않아요 */
   .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
   @media (max-width:359px){
-    .reply-form{grid-template-columns:minmax(0,1fr) auto}
-    .reply-nick{grid-column:1 / -1}
     .like,.rp-toggle,.edit,.del{padding:5px 8px;font-size:11px}
   }
 
@@ -854,9 +852,8 @@
   .rev-sub{font-size:12.5px;line-height:1.55;color:var(--muted);margin:0 0 11px;word-break:keep-all}
   .rev-note{font-size:12px;line-height:1.5;color:var(--warn-text);margin:8px 0 0;word-break:keep-all}
   .rev-row{display:flex;gap:7px;margin-top:8px}
-  .rev-row input{flex:1;min-width:0;font-family:inherit;font-size:13px;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none}
-  .rev-row input:focus{border-color:var(--accent);background:var(--surface)}
   .rev-row .submit-btn{flex:none;padding:9px 15px;font-size:13px;border-radius:10px}
+  .rev-row.solo .submit-btn{flex:1}
   .rev-status{font-size:11.5px;color:var(--danger-text);font-weight:700;margin:7px 0 0;opacity:0;transition:opacity .2s}
   .rev-status.on{opacity:1}
   .rev-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
@@ -877,14 +874,14 @@
 
   /* ===== 가게·포인트 (생활 3번째 하위탭) ===== */
   #onlineShop{scroll-margin-top:72px}
-  .shop-group{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-  .shop-group:first-child{border-top:0;padding-top:0;margin-top:0}
-  .shop-head{display:flex;align-items:baseline;gap:7px;margin:0 0 7px}
-  .shop-head .em{font-size:16px;line-height:1}
-  .shop-head b{font-size:13.5px;font-weight:800;letter-spacing:-0.01em}
-  .shop-head small{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
-  .shop-row{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line)}
-  .shop-row:last-child{border-bottom:0;padding-bottom:0}
+  .shop-list{display:grid;gap:12px}
+  .shop-group{background:var(--surface);border:1.5px solid #C7E3D5;border-radius:16px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+  .shop-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:9px;row-gap:4px;margin:0;padding:11px 12px;background:linear-gradient(135deg,#111827 0%,#163029 100%);border-bottom:2px solid var(--accent)}
+  .shop-head .em{grid-row:1 / span 2;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--accent);font-size:16px;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+  .shop-head b{grid-column:2;font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;color:#FFFFFF;word-break:keep-all}
+  .shop-head small{grid-column:2;justify-self:start;font-size:11px;font-weight:800;line-height:1.35;color:#8FE9C6;background:rgba(79,209,160,.14);border:1px solid rgba(79,209,160,.36);border-radius:999px;padding:2px 8px;white-space:normal;word-break:keep-all}
+  .shop-group .shop-row{display:flex;gap:9px;padding:9px 12px;border-bottom:1px dashed var(--line)}
+  .shop-group .shop-row:last-child{border-bottom:0;padding-bottom:10px}
   .shop-row .nm{flex:none;width:124px;display:flex;gap:6px;align-items:flex-start;font-size:13.5px;font-weight:750;line-height:1.4;word-break:keep-all}
   .shop-row .nm .nm-tx{min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-word}
   .st-mark{flex:none;width:20px;height:20px;border-radius:6px;display:block;margin-top:1px;box-shadow:0 1px 2px rgba(15,23,42,.14);overflow:hidden}
@@ -904,9 +901,20 @@
   .pt-item p b{color:var(--text);font-weight:700}
   .pt-item .wline{margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--warn-text)}
   .pt-item .wline.bad{color:var(--danger-text)}
+  @media (prefers-color-scheme: dark){
+    .shop-group{border-color:#2C483E;box-shadow:none}
+    .shop-head{background:linear-gradient(135deg,#0A1512 0%,#10251F 100%)}
+    .shop-head b{color:#E7F0EC}
+    .shop-head small{color:#8FE9C6;background:rgba(79,209,160,.12);border-color:rgba(79,209,160,.34)}
+  }
+  @media (max-width:359px){
+    .shop-group .shop-row{padding:9px 10px;gap:8px}
+    .shop-row .nm{width:108px}
+    .shop-head{padding:10px}
+    .shop-head b{font-size:14px}
+  }
   @media (min-width:720px){
-    .shop-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
-    .shop-group:nth-child(-n+2){border-top:0;padding-top:0;margin-top:0}
+    .shop-list{grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
     .pt-list{grid-template-columns:1fr 1fr;align-items:start}
   }
 
@@ -1794,7 +1802,6 @@
     #p3fix .lsearch{margin-bottom:12px}
     #p2 .split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
     #p4 .post-list{grid-template-columns:1fr 1fr;align-items:start}
-    #p4 .composer .frow.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .hero h2{font-size:22px}
     .lede{font-size:14.5px}
     .panel{max-width:100%}
@@ -2265,7 +2272,6 @@
   .nick-change-btn:disabled{opacity:.55;cursor:default;color:var(--muted)}
   .nick-change-btn:active:not(:disabled){transform:scale(.97)}
   .nick-change-hint{font-size:11px;line-height:1.45;color:var(--p-sub);font-weight:650;word-break:keep-all}
-  .reply-nick[readonly],#cNick[readonly],#cRevNick[readonly]{color:var(--muted);background:var(--surface);cursor:default}
   @media (prefers-color-scheme: dark){.nick-save{color:#0b1220}}
 
   /* 섹션 카드 */
@@ -3522,20 +3528,14 @@
     <form class="composer" id="composer" hidden>
       <h3>✍️ 새 글</h3>
 
-      <div class="frow two">
-        <div class="field fgrow">
-          <label for="cNick">닉네임 (선택)</label>
-          <input type="text" id="cNick" maxlength="20" placeholder="익명 유학생" autocomplete="off">
-        </div>
-        <div class="field fgrow">
-          <label for="cCat">분류</label>
-          <select id="cCat">
-            <option value="airport">✈️ 입국·알바</option>
-            <option value="med">💊 약·병원</option>
-            <option value="care">🧴 마트·세제</option>
-            <option value="life">🍙 생활꿀팁</option>
-          </select>
-        </div>
+      <div class="field" style="margin-bottom:9px">
+        <label for="cCat">분류</label>
+        <select id="cCat">
+          <option value="airport">✈️ 입국·알바</option>
+          <option value="med">💊 약·병원</option>
+          <option value="care">🧴 마트·세제</option>
+          <option value="life">🍙 생활꿀팁</option>
+        </select>
       </div>
 
       <div class="field" style="margin-bottom:9px">
@@ -5838,8 +5838,7 @@
             }).join('')+
           '</div>'+
           '<textarea id="revText" maxlength="200" placeholder="예) 두통엔 30분 만에 들었어요. 다음에도 이걸 살 듯."></textarea>'+
-          '<div class="rev-row">'+
-            '<input type="text" id="revNick" maxlength="20" placeholder="익명 유학생" autocomplete="off" aria-label="닉네임 (비우면 익명 유학생)">'+
+          '<div class="rev-row solo">'+
             '<button class="submit-btn" type="button" id="revAdd">후기 남기기</button>'+
           '</div>'+
           '<p class="rev-status" id="revStatus">한 줄 후기나 태그를 하나 골라 주세요.</p>'+
@@ -5918,7 +5917,6 @@
   function bindReviews(m){
     var tagWrap = document.getElementById('revTags');
     var ta = document.getElementById('revText');
-    var nick = document.getElementById('revNick');
     var addBtn = document.getElementById('revAdd');
     var st = document.getElementById('revStatus');
     var listEl = document.getElementById('revList');
@@ -5950,7 +5948,7 @@
       st.classList.remove('on');
       var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       var rec = {
-        n:(nick.value.trim() || '익명 유학생').slice(0, 20),
+        n:((auth.user && auth.user.nickname) || '익명 유학생').slice(0, 20),
         t:picked.slice(0, 4),
         b:text.slice(0, 200),
         at:Date.now()
@@ -5961,7 +5959,6 @@
         return;
       }
       ta.value = '';
-      nick.value = '';
       picked = [];
       tagWrap.querySelectorAll('.rev-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
       paintReviews(m);
@@ -6083,8 +6080,7 @@
         }).join('')+
       '</div>'+
       '<textarea id="cRevText" maxlength="200" placeholder="예) 땀 냄새가 확실히 덜 났어요. 향도 세지 않아요."></textarea>'+
-      '<div class="rev-row">'+
-        '<input type="text" id="cRevNick" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off" aria-label="닉네임 (비우면 익명)">'+
+      '<div class="rev-row solo">'+
         '<button class="submit-btn" type="button" id="cRevAdd">후기 남기기</button>'+
       '</div>'+
       '<input class="hp" type="text" id="cRevHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
@@ -6335,12 +6331,10 @@
   function bindCareReviewWrite(mk){
     var tagWrap = document.getElementById('cRevTags');
     var ta = document.getElementById('cRevText');
-    var nick = document.getElementById('cRevNick');
     var addBtn = document.getElementById('cRevAdd');
     var st = document.getElementById('cRevStatus');
     var hp = document.getElementById('cRevHp');
     if(!tagWrap || !ta || !addBtn || !st) return;
-    if(nick && auth.user && auth.user.nickname){ nick.value = auth.user.nickname; nick.readOnly = true; }
 
     var picked = [];
     tagWrap.querySelectorAll('.rev-chip').forEach(function(c){
@@ -6354,7 +6348,6 @@
 
     function resetForm(){
       ta.value = '';
-      nick.value = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
       if(hp) hp.value = '';
       picked = [];
       tagWrap.querySelectorAll('.rev-chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
@@ -6377,7 +6370,7 @@
 
     addBtn.addEventListener('click', function(){
       var text = ta.value.trim().slice(0, 200);
-      var author = (nick.value.trim() || '익명').slice(0, 20);
+      var author = ((auth.user && auth.user.nickname) || '익명').slice(0, 20);
       if(!picked.length && !text){
         st.textContent = '한 줄 후기나 태그를 하나 골라 주세요.';
         st.classList.add('on');
@@ -7902,7 +7895,6 @@
         replyListHTML(rp, p.id)+
         (canWritePost()
           ? '<form class="reply-form" data-tip="'+id+'">'+
-              '<input class="reply-nick" type="text" maxlength="24" placeholder="닉네임(선택)" autocomplete="off" aria-label="답글 닉네임 (선택)" value="'+esc((auth.user && auth.user.nickname) || '')+'"'+(auth.user ? ' readonly' : '')+'>'+ 
               '<input class="reply-input" type="text" maxlength="300" placeholder="짧게 남겨주세요" autocomplete="off" aria-label="답글 내용">'+
               '<button class="reply-send" type="submit">등록</button>'+
               '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="website">'+
@@ -8420,12 +8412,11 @@
 
   function sendReply(form){
     var id = form.getAttribute('data-tip');
-    var nickEl = form.querySelector('.reply-nick');
     var bodyEl = form.querySelector('.reply-input');
     var hpEl = form.querySelector('.hp');
     var btn = form.querySelector('.reply-send');
     var body = ((bodyEl && bodyEl.value) || '').trim();
-    var author = ((nickEl && nickEl.value) || '').trim().slice(0,24);
+    var author = ((auth.user && auth.user.nickname) || '').trim().slice(0,24);
     if(!body){
       showToast('답글 내용을 적어주세요.');
       if(bodyEl) bodyEl.focus();
@@ -8483,7 +8474,6 @@
   var composeToggle = document.getElementById('composeToggle');
   var composeCancel = document.getElementById('composeCancel');
   var composeGate = document.getElementById('composeGate');
-  var cNick = document.getElementById('cNick');
   var cCat = document.getElementById('cCat');
   var cTitle = document.getElementById('cTitle');
   var cBody = document.getElementById('cBody');
@@ -8556,7 +8546,6 @@
   function afterPost(rec){
     cTitle.value = '';
     cBody.value = '';
-    cNick.value = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
     var hp = document.getElementById('cWebsite');
     if(hp) hp.value = '';
     cTag = 'good';
@@ -8593,7 +8582,7 @@
     }
     cStatus.classList.remove('on');
 
-    var author = cNick.value.trim().slice(0,24);
+    var author = ((auth.user && auth.user.nickname) || '익명 유학생').trim().slice(0,24);
     var rec = {
       n:author || '익명 유학생',
       c:cCat.value,
@@ -9594,19 +9583,8 @@
     });
   }
 
-  function fillAuthNicks(){
-    var nick = (auth.user && auth.user.nickname) ? auth.user.nickname : '';
-    var c = document.getElementById('cNick');
-    if(c){
-      if(auth.user){ c.value = nick; c.readOnly = true; }
-      else { c.readOnly = false; }
-    }
-    var r = document.getElementById('cRevNick');
-    if(r){
-      if(auth.user){ r.value = nick; r.readOnly = true; }
-      else { r.readOnly = false; }
-    }
-  }
+  /* 작성 폼에 닉네임 입력칸이 없어져 채울 칸이 없어요 — 작성자는 로그인 세션 닉네임을 씁니다. */
+  function fillAuthNicks(){}
 
   var AUTH_ERRORS = {
     google_not_configured: '아직 로그인 키 설정 중이에요',
@@ -9756,7 +9734,24 @@
     return out;
   }
 
+  /* 공개 웹에서 비로그인이면 찜(별)을 저장하지 않고 로그인 안내 팝업을 띄워요. 미니앱은 기존처럼 기기에 저장. */
+  function starLoginBlocked(){
+    return !IS_MINIAPP && !(auth && auth.user);
+  }
+  function openStarLoginModal(){
+    openConfirmModal({
+      title:'로그인이 필요해요',
+      sub:'찜 목록은 로그인 후 저장할 수 있어요. 로그인 화면으로 이동할까요?',
+      ok:'로그인하러 가기',
+      danger:false
+    }, function(done){
+      done();
+      openMyPage();
+    });
+  }
+
   function toggleMedStar(id){
+    if(starLoginBlocked()){ openStarLoginModal(); return; }
     var m = findMed(id);
     if(!m) return;
     var on = !isMedStar(id);
@@ -9767,6 +9762,7 @@
   }
 
   function toggleCareStar(mk){
+    if(starLoginBlocked()){ openStarLoginModal(); return; }
     var item = findCareProd(mk);
     if(!item) return;
     var on = !isCareStar(mk);
