@@ -879,6 +879,7 @@
 
   /* ===== 가게·포인트 (생활 3번째 하위탭) ===== */
   #onlineShop{scroll-margin-top:72px}
+  #mercariItem{scroll-margin-top:72px}
   .shop-list{display:grid;gap:12px}
   .shop-group{background:var(--surface);border:1.5px solid #C7E3D5;border-radius:16px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.05)}
   .shop-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:9px;row-gap:4px;margin:0;padding:11px 12px;background:linear-gradient(135deg,#111827 0%,#163029 100%);border-bottom:2px solid var(--accent)}
@@ -3492,7 +3493,7 @@
 
       <div class="card" id="onlineShop">
         <h2><span class="em">🌐</span>인터넷 쇼핑</h2>
-        <p class="sub">일본 와서 <b>초반에 살 게 많을 때</b> — 집에서 받는 온라인 쇼핑 2곳. 2026-12 확인.</p>
+        <p class="sub">일본 와서 <b>초반에 살 게 많을 때</b> — 집에서 받는 온라인 쇼핑·중고거래 3곳. 2026-12 확인.</p>
         <ul class="pt-list">
           <li class="pt-item">
             <h4>Amazon.co.jp <span class="pg">Prime Student 6개월 무료</span></h4>
@@ -3502,8 +3503,13 @@
             <h4>楽天市場 <span class="pg">포인트 1%</span></h4>
             <p><b>라쿠텐이치바</b>는 살 때마다 <b>楽天포인트가 1% 기본</b>으로 쌓여요. <b>楽天카드 등 SPU</b>를 쓰면 최대 18.5배, <b>スーパーDEAL</b>은 최대 50% 포인트백.<br>쌓은 포인트는 <b>楽天ペイ</b>로 편의점·드럭스토어에서도 쓰고, 유효기간은 마지막 적립 달 포함 1년이에요.</p>
           </li>
+          <li class="pt-item" id="mercariItem">
+            <h4>メルカリ <span class="pg">판매 수수료 10%</span></h4>
+            <p><b>일본 최대 중고거래(플리마켓) 앱.</b> 유학 초반 <b>가전·가구·교재·생활용품</b>을 싸게 사고, 귀국·이사 때 안 쓰는 물건을 정리할 때 좋아요. 가입은 무료지만 <b>일본 휴대폰 번호 SMS 인증</b>이 필수예요(050·고정전화 불가).<br><b>살 때</b> — 해외에서 발급한 카드는 못 써서 일본 카드가 없으면 <b>편의점 현금 결제</b>(금액대별 수수료 100~880엔). <b>らくらくメルカリ便</b>은 주소·이름을 숨기는 <b>익명배송</b>이에요(ネコポス 전국 210엔~, 送料는 판매자 부담).<br><b>팔 때</b> — 구매자 <b>受取評価</b> → 판매자 <b>評価</b> → <b>取引完了</b> 뒤에 대금이 들어오고, <b>판매 수수료 10%</b>가 빠져요.</p>
+            <p class="wline">⚡ 출금(<b>振込申請</b>)은 <b>본인 명의 일본 은행 계좌</b>로만 되고(영문 이름 계좌 불가), 회차마다 <b>振込手数料 200엔</b>. 외국인 <b>本人確認</b>은 <b>在留カード</b>(남은 유효기간 60일 이상)로 앱에서 하고, 하기 전에는 <b>売上金 유효기간 180일</b>·하루 출금 한도 <b>5만엔</b>이에요(本人確認 후 기한 없음·<b>100만엔</b>).</p>
+          </li>
         </ul>
-        <p class="fine">무료 체험은 끝나면 자동으로 유료 전환돼요. 필요 없으면 가입 후 자동 갱신을 꺼 두세요.</p>
+        <p class="fine">Amazon Prime 무료 체험은 끝나면 자동으로 유료 전환돼요 — 필요 없으면 가입 후 자동 갱신을 꺼 두세요. メルカリ 수수료·조건은 2026-12 공식 도움말 기준이에요.</p>
       </div>
 
       <div class="card">
@@ -7557,6 +7563,7 @@
     [/Amazon|アマゾン/, {bg:'#FF9900', ch:'a', fg:'#111111'}],
     [/楽天市場/, {bg:'#BF0000', ch:'R'}],
     [/楽天/, {bg:'#BF0000', ch:'R'}],
+    [/メルカリ/, {bg:'#FF0211', ch:'m'}],
     [/dポ|d포인트|dポイント/, {bg:'#E60012', ch:'d'}],
     [/Ponta|ポンタ/, {bg:'#F08300', ch:'P'}],
     [/V포인트|Vポイント/, {bg:'#0057A8', ch:'V', fg:'#FFD400'}],
@@ -11588,6 +11595,12 @@
     var el = document.getElementById('onlineShop');
     if(el && el.scrollIntoView){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
+  function goMercari(){
+    showTab('p3');
+    showSub('shop');
+    var el = document.getElementById('mercariItem') || document.getElementById('onlineShop');
+    if(el && el.scrollIntoView){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
 
   (function buildSearchIndex(){
     function qCat(ico, name, sub, keys, f){
@@ -11715,6 +11728,8 @@
       '드럭스토어 마츠모토키요시 マツモトキヨシ 웰시아 ウエルシア 스기약국 スギ薬局 선드럭', goShopTop);
     qAdd('🌐', '가게', '아마존 · 라쿠텐이치바 (인터넷 쇼핑)', 'Prime Student 6개월 무료 · 라쿠텐포인트 1%',
       '아마존 Amazon アマゾン Amazon.co.jp 아마존재팬 인터넷쇼핑 인터넷 쇼핑 온라인쇼핑 쇼핑 프라임 아마존프라임 아마존 프라임 아마존프리미엄 Amazon Prime 프라임스튜던트 Prime Student 라쿠텐이치바 楽天市場 라쿠텐시장 라쿠텐 라쿠텐포인트 楽天포인트 SPU スーパーDEAL 슈퍼딜 포인트백', goOnlineShop);
+    qAdd('🛍️', '가게', '메루카리 (メルカリ · 중고거래)', '일본 최대 중고·플리마켓 앱 · 판매 수수료 10%',
+      '메루카리 메르카리 メルカリ Mercari mercari 중고 중고거래 중고시장 플리마켓 프리마켓 벼룩시장 フリマ フリマアプリ 당근마켓 팔기 판매 구매 익명배송 らくらくメルカリ便 ゆうゆうメルカリ便 라쿠라쿠메루카리빈 手数料 수수료 판매수수료 10% 振込 출금 송금 정산 売上金 本人確認 본인확인 在留カード 재류카드 銀行 계좌 은행 SMS 휴대폰인증', goMercari);
 
     /* 생활비 · 꿀팁 */
     qAdd('💴', '생활비', '한 달 생활비 계산기', '도쿄 · 오사카 · 후쿠오카 비교',
