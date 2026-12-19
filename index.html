@@ -907,6 +907,28 @@
   .pt-item p b{color:var(--text);font-weight:700}
   .pt-item .wline{margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--warn-text)}
   .pt-item .wline.bad{color:var(--danger-text)}
+  /* 인터넷 쇼핑 카드 — 한 줄 요약 + 라벨별 소블록 */
+  #onlineShop .pt-item{padding:11px 12px 12px}
+  .pt-item p.os-lead{margin:2px 0 9px;font-size:13.5px;font-weight:750;line-height:1.55;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+  .pt-item p.os-lead b{color:var(--accent-2);font-weight:800}
+  .os-rows{display:grid;gap:9px}
+  .os-block{border-top:1px dashed var(--line);padding-top:8px}
+  .os-block:first-child{border-top:0;padding-top:0}
+  .os-k{display:inline-block;margin:0 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.3;color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line);border-radius:6px;padding:2px 6px}
+  .os-list{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+  .os-list li{position:relative;padding-left:11px;font-size:13.5px;line-height:1.55;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+  .os-list li::before{content:"";position:absolute;left:1px;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .os-list li b{color:var(--text);font-weight:750}
+  .os-list li .os-nw{white-space:nowrap}
+  .os-block.warn{padding:8px 9px 9px;border:1px solid var(--warn-line);border-radius:10px;background:var(--warn-bg)}
+  .os-block.warn .os-k{color:var(--warn-text);background:var(--warn-bg);border-color:var(--warn-line)}
+  .os-block.warn .os-list li{color:var(--warn-text)}
+  .os-block.warn .os-list li b{color:var(--warn-text);font-weight:800}
+  .os-block.warn .os-list li::before{background:var(--warn-text)}
+  @media (max-width:359px){
+    #onlineShop .pt-item{padding:10px 10px 11px}
+    .os-list li{font-size:13px}
+  }
   @media (prefers-color-scheme: dark){
     .shop-group{border-color:#2C483E;box-shadow:none}
     .shop-head{background:linear-gradient(135deg,#0A1512 0%,#10251F 100%)}
@@ -3497,19 +3519,89 @@
         <ul class="pt-list">
           <li class="pt-item">
             <h4>Amazon.co.jp <span class="pg">Prime Student 6개월 무료</span></h4>
-            <p>일본 와서 <b>초반에는 살 게 많으니 Amazon Prime(학생은 Prime Student)을 써도 좋아요.</b> 일본 대학·대학원·전문학교 학생이면 <b>6개월 무료</b> → 월 300엔·연 2,950엔. 일반 Prime은 30일 무료 → 월 600엔·연 5,900엔(세금 포함).<br><b>ローソン·ファミマ</b> 편의점·<b>로커</b>로 받을 수 있고, <b>置き配</b>(문 앞 배치)가 기본이에요.</p>
+            <p class="os-lead">유학 초반 <b>살 게 많을 때</b> — 집에서 받는 일본 대표 온라인 쇼핑몰.</p>
+            <div class="os-rows">
+              <div class="os-block">
+                <span class="os-k">핵심 혜택</span>
+                <ul class="os-list">
+                  <li>초반에는 살 게 많으니 <b>Amazon Prime</b>(학생은 <b>Prime Student</b>)을 써도 좋아요.</li>
+                  <li><b>Prime Student</b> — 일본 대학·대학원·전문학교 학생이면 <b>6개월 무료</b> → 월 300엔·연 2,950엔</li>
+                  <li><b>일반 Prime</b> — 30일 무료 → 월 600엔·연 5,900엔(세금 포함)</li>
+                </ul>
+              </div>
+              <div class="os-block">
+                <span class="os-k">받는 방법</span>
+                <ul class="os-list">
+                  <li><b>ローソン·ファミマ</b> 편의점·<b>로커</b>로 받을 수 있어요.</li>
+                  <li><b>置き配</b>(문 앞 배치)가 기본이에요.</li>
+                </ul>
+              </div>
+              <div class="os-block">
+                <span class="os-k">주의할 점</span>
+                <ul class="os-list">
+                  <li>무료 체험은 끝나면 <b>자동으로 유료 전환</b>돼요 — 필요 없으면 가입 후 자동 갱신을 꺼 두세요.</li>
+                </ul>
+              </div>
+            </div>
           </li>
           <li class="pt-item">
             <h4>楽天市場 <span class="pg">포인트 1%</span></h4>
-            <p><b>라쿠텐이치바</b>는 살 때마다 <b>楽天포인트가 1% 기본</b>으로 쌓여요. <b>楽天카드 등 SPU</b>를 쓰면 최대 18.5배, <b>スーパーDEAL</b>은 최대 50% 포인트백.<br>쌓은 포인트는 <b>楽天ペイ</b>로 편의점·드럭스토어에서도 쓰고, 유효기간은 마지막 적립 달 포함 1년이에요.</p>
+            <p class="os-lead"><b>라쿠텐이치바</b> — 살 때마다 포인트가 쌓이는 종합 쇼핑몰.</p>
+            <div class="os-rows">
+              <div class="os-block">
+                <span class="os-k">핵심 혜택</span>
+                <ul class="os-list">
+                  <li>살 때마다 <b>楽天포인트</b>가 <b>1% 기본</b>으로 쌓여요.</li>
+                  <li><b>楽天카드 등 SPU</b>를 쓰면 최대 <b>18.5배</b></li>
+                  <li><b>スーパーDEAL</b>은 최대 <b>50% 포인트백</b></li>
+                </ul>
+              </div>
+              <div class="os-block">
+                <span class="os-k">포인트 사용</span>
+                <ul class="os-list">
+                  <li>쌓은 포인트는 <b>楽天ペイ</b>로 편의점·드럭스토어에서도 쓸 수 있어요.</li>
+                  <li>유효기간은 마지막 적립 달 포함 <b>1년</b>이에요.</li>
+                </ul>
+              </div>
+            </div>
           </li>
           <li class="pt-item" id="mercariItem">
             <h4>メルカリ <span class="pg">판매 수수료 10%</span></h4>
-            <p><b>일본 최대 중고거래(플리마켓) 앱.</b> 유학 초반 <b>가전·가구·교재·생활용품</b>을 싸게 사고, 귀국·이사 때 안 쓰는 물건을 정리할 때 좋아요. 가입은 무료지만 <b>일본 휴대폰 번호 SMS 인증</b>이 필수예요(050·고정전화 불가).<br><b>살 때</b> — 해외에서 발급한 카드는 못 써서 일본 카드가 없으면 <b>편의점 현금 결제</b>(금액대별 수수료 100~880엔). <b>らくらくメルカリ便</b>은 주소·이름을 숨기는 <b>익명배송</b>이에요(ネコポス 전국 210엔~, 送料는 판매자 부담).<br><b>팔 때</b> — 구매자 <b>受取評価</b> → 판매자 <b>評価</b> → <b>取引完了</b> 뒤에 대금이 들어오고, <b>판매 수수료 10%</b>가 빠져요.</p>
-            <p class="wline">⚡ 출금(<b>振込申請</b>)은 <b>본인 명의 일본 은행 계좌</b>로만 되고(영문 이름 계좌 불가), 회차마다 <b>振込手数料 200엔</b>. 외국인 <b>本人確認</b>은 <b>在留カード</b>(남은 유효기간 60일 이상)로 앱에서 하고, 하기 전에는 <b>売上金 유효기간 180일</b>·1영업일 출금 한도 <b>5만엔</b>이에요(本人確認 후 기한 없음·<b>100만엔</b>).</p>
+            <p class="os-lead"><b>일본 최대 중고거래(플리마켓) 앱</b> — 유학 초반엔 싸게 사고, 귀국·이사 때는 정리해요.</p>
+            <div class="os-rows">
+              <div class="os-block">
+                <span class="os-k">가입·결제</span>
+                <ul class="os-list">
+                  <li>가입은 무료지만 <b>일본 휴대폰 번호 SMS 인증</b>이 필수예요(050·고정전화 불가).</li>
+                  <li>해외에서 발급한 카드는 못 써요. 일본 카드가 없으면 <b>편의점 현금 결제</b>(금액대별 수수료 100~880엔).</li>
+                </ul>
+              </div>
+              <div class="os-block">
+                <span class="os-k">살 때</span>
+                <ul class="os-list">
+                  <li>유학 초반 <b>가전·가구·교재·생활용품</b>을 싸게 살 수 있어요.</li>
+                  <li><b>らくらくメルカリ便</b>은 주소·이름을 숨기는 <b>익명배송</b> — <b>ネコポス</b> 전국 210엔~, 送料는 판매자 부담</li>
+                </ul>
+              </div>
+              <div class="os-block">
+                <span class="os-k">팔 때</span>
+                <ul class="os-list">
+                  <li>안 쓰는 물건을 정리할 때 좋아요. 구매자 <b>受取評価</b> → 판매자 <b>評価</b> → <b>取引完了</b> 뒤에 대금이 들어와요.</li>
+                  <li><b>판매 수수료 10%</b>가 빠져요.</li>
+                </ul>
+              </div>
+              <div class="os-block warn">
+                <span class="os-k">출금·본인확인</span>
+                <ul class="os-list">
+                  <li>출금(<b>振込申請</b>)은 <b>본인 명의 일본 은행 계좌</b>로만 돼요(영문 이름 계좌 불가). 회차마다 <b>振込手数料 200엔</b>.</li>
+                  <li>외국인 <b>本人確認</b>은 <b>在留カード</b>(남은 유효기간 60일 이상)로 앱에서 해요.</li>
+                  <li>하기 전에는 <b>売上金 유효기간</b> <span class="os-nw"><b>180일</b>·1영업일</span> 출금 한도 <b>5만엔</b>이에요(本人確認 후 기한 없음·<b>100만엔</b>).</li>
+                </ul>
+              </div>
+            </div>
           </li>
         </ul>
-        <p class="fine">Amazon Prime 무료 체험은 끝나면 자동으로 유료 전환돼요 — 필요 없으면 가입 후 자동 갱신을 꺼 두세요. メルカリ 수수료·조건은 2026-12 공식 도움말 기준이에요.</p>
+        <p class="fine">メルカリ 수수료·조건은 2026-12 공식 도움말 기준이에요.</p>
       </div>
 
       <div class="card">
