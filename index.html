@@ -266,14 +266,14 @@
   .nd-grp{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted);margin:14px 4px 5px}
   .nd-list{display:flex;flex-direction:column;gap:2px}
   .nd-item{
-    display:flex;align-items:center;gap:9px;width:100%;min-height:42px;white-space:nowrap;
-    font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--text);
-    background:none;border:0;border-radius:11px;padding:8px 10px;cursor:pointer;text-align:left;
+    display:flex;align-items:center;width:100%;min-height:42px;white-space:nowrap;
+    font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--text);
+    background:none;border:0;border-radius:11px;padding:8px 12px;cursor:pointer;text-align:left;
     transition:background .15s,color .15s;
   }
   .nd-item:hover{background:var(--surface-2)}
+  .nd-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   .nd-item:active{transform:scale(.99)}
-  .nd-item .nd-ico{flex:none;width:20px;text-align:center;font-size:15px;line-height:1}
   .nd-item .nd-go{margin-left:auto;color:var(--muted);font-size:14px;line-height:1}
   .nd-item.is-on{color:var(--accent-2);background:color-mix(in srgb, var(--accent) 12%, transparent)}
   .nd-item.is-on .nd-go{color:var(--accent-2)}
@@ -2797,25 +2797,25 @@
       <button class="nd-x" type="button" data-menu-close aria-label="메뉴 닫기">✕</button>
     </div>
     <div class="nd-actions">
-      <button class="top-btn outline" type="button" data-top-go="mypage" data-top-key="mypage"><span aria-hidden="true">⭐</span>마이페이지</button>
-      <button class="top-btn mint" type="button" data-top-go="search" data-top-key="search"><span aria-hidden="true">🔍</span>통합 검색</button>
+      <button class="top-btn outline" type="button" data-top-go="mypage" data-top-key="mypage">마이페이지</button>
+      <button class="top-btn mint" type="button" data-top-go="search" data-top-key="search">통합 검색</button>
     </div>
     <nav aria-label="전체 메뉴 항목">
       <p class="nd-grp">둘러보기</p>
       <div class="nd-list">
-        <button class="nd-item" type="button" data-top-go="p0" data-top-key="p0"><span class="nd-ico" aria-hidden="true">🏡</span>홈</button>
-        <button class="nd-item" type="button" data-top-go="p1" data-top-key="p1"><span class="nd-ico" aria-hidden="true">✈️</span>입국</button>
-        <button class="nd-item" type="button" data-top-go="p2" data-top-key="p2"><span class="nd-ico" aria-hidden="true">💊</span>약</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="fix" data-top-key="p3:fix"><span class="nd-ico" aria-hidden="true">🏠</span>생활 문제</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="care" data-top-key="p3:care"><span class="nd-ico" aria-hidden="true">🧴</span>세제 구별표</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="shop" data-top-key="p3:shop"><span class="nd-ico" aria-hidden="true">🛒</span>가게·포인트</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="movein" data-top-key="p3:movein"><span class="nd-ico" aria-hidden="true">📦</span>입주템</button>
-        <button class="nd-item" type="button" data-top-go="p5" data-top-key="p5"><span class="nd-ico" aria-hidden="true">💴</span>계산기</button>
+        <button class="nd-item" type="button" data-top-go="p0" data-top-key="p0">홈</button>
+        <button class="nd-item" type="button" data-top-go="p1" data-top-key="p1">입국</button>
+        <button class="nd-item" type="button" data-top-go="p2" data-top-key="p2">약</button>
+        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="fix" data-top-key="p3:fix">생활 문제</button>
+        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="care" data-top-key="p3:care">세제 구별표</button>
+        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="shop" data-top-key="p3:shop">가게·포인트</button>
+        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="movein" data-top-key="p3:movein">입주템</button>
+        <button class="nd-item" type="button" data-top-go="p5" data-top-key="p5">계산기</button>
       </div>
       <p class="nd-grp">커뮤니티</p>
       <div class="nd-list">
-        <button class="nd-item" type="button" data-top-go="tips" data-top-key="tips"><span class="nd-ico" aria-hidden="true">💬</span>꿀팁</button>
-        <button class="nd-item" type="button" data-top-go="qna" data-top-key="qna"><span class="nd-ico" aria-hidden="true">🙋</span>질문하기</button>
+        <button class="nd-item" type="button" data-top-go="tips" data-top-key="tips">꿀팁</button>
+        <button class="nd-item" type="button" data-top-go="qna" data-top-key="qna">질문하기</button>
       </div>
     </nav>
     <div class="nd-foot">
