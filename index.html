@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1514" media="(prefers-color-scheme: dark)">
 <title>니혼메이트 · 일본 생활 가이드</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,12 +24,12 @@
 <!--SEO:END-->
 <style>
   :root{
-    --bg:#F8FAFC;
+    --bg:#FFFFFF;
     --surface:#FFFFFF;
     --surface-2:#F1F5F9;
     --text:#111827;
     --muted:#475569;
-    --line:#E2E8F0;
+    --line:#E5E7EB;
     --accent:#2D9D78;
     --accent-2:#248464;
     --accent-soft:#F1F5F9;
@@ -66,7 +66,7 @@
     --cat-sub:#B45309;  --cat-sub-fg:#FFFFFF;
     --cat-mvno:#6D28D9; --cat-mvno-fg:#FFFFFF;
     --cat-tbl-text:#111827;
-    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+    --shadow:0 1px 2px rgba(15,23,42,.03);
     --radius:18px;
   }
   @media (prefers-color-scheme: dark){
@@ -123,7 +123,7 @@
     font-size:16px;
     line-height:1.55;
     letter-spacing:-0.01em;
-    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+    padding-bottom:calc(16px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 
@@ -632,7 +632,7 @@
   .like b{font-weight:800}
   .empty{font-size:13px;color:var(--muted);text-align:center;padding:24px 12px;background:var(--surface);border:1px dashed var(--line);border-radius:16px}
   .toast{
-    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
     background:var(--text);color:var(--bg);font-size:13px;font-weight:700;
     padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;
     max-width:84vw;text-align:center;
@@ -858,7 +858,6 @@
   body.detail-open #medDetail{display:block}
   body.detail-open main > .panel{display:none !important}
   body.detail-open header.top{display:none}
-  body.detail-open nav.tabs{display:none}
   body.detail-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
   /* ===== 세제 상세 페이지 ===== */
@@ -867,7 +866,6 @@
   body.care-open #medDetail{display:none !important}
   body.care-open main > .panel{display:none !important}
   body.care-open header.top{display:none}
-  body.care-open nav.tabs{display:none}
   body.care-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   .c-forms{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
   .c-forms > li{position:relative;padding-left:14px;font-size:13px;line-height:1.6;color:var(--text);word-break:keep-all}
@@ -1260,7 +1258,7 @@
   .ah-note{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
   .ah-note b{color:var(--text);font-weight:750}
 
-  /* ===== 하단 5탭 · 헤더 뒤로가기 ===== */
+  /* ===== 헤더 뒤로가기 ===== */
   .back-chip{
     flex:none;display:none;align-items:center;gap:3px;font-family:inherit;
     font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--muted);
@@ -1270,8 +1268,6 @@
   header.top:not(.at-home) .back-chip{display:inline-flex;animation:fade .18s ease}
   .back-chip:active{transform:scale(.95)}
   @media (prefers-color-scheme: dark){.back-chip{color:#C2D8CF}}
-  .tab.on{color:var(--accent-2);background:transparent}
-  .tab.on .ti{filter:none;opacity:1}
 
   /* ===== 🔍 통합 검색 ===== */
   .search-top{
@@ -1364,7 +1360,6 @@
   body.p1-open #p1Detail{display:block}
   body.p1-open main > .panel{display:none !important}
   body.p1-open header.top{display:none}
-  body.p1-open nav.tabs{display:none}
   body.p1-open{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
   .p1view{animation:fade .18s ease}
   .dv-h{font-size:19px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;margin:2px 0 0;word-break:keep-all}
@@ -1392,6 +1387,9 @@
   .pc-ul li{font-size:13px;line-height:1.55;color:var(--muted);padding-left:12px;position:relative;word-break:keep-all}
   .pc-ul li::before{content:"·";position:absolute;left:3px;top:0;font-weight:900;color:var(--accent)}
   .pc-ul li b{color:var(--text);font-weight:700}
+  /* 페이페이 카드 안으로 합친 본인확인 안내 */
+  .pick-card .note.pc-note{margin:10px 0 0;padding:10px 12px;font-size:13px}
+  .pick-card .note.pc-note .n-h{font-size:12.8px}
   /* 은행 외 간편결제 섹션 */
   .pay-sec{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line)}
   .pay-sec h3{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.4;margin:0;word-break:keep-all}
@@ -1420,6 +1418,17 @@
   .cr-hint{display:grid;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:0 0 4px;font-size:12px;line-height:1.55;color:var(--text);word-break:keep-all}
   .cr-hint b{color:var(--accent-2);font-weight:800}
   @media (prefers-color-scheme: dark){.cr-hint b{color:var(--accent)}}
+  /* 새학기 시즌 할인 강조 박스 */
+  .cr-news{display:flex;gap:9px;align-items:flex-start;background:#EAF7F1;border:1px solid #A9DDCB;border-radius:14px;padding:12px 13px;margin:0 0 12px;color:#111827}
+  .cr-news .cn-ic{flex:none;font-size:18px;line-height:1.3}
+  .cr-news .cn-body{flex:1;min-width:0}
+  .cr-news .cn-t{margin:0;font-size:14px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:#1B6B52;word-break:keep-all}
+  .cr-news .cn-p{margin:3px 0 0;font-size:13px;line-height:1.6;color:#111827;word-break:keep-all}
+  @media (prefers-color-scheme: dark){
+    .cr-news{background:#132E26;border-color:#2B5B4B;color:#E7F0EC}
+    .cr-news .cn-t{color:#7FE3BC}
+    .cr-news .cn-p{color:#E7F0EC}
+  }
   /* 통신사 종류 뱃지 — 4분류마다 다른 색, 장점·단점·유학생(파스텔)과 구분되는 진한 채움 */
   .cr-badge{flex:none;font-size:10px;font-weight:800;letter-spacing:.01em;line-height:1.7;border-radius:999px;padding:1px 8px;white-space:nowrap;color:var(--type-text);background:var(--type-bg);border:1px solid var(--type-line)}
   .cr-badge.mno{color:var(--cat-mno-fg);background:var(--cat-mno);border-color:var(--cat-mno);font-weight:850}
@@ -1687,30 +1696,6 @@
   footer.end{padding:22px 0 8px;text-align:center}
   footer.end .credit{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.6}
 
-  /* bottom tabs */
-  nav.tabs{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;
-    background:var(--surface);
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
-    -webkit-backdrop-filter:saturate(180%) blur(16px);
-    backdrop-filter:saturate(180%) blur(16px);
-    border-top:1px solid var(--line);
-    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
-  }
-  .tabs-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-  .tab{
-    font-family:inherit;background:none;border:0;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;gap:3px;
-    padding:6px 1px 4px;border-radius:12px;color:var(--muted);transition:.15s;
-  }
-  .tab .ti{display:flex;align-items:center;justify-content:center;line-height:1.1;opacity:.75;transition:.15s}
-  .tab .ti svg{display:block;width:20px;height:20px}
-  .tab .tl{font-size:10.5px;font-weight:700;letter-spacing:-0.03em;text-align:center;line-height:1.2;white-space:nowrap}
-  .tab[aria-selected="true"]{color:var(--accent-2);background:transparent}
-  .tab[aria-selected="true"] .ti{filter:none;opacity:1}
-  .tab[aria-selected="true"] .tl{font-weight:800}
-  .tab:active{transform:scale(.97)}
-
   @media (prefers-color-scheme: dark){
     .check .box svg{stroke:#0d1220}
     .prep-ck .box svg{stroke:#0d1220}
@@ -1920,7 +1905,7 @@
 
   /* wide screens */
   @media (min-width:720px){
-    body{font-size:16.5px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    body{font-size:16.5px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
     .wrap, .top-inner{padding-left:28px;padding-right:28px}
     .brand h1{font-size:19px}
     main{padding-top:22px}
@@ -1967,11 +1952,11 @@
     --h-ink:#111827;
     --h-hero-ink:#111827;
     --h-sub:#475569;
-    --h-line:#E2E8F0;
-    --h-shell:rgba(255,255,255,.86);
+    --h-line:#E5E7EB;
+    --h-shell:rgba(255,255,255,.92);
     --h-tile:#FFFFFF;
-    --h-tile-line:#E2E8F0;
-    --h-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 20px rgba(15,23,42,.06);
+    --h-tile-line:#E5E7EB;
+    --h-shadow:0 1px 2px rgba(15,23,42,.03);
     --h-blue:#E9EFF7;
     --h-pink:#F1F5F9;
     --h-bar:rgba(148,163,184,.28);
@@ -2018,7 +2003,7 @@
     min-height:218px;padding:20px 18px 18px;margin:0 0 14px;
     border-radius:26px;border:1px solid var(--h-line);
     background:linear-gradient(158deg,#EFF5FC,#FFFFFF 78%);
-    box-shadow:0 10px 26px rgba(15,23,42,.10);
+    box-shadow:0 1px 3px rgba(15,23,42,.05);
   }
   .home-hero .h-art{
     position:absolute;inset:0;z-index:-1;
@@ -2047,7 +2032,7 @@
 
   /* 홈 상단 히어로 캐러셀 */
   .home-hero-carousel{margin:0 0 14px;border-radius:26px}
-  .hero-viewport{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 10px 26px rgba(15,23,42,.10)}
+  .hero-viewport{position:relative;overflow:hidden;border-radius:26px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
   .hero-track{display:flex;will-change:transform;transition:transform .48s cubic-bezier(.22,.8,.28,1)}
   .home-hero.hero-slide{
     flex:0 0 100%;width:100%;min-width:0;margin:0;padding:20px 38px 18px 38px;
@@ -2240,7 +2225,7 @@
     flex:none;display:inline-flex;align-items:center;gap:5px;
     font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-0.02em;color:#111827;
     background:#FFFFFF;
-    border:1px solid #E2E8F0;border-radius:999px;
+    border:1px solid #E5E7EB;border-radius:999px;
     padding:7px 11px 7px 9px;cursor:pointer;white-space:nowrap;
     box-shadow:0 1px 2px rgba(15,23,42,.06);
     transition:transform .15s,box-shadow .15s;
@@ -2263,7 +2248,7 @@
   /* 마이페이지 파스텔 팔레트 */
   #myPage{
     position:relative;overflow:hidden;
-    --p-ink:#111827;--p-sub:#475569;--p-line:#E2E8F0;
+    --p-ink:#111827;--p-sub:#475569;--p-line:#E5E7EB;
     --p-tile:#FFFFFF;--p-blue:#E9EFF7;--p-pink:#F1F5F9;--p-pencil:#2D9D78;
     --p-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 22px rgba(15,23,42,.06);
   }
@@ -2287,9 +2272,9 @@
   .mp-hero{
     position:relative;overflow:hidden;isolation:isolate;
     background:linear-gradient(158deg,#F2F7FD,#FFFFFF 80%);
-    border:1px solid #E2E8F0;border-radius:24px;
+    border:1px solid #E5E7EB;border-radius:24px;
     padding:15px 16px 16px;margin:0 0 12px;
-    box-shadow:0 10px 24px rgba(15,23,42,.08);
+    box-shadow:0 1px 2px rgba(15,23,42,.03);
   }
   .mp-hero::after{
     content:"";position:absolute;right:-24px;top:-30px;width:140px;height:140px;border-radius:50%;
@@ -2301,7 +2286,7 @@
   .mp-back{
     flex:none;display:inline-flex;align-items:center;gap:2px;
     font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-0.02em;color:#111827;
-    background:#FFFFFF;border:1px solid #E2E8F0;border-radius:999px;
+    background:#FFFFFF;border:1px solid #E5E7EB;border-radius:999px;
     padding:5px 10px 5px 7px;cursor:pointer;
   }
   .mp-back svg{width:13px;height:13px}
@@ -2317,7 +2302,7 @@
   .mp-stat{
     display:inline-flex;align-items:baseline;gap:4px;
     font-size:10.5px;font-weight:750;color:#475569;
-    background:#FFFFFF;border:1px solid #E2E8F0;
+    background:#FFFFFF;border:1px solid #E5E7EB;
     border-radius:999px;padding:5px 10px;
   }
   .mp-stat b{font-size:13px;font-weight:800;color:#111827;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
@@ -2374,7 +2359,7 @@
   @media (prefers-color-scheme: dark){
     .acc-btn.google{background:rgba(255,255,255,.1);color:#F1F5F9;border-color:rgba(255,255,255,.18)}
     .acc-btn.kakao{background:#FEE500;color:#191600;border-color:#FEE500}
-    .acc-badge.google{background:rgba(255,255,255,.1);color:#E2E8F0;border-color:rgba(255,255,255,.16)}
+    .acc-badge.google{background:rgba(255,255,255,.1);color:#E5E7EB;border-color:rgba(255,255,255,.16)}
     .acc-logout{background:rgba(255,255,255,.08);color:#CBD5E1}
     .acc-note.err{background:rgba(220,38,38,.16);border-color:rgba(248,113,113,.35);color:#FCA5A5}
     .acc-note.guide{background:rgba(255,255,255,.05)}
@@ -2453,7 +2438,7 @@
   .mp-item:last-child{margin-bottom:0}
   .mp-item[data-open-med]{cursor:pointer}
   @media (prefers-color-scheme: dark){.mp-item{background:rgba(255,255,255,.05)}}
-  .mp-thumb{flex:none;width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid #E2E8F0;display:grid;place-items:center;overflow:hidden;padding:3px}
+  .mp-thumb{flex:none;width:52px;height:52px;border-radius:12px;background:#fff;border:1px solid #E5E7EB;display:grid;place-items:center;overflow:hidden;padding:3px}
   .mp-thumb img{width:100%;height:100%;object-fit:contain;display:block}
   .mp-ico{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(150deg,var(--p-blue),var(--p-pink));display:grid;place-items:center;font-size:20px}
   .mp-body{flex:1;min-width:0}
@@ -2701,7 +2686,7 @@
   }
   .rv-card:active{transform:scale(.995)}
   .rv-photo{
-    flex:none;width:64px;height:64px;border-radius:13px;background:#fff;border:1px solid #E2E8F0;
+    flex:none;width:64px;height:64px;border-radius:13px;background:#fff;border:1px solid #E5E7EB;
     display:grid;place-items:center;overflow:hidden;padding:4px;
   }
   .rv-photo img{width:100%;height:100%;object-fit:contain;display:block}
@@ -3008,7 +2993,7 @@
 
     <footer class="end">
       <button class="bug-btn" type="button" data-bug-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h3.6L19.1 8.5a2.7 2.7 0 0 0-3.6-3.6L4 16.4V20Z"/><path d="M13.9 6.5l3.6 3.6"/></svg><span>오류·정보 수정 제보</span></button>
-      <p class="credit">니혼메이트 · 일본 생활 가이드<br>위 <b>검색창</b>에서 무엇이든 찾고, 왼쪽 <b>홈</b> 탭이나 위쪽 로고를 누르면 이 화면으로 돌아와요.</p>
+      <p class="credit">니혼메이트 · 일본 생활 가이드<br>위 <b>검색창</b>에서 무엇이든 찾고, 위쪽 로고를 누르면 이 화면으로 돌아와요.</p>
     </footer>
   </section>
 
@@ -4315,6 +4300,14 @@
         <h2 class="dv-h">📱 통신사 한눈에 알아보기</h2>
         <p class="dv-lead">재류카드 뒷면에 주소가 있어야 대부분의 요금제를 본인 명의로 열 수 있어요. <b>주소 등록 전엔 Sakura·GTN으로 버티고, 끝나면 아래 10곳 중에서 갈아타면 돼요.</b></p>
 
+        <div class="cr-news" role="note" aria-label="새학기 할인 안내">
+          <span class="cn-ic" aria-hidden="true">💡</span>
+          <div class="cn-body">
+            <p class="cn-t">새학기 시작 시기엔 할인·혜택이 많아요</p>
+            <p class="cn-p">입학·새학기 시즌에는 각 통신사에서 할인이나 캠페인을 자주 해요. 급하지 않다면 그 시기에 비교해 보고 계약하면 유리할 수 있어요.</p>
+          </div>
+        </div>
+
         <div class="pat-sec">
           <div class="pat-head">
             <h3 class="pat-t">① 4가지로만 나누면 이렇게 돼요</h3>
@@ -4897,7 +4890,6 @@
             <div class="pc-top">
               <span class="pc-name">페이페이</span>
               <span class="pc-ja">PayPay</span>
-              <span class="pc-badge rec">가장 먼저 깔기</span>
             </div>
             <p class="pc-sub">편의점·식당·약국·자판기·택시까지. 일본인 친구와 <b>더치페이</b>도 이 앱으로 해요.</p>
             <ul class="pc-ul">
@@ -4906,6 +4898,14 @@
               <li><b>본인확인(eKYC)</b> 하면 계좌 충전·현금 출금·<b>송금</b>까지 열려요</li>
               <li>본인확인 없이도 ATM 충전만으로 매장 결제는 돼요</li>
             </ul>
+            <div class="note pc-note">
+              <p class="n-h"><b>PayPay 본인확인</b> — 새로 발급받은 재류카드는 아직 안 돼요</p>
+              <ul class="n-ul">
+                <li>2026-12 기준, 재류카드는 <b>2026년 6월 14일 이전 발급분</b>만 인정</li>
+                <li>새로 받았다면 <b>마이넘버카드</b>로 신청하세요 (여권·건강보험증 불가)</li>
+                <li>재류카드로 하려면 유효기간이 <b>90일 이상</b> 남아야 해요</li>
+              </ul>
+            </div>
           </div>
 
           <div class="pick-card">
@@ -4920,15 +4920,6 @@
               <li><b>충전</b> 세븐은행·로손은행 ATM 현금, 은행 계좌, 楽天카드</li>
               <li><b>쓰는 곳</b> 편의점·드럭스토어·외식·楽天市場, 세금·공과금 <b>청구서 결제</b>까지</li>
               <li>楽天모바일·楽天카드와 함께 쓰면 楽天市場 포인트가 더 붙어요</li>
-            </ul>
-          </div>
-
-          <div class="note">
-            <p class="n-h"><b>PayPay 본인확인</b> — 새로 발급받은 재류카드는 아직 안 돼요</p>
-            <ul class="n-ul">
-              <li>2026-12 기준, 재류카드는 <b>2026년 6월 14일 이전 발급분</b>만 인정</li>
-              <li>새로 받았다면 <b>마이넘버카드</b>로 신청하세요 (여권·건강보험증 불가)</li>
-              <li>재류카드로 하려면 유효기간이 <b>90일 이상</b> 남아야 해요</li>
             </ul>
           </div>
 
@@ -4976,22 +4967,6 @@
 
 </main>
 
-<nav class="tabs" aria-label="주요 메뉴">
-  <div class="tabs-inner">
-    <button class="tab on" type="button" data-nav="home" aria-current="page">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 10.6 12 4l8 6.6"/><path d="M5.8 9.7V20h12.4V9.7"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="tl">홈</span>
-    </button>
-    <button class="tab" type="button" data-nav="qna">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 11.6a8.2 8.2 0 0 1-11.9 7.3L3.5 20.5l1.6-5.1A8.2 8.2 0 1 1 20.5 11.6Z"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2-2.4 3.5"/><path d="M12.1 16.6h.01"/></svg></span><span class="tl">질문하기</span>
-    </button>
-    <button class="tab" type="button" data-nav="tips">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z"/></svg></span><span class="tl">꿀팁</span>
-    </button>
-    <button class="tab" type="button" data-nav="my">
-      <span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.5-3.5 3.6-5.8 7.2-5.8s6.7 2.3 7.2 5.8"/></svg></span><span class="tl">마이</span>
-    </button>
-  </div>
-</nav>
 
 <!-- ============ 오류·정보 수정 제보 ============ -->
 <div class="bug-wrap" id="bugModal" hidden>
@@ -5200,9 +5175,8 @@
     } finally { HIST_RESTORING = false; }
   }
 
-  /* ---------- 하단 4탭 · 헤더 뒤로가기 ---------- */
+  /* ---------- 화면 전환 · 헤더 뒤로가기 ---------- */
   var panels = document.querySelectorAll('.panel');
-  var navBtns = Array.prototype.slice.call(document.querySelectorAll('nav.tabs .tab'));
   var navTab = 'p0';
 
   var tabStack = [];
@@ -5235,12 +5209,6 @@
       bc.textContent = (onMy || inDetail) ? '← 뒤로' : '← 홈';
       bc.setAttribute('aria-label', (onMy || inDetail) ? '이전 화면으로' : '홈으로');
     }
-    var active = onMy ? 'my' : (navTab === 'p4' ? 'tips' : (navTab === 'pQna' ? 'qna' : 'home'));
-    navBtns.forEach(function(b){
-      var on = b.getAttribute('data-nav') === active;
-      b.classList.toggle('on', on);
-      if(on){ b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
-    });
     syncTopNav();
   }
 
@@ -5339,22 +5307,12 @@
     renderQuestions();
   }
 
-  navBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var nav = b.getAttribute('data-nav');
-      if(nav === 'home'){ goHome(); return; }
-      if(nav === 'qna'){ openQna(); return; }
-      if(nav === 'tips'){ openTips(); return; }
-      if(nav === 'my'){ openMyPage(); return; }
-    });
-  });
-
   var backChipEl = document.getElementById('backChip');
   if(backChipEl){
     backChipEl.addEventListener('click', function(){ nmBack(); });
   }
 
-  /* 페이지를 열면 항상 홈 화면에서 시작해요 (나머지는 아래 내비게이션으로) */
+  /* 페이지를 열면 항상 홈 화면에서 시작해요 (나머지는 위쪽 메뉴·검색으로) */
   syncHomeBtn('p0');
 
   /* ---------- 🏠 홈(랜딩) 화면 ---------- */
