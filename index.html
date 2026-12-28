@@ -2743,6 +2743,120 @@
       .home-hero.hero-slide{box-shadow:0 12px 28px rgba(0,0,0,.42)}
     }
   }
+  /* ===== 2026-12-28 메뉴 개편 · 생활비 계산 허브(5종) · 드로어 그룹 ===== */
+  .nd-group{margin-top:12px}
+  .nd-gdesc{margin:0 4px 5px;font-size:11px;font-weight:600;line-height:1.4;color:var(--muted);letter-spacing:-.01em}
+  .nd-item.nd-sub{min-height:40px;padding:6px 12px 6px 14px;font-size:13.5px;font-weight:650;color:var(--text)}
+  .nd-item.nd-tool{font-weight:750}
+  .nd-sep{height:1px;background:var(--line);margin:14px 4px 2px}
+  .calc-ctx{margin:10px 0 12px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+  .cc-lbl{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.01em;margin-bottom:6px}
+  .cc-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .cc-btn{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--accent-2);background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));border-radius:999px;padding:8px 12px;cursor:pointer;line-height:1.2}
+  .cc-btn:active{transform:scale(.97)}
+  .cc-btn span{color:var(--muted);font-weight:800}
+  .calc-head{margin:0 0 12px}
+  .calc-title{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 0 6px}
+  .calc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  .calc-tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;min-height:62px;padding:10px 11px;font-family:inherit;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+  .calc-tab:active{transform:scale(.985)}
+  .calc-tab .ct-ico{font-size:16px;line-height:1.1}
+  .calc-tab .ct-nm{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .calc-tab .ct-sub{font-size:11px;font-weight:650;color:var(--muted);line-height:1.3;word-break:keep-all}
+  .calc-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+  .calc-tab[aria-selected="true"] .ct-sub{color:var(--accent)}
+  @media (prefers-color-scheme: dark){.calc-tab[aria-selected="true"]{color:var(--accent)}}
+  .calc-tab:nth-child(5){grid-column:1 / -1}
+  @media (min-width:640px){.calc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.calc-tab:nth-child(5){grid-column:auto}}
+  @media (min-width:920px){.calc-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .calc-panel[hidden]{display:none}
+  .calc-card{margin-top:0}
+  .calc-next{display:grid;gap:8px;margin-top:12px}
+  .calc-link-btn{display:flex;align-items:center;gap:10px;width:100%;font-family:inherit;text-align:left;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;cursor:pointer}
+  .calc-link-btn .clb-t{flex:1;min-width:0}
+  .calc-link-btn b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .calc-link-btn small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.4}
+  .calc-link-btn .clb-go{flex:none;margin-left:auto;color:var(--accent-2);font-weight:800}
+  .calc-link-btn:active{transform:scale(.99)}
+  .b-rate-go{font-family:inherit;font-size:12px;font-weight:800;color:var(--accent-2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
+  .fx-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;margin-top:12px}
+  .fx-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .fx-field input{width:100%;min-width:0;font-family:inherit;font-size:18px;font-weight:800;color:var(--text);text-align:right;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 10px;font-variant-numeric:tabular-nums}
+  .fx-field input:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+  .fx-swap{align-self:center;margin-top:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent-2);font-size:16px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+  .fx-eq{margin:11px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%, transparent);font-size:13.5px;font-weight:750;line-height:1.5;word-break:keep-all}
+  .fx-eq b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+  .fx-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .fx-quick button{font-family:inherit;font-size:12px;font-weight:750;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer;font-variant-numeric:tabular-nums}
+  .fx-quick button:active{transform:scale(.96);border-color:var(--accent)}
+  .rent-city{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+  .rent-city button{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;line-height:1.25;text-align:center}
+  .rent-city button small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .rent-city button.on{background:var(--ink);border-color:var(--ink);color:var(--ink-text)}
+  .rent-city button.on small{color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.rent-city button.on small{color:var(--accent)}}
+  .rent-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rent-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+  .rent-field span{grid-column:1 / -1;font-size:11px;font-weight:800;color:var(--muted);line-height:1.3;margin-bottom:2px;word-break:keep-all}
+  .rent-field input{width:100%;min-width:0;font-family:inherit;font-size:15.5px;font-weight:800;color:var(--text);text-align:right;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+  .rent-field input:focus{outline:none}
+  .rent-field i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .rent-sum{margin-top:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .rs-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:750;color:var(--muted);padding:2px 0}
+  .rs-row b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .rs-row.big b{font-size:22px}
+  .rs-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--surface);border:1px solid var(--line);margin-top:8px}
+  .rs-bar i{display:block;height:100%}
+  .rs-bar i:nth-child(1){background:var(--accent)}
+  .rs-bar i:nth-child(2){background:#4C9FD4}
+  .rs-bar i:nth-child(3){background:#E8A33D}
+  .rs-legend{font-size:11px;font-weight:700;color:var(--muted);margin:6px 0 0;line-height:1.45}
+  .rs-note{font-size:11.5px;font-weight:650;color:var(--muted);margin:6px 0 0;line-height:1.5}
+  .tax-top{display:grid;gap:8px}
+  .tax-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:10px 12px;min-width:0}
+  .tax-field span{grid-column:1 / -1;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:2px;line-height:1.35}
+  .tax-field input{width:100%;min-width:0;font-family:inherit;font-size:20px;font-weight:800;color:var(--text);text-align:right;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+  .tax-field input:focus{outline:none}
+  .tax-field i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+  .tax-load{font-family:inherit;font-size:12.5px;font-weight:800;color:var(--accent-2);background:var(--surface);border:1.5px dashed color-mix(in srgb,var(--accent) 46%,var(--line));border-radius:12px;padding:10px;cursor:pointer}
+  .tax-load:active{transform:scale(.99);background:var(--surface-2)}
+  .tax-checks{display:grid;gap:6px;margin:10px 0 0}
+  .tax-chk{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--text);cursor:pointer}
+  .tax-chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}
+  .tax-res{margin-top:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:2px}
+  .tr-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .tr-row:last-child{border-bottom:0}
+  .tr-row span{min-width:0;word-break:keep-all}
+  .tr-row b{flex:none;font-size:14px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tr-row.key b{color:var(--accent-2)}
+  .tr-row.total{margin-top:3px;padding-top:9px;border-top:1px solid var(--line)}
+  .tr-row.total b{font-size:19px;letter-spacing:-.02em}
+  .tax-walls{display:grid;gap:6px;margin-top:11px}
+  .tax-wall{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .tax-wall .tw-n{font-size:12px;font-weight:750;color:var(--text);line-height:1.4;word-break:keep-all}
+  .tax-wall .tw-l{font-size:12px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tax-wall .tw-s{grid-column:1 / -1;font-size:11px;font-weight:750;color:var(--ok-text)}
+  .tax-wall.over{border-color:var(--danger-line);background:var(--danger-bg)}
+  .tax-wall.over .tw-s{color:var(--danger-text)}
+  .hg-calc{background:var(--h-tile);border:1px solid var(--h-tile-line);border-radius:18px;padding:12px;box-shadow:var(--h-shadow)}
+  .hg-calc-main{display:flex;align-items:center;gap:12px;width:100%;font-family:inherit;text-align:left;color:var(--h-ink);background:none;border:0;padding:2px 2px 10px;cursor:pointer}
+  .hg-calc-main .hcm-ico{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:var(--h-blue)}
+  .hg-calc-main .hcm-tb{flex:1;min-width:0}
+  .hg-calc-main b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .hg-calc-main small{display:block;font-size:11.5px;font-weight:600;color:var(--h-sub);margin-top:2px;line-height:1.35}
+  .hg-calc-main .hcm-go{flex:none;font-size:18px;font-weight:800;color:var(--h-sub)}
+  .hg-calc-links{display:flex;flex-wrap:wrap;gap:6px}
+  .hg-calc-links button{font-family:inherit;font-size:12px;font-weight:750;color:var(--h-ink);background:var(--h-shell);border:1px solid var(--h-tile-line);border-radius:999px;padding:8px 11px;cursor:pointer;line-height:1.2}
+  .hg-calc-links button:active{transform:scale(.96)}
+  .q-calc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .q-calc-links button{font-family:inherit;font-size:12px;font-weight:750;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 10px;cursor:pointer}
+  .q-calc-links button:active{transform:scale(.96);border-color:var(--accent)}
+  @media (min-width:640px){.rent-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:960px) and (max-width:1160px){
+    header.top:not(.top-tight) .top-inner{gap:8px;padding-left:14px;padding-right:14px}
+    header.top:not(.top-tight) .top-link{font-size:12px;padding:8px 5px}
+    header.top:not(.top-tight) .top-btn{font-size:12px;padding:9px 9px}
+  }
 </style>
 </head>
 <body>
@@ -2760,14 +2874,13 @@
     </button>
 
     <nav class="top-nav" id="topNav" aria-label="핵심 메뉴">
-      <button class="top-link" type="button" data-top-go="p1" data-top-key="p1">입국</button>
-      <button class="top-link" type="button" data-top-go="p2" data-top-key="p2">약</button>
-      <button class="top-link" type="button" data-top-go="p3" data-top-sub="fix" data-top-key="p3:fix">생활 문제</button>
-      <button class="top-link" type="button" data-top-go="p3" data-top-sub="care" data-top-key="p3:care">세제 구별표</button>
-      <button class="top-link" type="button" data-top-go="p3" data-top-sub="shop" data-top-key="p3:shop">가게·포인트</button>
-      <button class="top-link" type="button" data-top-go="p5" data-top-key="p5">계산기</button>
+      <button class="top-link" type="button" data-top-go="p1" data-top-key="p1">일본 정착</button>
+      <button class="top-link" type="button" data-top-go="p2" data-top-key="p2">일본 약 가이드</button>
+      <button class="top-link" type="button" data-top-go="p3" data-top-sub="fix" data-top-key="p3:fix">생활 문제 해결</button>
+      <button class="top-link" type="button" data-top-go="p3" data-top-sub="care" data-top-key="p3:care">세제·생활용품</button>
+      <button class="top-link" type="button" data-top-go="p3" data-top-sub="shop" data-top-key="p3:shop">쇼핑·절약</button>
       <span class="top-comm">
-        <button class="top-link" type="button" id="commBtn" data-top-key="community" aria-haspopup="true" aria-expanded="false" aria-controls="commPop">커뮤니티<span class="caret" aria-hidden="true"><svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 1l4 4 4-4"/></svg></span></button>
+        <button class="top-link" type="button" id="commBtn" data-top-key="community" aria-haspopup="true" aria-expanded="false" aria-controls="commPop">유학생 커뮤니티<span class="caret" aria-hidden="true"><svg viewBox="0 0 10 6" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 1l4 4 4-4"/></svg></span></button>
         <span class="top-pop" id="commPop" hidden>
           <button class="top-pop-btn" type="button" data-top-go="tips"><span class="tp-ico" aria-hidden="true">💬</span>꿀팁 게시판</button>
           <button class="top-pop-btn" type="button" data-top-go="qna"><span class="tp-ico" aria-hidden="true">🙋</span>질문하기</button>
@@ -2796,29 +2909,78 @@
       <span class="nd-title" id="navDrawerTitle">전체 메뉴</span>
       <button class="nd-x" type="button" data-menu-close aria-label="메뉴 닫기">✕</button>
     </div>
-    <div class="nd-actions">
-      <button class="top-btn outline" type="button" data-top-go="mypage" data-top-key="mypage">마이페이지</button>
-      <button class="top-btn mint" type="button" data-top-go="search" data-top-key="search">통합 검색</button>
-    </div>
     <nav aria-label="전체 메뉴 항목">
-      <p class="nd-grp">둘러보기</p>
-      <div class="nd-list">
-        <button class="nd-item" type="button" data-top-go="p0" data-top-key="p0">홈</button>
-        <button class="nd-item" type="button" data-top-go="p1" data-top-key="p1">입국</button>
-        <button class="nd-item" type="button" data-top-go="p2" data-top-key="p2">약</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="fix" data-top-key="p3:fix">생활 문제</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="care" data-top-key="p3:care">세제 구별표</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="shop" data-top-key="p3:shop">가게·포인트</button>
-        <button class="nd-item" type="button" data-top-go="p3" data-top-sub="movein" data-top-key="p3:movein">입주템</button>
-        <button class="nd-item" type="button" data-top-go="p5" data-top-key="p5">계산기</button>
+      <div class="nd-group">
+        <p class="nd-grp">일본 정착</p>
+        <p class="nd-gdesc">일본에 오기 전부터 도착 후까지</p>
+        <div class="nd-list">
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-pre">출국 전 준비</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-airport">입국·공항</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-card">재류카드</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-address">전입신고</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-triple">휴대폰·은행 계좌</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-pass">통학정기권</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="p1-job">아르바이트</button>
+        </div>
       </div>
-      <p class="nd-grp">커뮤니티</p>
-      <div class="nd-list">
-        <button class="nd-item" type="button" data-top-go="tips" data-top-key="tips">꿀팁</button>
-        <button class="nd-item" type="button" data-top-go="qna" data-top-key="qna">질문하기</button>
+      <div class="nd-group">
+        <p class="nd-grp">일본 생활</p>
+        <p class="nd-gdesc">일본에서 생활하면서 겪는 문제 해결</p>
+        <div class="nd-list">
+          <button class="nd-item nd-sub" type="button" data-dnav="life-trash">쓰레기·분리수거</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="life-home">집·고장·계약 해지</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="life-mail">우편·택배</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="life-care">세제·유연제 구별</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="life-movein">입주 필수템</button>
+        </div>
+      </div>
+      <div class="nd-group">
+        <p class="nd-grp">쇼핑·절약</p>
+        <p class="nd-gdesc">어디서 사고 어떻게 절약할까?</p>
+        <div class="nd-list">
+          <button class="nd-item nd-sub" type="button" data-dnav="shop-home">일본 가게 가이드</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="shop-point">포인트 적립</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="shop-online">인터넷 쇼핑</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="shop-goods">생활용품 추천</button>
+        </div>
+      </div>
+      <div class="nd-group">
+        <p class="nd-grp">건강·안전</p>
+        <p class="nd-gdesc">일본에서 아프거나 곤란할 때</p>
+        <div class="nd-list">
+          <button class="nd-item nd-sub" type="button" data-dnav="med-search">증상별 일본 약 검색</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="med-grade">일본 약 성분·등급</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="med-kr">한국 반입 금지 약</button>
+        </div>
+      </div>
+      <div class="nd-group">
+        <p class="nd-grp">커뮤니티</p>
+        <p class="nd-gdesc">다른 유학생과 정보 공유</p>
+        <div class="nd-list">
+          <button class="nd-item nd-sub" type="button" data-dnav="comm-tips">꿀팁 게시판</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="comm-qna">질문하기</button>
+          <button class="nd-item nd-sub" type="button" data-dnav="comm-reviews">후기·경험담</button>
+        </div>
+      </div>
+      <div class="nd-sep" aria-hidden="true"></div>
+      <div class="nd-group">
+        <p class="nd-grp">검색</p>
+        <div class="nd-list">
+          <button class="nd-item" type="button" data-dnav="search">통합 검색</button>
+        </div>
+      </div>
+      <div class="nd-group">
+        <p class="nd-grp">도구</p>
+        <p class="nd-gdesc">계산기와 내 수첩</p>
+        <div class="nd-list">
+          <button class="nd-item nd-tool" type="button" data-dnav="calc">환율·생활비 계산기</button>
+          <button class="nd-item nd-tool" type="button" data-dnav="mypage">마이페이지</button>
+          <button class="nd-item nd-tool" type="button" data-dnav="favorites">즐겨찾기</button>
+        </div>
       </div>
     </nav>
     <div class="nd-foot">
+      <button class="nd-item" type="button" data-dnav="home">홈으로</button>
     </div>
   </aside>
 </div>
@@ -2879,7 +3041,7 @@
               <span class="hd">증상별 일본 약 추천 &amp; 한국 반입 금지 체크</span>
             </span>
           </button>
-          <button class="home-hero hero-slide hero-slide-4" type="button" data-hero-go="p3" data-hero-sub="care" aria-label="세제·유연제, 한자가 헷갈릴 땐? 세제 구별표 보기">
+          <button class="home-hero hero-slide hero-slide-4" type="button" data-hero-go="p3" data-hero-sub="care" aria-label="세제·유연제, 한자가 헷갈릴 땐? 세제·생활용품 보기">
             <svg class="h-deco" viewBox="0 0 150 130" aria-hidden="true" focusable="false">
               <circle cx="112" cy="46" r="44" fill="#D8EFE5" opacity=".7"/>
               <circle cx="36" cy="104" r="27" fill="#E5DDF6" opacity=".7"/>
@@ -2910,54 +3072,72 @@
 
     <form class="home-search" id="homeSearchForm" role="search" aria-label="통합 검색">
       <span class="hs-ico" aria-hidden="true">🔍</span>
-      <input id="homeQ" type="search" autocomplete="off" inputmode="search" enterkeyhint="search" placeholder="약·세제·가게·입국·꿀팁 검색" aria-label="통합 검색어 입력">
+      <input id="homeQ" type="search" autocomplete="off" inputmode="search" enterkeyhint="search" placeholder="일본 약·세제·쇼핑·정착·커뮤니티 검색" aria-label="통합 검색어 입력">
       <button class="hs-btn" type="submit">검색</button>
     </form>
 
     <div class="home-sec">
       <h2>어디부터 볼까요?</h2>
-      <span class="cnt">7개 메뉴</span>
+      <span class="cnt">6개 메뉴</span>
     </div>
 
     <div class="hg-grid">
-      <button class="hg-tile feat" type="button" data-go="p1" aria-label="입국·정착 가이드 열기">
+      <button class="hg-tile feat" type="button" data-go="p1" aria-label="일본 정착 가이드 열기">
         <span class="ti" aria-hidden="true">✈️</span>
         <span class="tb">
-          <span class="tl">입국·정착</span>
+          <span class="tl">일본 정착</span>
           <span class="ts">출국→정착 흐름</span>
         </span>
         <span class="ta" aria-hidden="true">›</span>
       </button>
       <button class="hg-tile" type="button" data-go="p2" aria-label="일본 약 가이드 열기">
         <span class="ti" aria-hidden="true">💊</span>
-        <span class="tl">일본 약</span>
+        <span class="tl">일본 약 가이드</span>
         <span class="ts">성분 · 후기</span>
       </button>
-      <button class="hg-tile" type="button" data-go="p3" data-sub="care" aria-label="세제·생활용품 구별표 열기">
+      <button class="hg-tile" type="button" data-go="p3" data-sub="care" aria-label="세제·생활용품 열기">
         <span class="ti" aria-hidden="true">🧴</span>
-        <span class="tl">세제</span>
-        <span class="ts">세제 · 유연제</span>
+        <span class="tl">세제·생활용품</span>
+        <span class="ts">세제 · 유연제 · 청소</span>
       </button>
       <button class="hg-tile" type="button" data-go="p3" data-sub="fix" aria-label="생활 문제 해결 열기">
         <span class="ti" aria-hidden="true">🏠</span>
-        <span class="tl">생활 해결</span>
+        <span class="tl">생활 문제 해결</span>
         <span class="ts">쓰레기 · 고장 · 해지</span>
       </button>
-      <button class="hg-tile" type="button" data-go="p3" data-sub="shop" aria-label="가게·포인트 절약팁 열기">
+      <button class="hg-tile" type="button" data-go="p3" data-sub="shop" aria-label="쇼핑·절약 열기">
         <span class="ti" aria-hidden="true">🛒</span>
-        <span class="tl">가게·포인트</span>
-        <span class="ts">다이소 · 빅카메라</span>
+        <span class="tl">쇼핑·절약</span>
+        <span class="ts">가게 · 포인트 · 인터넷 쇼핑</span>
       </button>
-      <button class="hg-tile" type="button" data-go="p5" aria-label="생활비 계산기 열기">
-        <span class="ti" aria-hidden="true">💴</span>
-        <span class="tl">생활비</span>
-        <span class="ts">생활비 계산</span>
-      </button>
-      <button class="hg-tile" type="button" data-go="p4" aria-label="유학생 꿀팁 커뮤니티 열기">
+      <button class="hg-tile" type="button" data-go="p4" aria-label="유학생 커뮤니티 열기">
         <span class="ti" aria-hidden="true">💬</span>
-        <span class="tl">꿀팁</span>
-        <span class="ts">선배 유학생 글</span>
+        <span class="tl">유학생 커뮤니티</span>
+        <span class="ts">꿀팁 · 질문하기</span>
       </button>
+    </div>
+
+    <div class="home-sec">
+      <h2>생활비 계산</h2>
+      <span class="cnt">도구 5가지</span>
+    </div>
+
+    <div class="hg-calc" id="homeCalc">
+      <button class="hg-calc-main" type="button" data-open-calc="cost" aria-label="생활비 계산 허브 열기">
+        <span class="hcm-ico" aria-hidden="true">💴</span>
+        <span class="hcm-tb">
+          <b>생활비 계산</b>
+          <small>환율·월세·생활비·급여·세금 5가지 계산기</small>
+        </span>
+        <span class="hcm-go" aria-hidden="true">›</span>
+      </button>
+      <div class="hg-calc-links" role="group" aria-label="생활비 계산기 바로 가기">
+        <button type="button" data-open-calc="fx">환율 계산기</button>
+        <button type="button" data-open-calc="rent">월세·공과금 계산기</button>
+        <button type="button" data-open-calc="cost">한 달 생활비 계산기</button>
+        <button type="button" data-open-calc="job">알바 급여 계산기</button>
+        <button type="button" data-open-calc="tax">세금·공제 계산기</button>
+      </div>
     </div>
 
     <div class="home-sec">
@@ -2973,15 +3153,15 @@
         </span>
         <span class="ta" aria-hidden="true">›</span>
       </button>
-      <button class="hg-trend-card" type="button" data-go="p1" aria-label="입국 공항 알바 허가 가이드 열기">
+      <button class="hg-trend-card" type="button" data-go="p1" aria-label="공항 입국 알바 허가 가이드 열기">
         <span class="ti2" aria-hidden="true">🛬</span>
         <span class="tb">
-          <span class="tt">입국 공항 알바 허가 가이드</span>
+          <span class="tt">공항 입국 알바 허가 가이드</span>
           <span class="tsub">입국심사 때 5분이면 끝나요</span>
         </span>
         <span class="ta" aria-hidden="true">›</span>
       </button>
-      <button class="hg-trend-card" type="button" data-go="p5" aria-label="도쿄·오사카·후쿠오카 생활비 비교 열기">
+      <button class="hg-trend-card" type="button" data-open-calc="cost" aria-label="도쿄·오사카·후쿠오카 생활비 비교 열기">
         <span class="ti2" aria-hidden="true">💴</span>
         <span class="tb">
           <span class="tt">도쿄·오사카·후쿠오카 생활비 비교</span>
@@ -3001,7 +3181,7 @@
   <section class="panel" id="pSearch" aria-label="통합 검색">
     <div class="search-top">
       <h2 class="search-h">🔍 통합 검색</h2>
-      <p class="search-sub">약 · 세제 · 생활 · 입국 · 가게까지, 니혼메이트 안의 정보를 한 번에 찾아요.</p>
+      <p class="search-sub">일본 약 · 세제·생활용품 · 생활 문제 · 일본 정착 · 쇼핑·절약까지, 니혼메이트 안의 정보를 한 번에 찾아요.</p>
       <div class="search-field">
         <span class="sf-ico" aria-hidden="true">🔍</span>
         <input id="qInput" type="search" autocomplete="off" inputmode="search" enterkeyhint="search" placeholder="예) 두통, 쓰레기, 유초은행, 라쿠텐" aria-label="검색어 입력">
@@ -3025,14 +3205,22 @@
     <div class="q-quick" id="qQuick">
       <p class="q-group-h">바로 가기</p>
       <div class="q-quick-grid">
-        <button class="q-tile" type="button" data-go="p1"><span aria-hidden="true">✈️</span>입국·3대장</button>
-        <button class="q-tile" type="button" data-go="p2"><span aria-hidden="true">💊</span>일본 약</button>
-        <button class="q-tile" type="button" data-go="p3" data-sub="fix"><span aria-hidden="true">🏠</span>생활 해결</button>
-        <button class="q-tile" type="button" data-go="p3" data-sub="care"><span aria-hidden="true">🧴</span>세제 구별</button>
-        <button class="q-tile" type="button" data-go="p3" data-sub="shop"><span aria-hidden="true">🛒</span>가게·포인트</button>
-        <button class="q-tile" type="button" data-go="p5"><span aria-hidden="true">💴</span>생활비</button>
-        <button class="q-tile" type="button" data-go="p4"><span aria-hidden="true">💬</span>꿀팁</button>
+        <button class="q-tile" type="button" data-go="p1"><span aria-hidden="true">✈️</span>일본 정착</button>
+        <button class="q-tile" type="button" data-go="p2"><span aria-hidden="true">💊</span>일본 약 가이드</button>
+        <button class="q-tile" type="button" data-go="p3" data-sub="fix"><span aria-hidden="true">🏠</span>생활 문제 해결</button>
+        <button class="q-tile" type="button" data-go="p3" data-sub="care"><span aria-hidden="true">🧴</span>세제·생활용품</button>
+        <button class="q-tile" type="button" data-go="p3" data-sub="shop"><span aria-hidden="true">🛒</span>쇼핑·절약</button>
+        <button class="q-tile" type="button" data-go="p4"><span aria-hidden="true">💬</span>유학생 커뮤니티</button>
+        <button class="q-tile" type="button" data-open-calc="cost"><span aria-hidden="true">💴</span>생활비 계산</button>
         <button class="q-tile" type="button" data-go="mypage"><span aria-hidden="true">⭐</span>마이</button>
+      </div>
+      <p class="q-group-h" style="margin-top:12px">생활비 계산 · 바로 가기</p>
+      <div class="q-calc-links" role="group" aria-label="생활비 계산기 바로 가기">
+        <button type="button" data-open-calc="fx">환율 계산기</button>
+        <button type="button" data-open-calc="rent">월세·공과금 계산기</button>
+        <button type="button" data-open-calc="cost">한 달 생활비 계산기</button>
+        <button type="button" data-open-calc="job">알바 급여 계산기</button>
+        <button type="button" data-open-calc="tax">세금·공제 계산기</button>
       </div>
     </div>
 
@@ -3040,12 +3228,12 @@
   </section>
 
   <!-- ============ TAB 1 ============ -->
-  <section class="panel" id="p1" aria-label="입국·정착 가이드">
+  <section class="panel" id="p1" aria-label="일본 정착 가이드">
     <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
 
     <!-- ===== ✈️ 입국 3단계 스테이지 선택 ===== -->
     <div class="stage-box" id="stageBox">
-      <div class="stage-bar" role="tablist" aria-label="입국 3단계">
+      <div class="stage-bar" role="tablist" aria-label="일본 정착 3단계">
         <button class="stage-btn on" type="button" role="tab" id="stBtn1" data-stage="1" aria-selected="true" aria-controls="stPanel1" tabindex="0">
           <span class="sb-n" aria-hidden="true">1</span>
           <span class="sb-t">출국 전 준비</span>
@@ -3064,7 +3252,7 @@
       </div>
       <p class="stage-hint" id="stageHint">👇 단계를 누르면 그때 할 일만 모아서 보여드려요</p>
       <div class="stage-prog">
-        <span class="sp-lbl">✈️ 입국 준비 체크</span>
+        <span class="sp-lbl">✈️ 일본 정착 준비 체크</span>
         <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="pcount">0 / 4</span></div>
       </div>
     </div>
@@ -3110,6 +3298,13 @@
                   <li>심사·허가가 나올 때까지 <b>보통 수주~1개월 이상 아르바이트를 전혀 할 수 없고</b>, 학교 재학증명서 등 추가 서류가 필요할 수 있으며, 허가 없이 일하면 <b>불법취업(자격외활동 위반)</b>이 돼요.</li>
                 </ul>
                 <p class="wc-good"><b>공항에서 내면</b> 그 자리에서 재류카드 뒷면에 바로 도장을 받아 당일부터 준비 끝이라, 출국 전에 꼭 끼워두는 게 훨씬 편해요!</p>
+              </div>
+              <div class="calc-ctx" role="note">
+                <span class="cc-lbl">알바 시간·세금 계산</span>
+                <div class="cc-btns">
+                  <button class="cc-btn" type="button" data-open-calc="job">알바 급여 계산기 <span aria-hidden="true">→</span></button>
+                  <button class="cc-btn" type="button" data-open-calc="tax">세금·공제 계산기 <span aria-hidden="true">→</span></button>
+                </div>
               </div>
               <div class="slot">
                 <div class="slot-head">
@@ -3387,6 +3582,13 @@
             <span class="sl-go" aria-hidden="true">→</span>
           </button>
           <p class="st-warn">⚠️ 주 28시간을 넘기면 불법 취업이에요. 재류 갱신·영주 심사에 바로 영향이 갑니다.</p>
+          <div class="calc-ctx" role="note">
+            <span class="cc-lbl">알바 시간·세금 계산</span>
+            <div class="cc-btns">
+              <button class="cc-btn" type="button" data-open-calc="job">알바 급여 계산기 <span aria-hidden="true">→</span></button>
+              <button class="cc-btn" type="button" data-open-calc="tax">세금·공제 계산기 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
         </li>
 
       </ol>
@@ -3458,7 +3660,7 @@
       </div>
     </div>
 
-    <div class="chips" role="group" aria-label="증상 선택">
+    <div class="chips" id="medChips" role="group" aria-label="증상 선택">
       <button class="chip" data-f="all" aria-pressed="true">전체</button>
       <button class="chip" data-f="korea" aria-pressed="false">🚫 반입 금지</button>
       <button class="chip" data-f="pain" aria-pressed="false">진통 · 해열</button>
@@ -3474,7 +3676,7 @@
     </div>
 
     <!-- 등급 안내: 목록 바로 위로 이동 -->
-    <div class="card">
+    <div class="card" id="medGrade">
       <h2 class="lg-h"><span class="em">🏷️</span>등급 표시, 이렇게 읽어요</h2>
       <div class="legend">
         <div class="lg-row"><b>第1類</b><span>약사 설명 필요 — 카운터에서 받아요</span></div>
@@ -3533,6 +3735,14 @@
     <div class="subpanel on" id="p3fix" role="tabpanel" aria-label="문제 해결">
       <p class="lede"><b>일본 생활에서 막히는 순간.</b> 쓰레기·고장·해지·부재표·청구서 — 검색하거나 분류를 고르면, 관리회사에 그대로 보낼 일본어 문장까지 나와요.</p>
 
+      <div class="calc-ctx" role="note">
+        <span class="cc-lbl">집 고정비·공과금 계산</span>
+        <div class="cc-btns">
+          <button class="cc-btn" type="button" data-open-calc="rent">월세·공과금 계산기 <span aria-hidden="true">→</span></button>
+          <button class="cc-btn" type="button" data-open-calc="cost">한 달 생활비 계산기 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
       <div class="lsearch">
         <span class="ico" aria-hidden="true">🔍</span>
         <input type="search" id="lifeQ" placeholder="예) 쓰레기, 고장, 해지, 부재표, 粗大ゴミ" autocomplete="off" aria-label="생활 문제 검색">
@@ -3559,7 +3769,7 @@
     </div>
 
     <!-- ---------- 하위탭 2 : 세제 구별표 ---------- -->
-    <div class="subpanel" id="p3care" role="tabpanel" aria-label="세제 구별표">
+    <div class="subpanel" id="p3care" role="tabpanel" aria-label="세제·생활용품">
     <p class="lede"><b>같은 「세제」인데 완전히 다른 것들.</b> 병에 적힌 한자만 보면 3초에 구별돼요. 내가 쓰는 제품은 별표 해두세요.</p>
 
     <div class="note danger">
@@ -3589,8 +3799,15 @@
     </div>
 
     <!-- ---------- 하위탭 2.5 : 입주 초기 필수템 ---------- -->
-    <div class="subpanel" id="p3movein" role="tabpanel" aria-label="입주 초기 필수템">
+    <div class="subpanel" id="p3movein" role="tabpanel" aria-label="입주 준비">
     <p class="lede"><b>이사 첫날, 짐 풀기 전에.</b> 일본 집은 벌레·냄새·곰팡이가 한국과 다르게 찾아와요. 100엔샵·니토리·드럭스토어에서 합쳐 5,000엔 안쪽으로 끝나는 것들이에요. 아래 일본어 이름을 그대로 보여주면 점원이 찾아줘요.</p>
+
+    <div class="calc-ctx" role="note">
+      <span class="cc-lbl">이사·고정비 계산</span>
+      <div class="cc-btns">
+        <button class="cc-btn" type="button" data-open-calc="rent">월세·공과금 계산기 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
 
     <div class="note danger">
       <b>순서가 중요해요:</b> ① 틈새·배수구·에어컨 호스 벌레 막이 → ② 욕실 곰팡이 훈연 1회 → ③ 환기구·후드 필터 달기 → ④ 그래도 짐 풀기. 짐을 다 푼 뒤에 하면 종이 상자에 탄 벌레·곰팡이를 같이 들이게 돼요.
@@ -3610,8 +3827,16 @@
     </div>
 
     <!-- ---------- 하위탭 3 : 가게·포인트 ---------- -->
-    <div class="subpanel" id="p3shop" role="tabpanel" aria-label="가게·포인트">
+    <div class="subpanel" id="p3shop" role="tabpanel" aria-label="쇼핑·절약">
       <p class="lede"><b>어디서 뭘 사야 할지 모를 때.</b> 목적별로 가는 가게와 인터넷 쇼핑, 그곳에서 포인트를 제대로 챙기는 법을 한 화면에 모았어요.</p>
+
+      <div class="calc-ctx" role="note">
+        <span class="cc-lbl">장보기·환율 계산</span>
+        <div class="cc-btns">
+          <button class="cc-btn" type="button" data-open-calc="fx">환율 계산기 <span aria-hidden="true">→</span></button>
+          <button class="cc-btn" type="button" data-open-calc="cost">한 달 생활비 계산기 <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
 
       <div class="note"><b>2026-12 확인.</b> 포인트 제도·할인일은 본사가 예고 없이 바꿔요. 결제 전에 매장 안내와 공식 앱 공지를 한 번 더 확인하세요. “포인트 N배”와 “N% 할인”은 다릅니다.</div>
 
@@ -3767,7 +3992,7 @@
         <p class="fine">メルカリ 수수료·조건은 2026-12 공식 도움말 기준이에요.</p>
       </div>
 
-      <div class="card">
+      <div class="card" id="pointGuide">
         <h2><span class="em">💳</span>마트·드럭스토어 포인트 조합</h2>
         <p class="sub">같은 가게라도 결제 방법 하나로 3~5%가 갈려요. 2026-12 기준.</p>
         <ul class="pt-list">
@@ -3858,97 +4083,276 @@
     </div>
   </section>
 
-  <!-- ============ TAB 5 : 생활비 계산기 ============ -->
-  <section class="panel" id="p5" aria-label="생활비">
+  <!-- ============ TAB 5 : 생활비 계산 (허브 + 계산기 5종) ============ -->
+  <section class="panel" id="p5" aria-label="생활비 계산">
     <button class="panel-back" type="button" data-back aria-label="이전 화면으로 돌아가기">← 이전으로</button>
-    <p class="lede"><b>슬라이더로 한 달 생활비를 맞춰보세요.</b> 아래 <b>도쿄 · 오사카 · 후쿠오카</b> 중 하나를 누르면 그 도시 평균으로 한 번에 맞춰져요. 카테고리별로 조금씩 움직이면 합계·비중·환산이 바로 바뀌고, 바꾼 값은 이 화면에 저장돼요.</p>
 
-    <div class="b-layout">
-      <div class="b-hero">
-        <p class="bh-kicker">한 달 생활비 합계</p>
-        <div class="bh-total" id="bTotalJpy">¥150,000</div>
-        <p class="bh-sub">약 <b id="bTotalKrw">₩1,231,500</b> · <span id="bRateLabel">100엔 = 821원</span></p>
+    <div class="calc-head">
+      <h2 class="calc-title">생활비 계산</h2>
+      <p class="lede"><b>일본 생활에 필요한 계산 5가지.</b> 환율·월세·한 달 생활비·알바 급여·세금을 한 곳에 모았어요. 아래 카드를 누르면 그 계산기가 바로 열리고, 입력한 값은 이 화면에 저장돼요.</p>
+    </div>
 
-        <div class="b-stack" id="bStack" aria-hidden="true"><i class="empty"></i></div>
-        <div class="b-legend" id="bLegend"></div>
+    <div class="calc-tabs" role="tablist" aria-label="생활비 계산 도구">
+      <button class="calc-tab" type="button" role="tab" id="ctab-fx" data-ctab="fx" aria-controls="cpanel-fx" aria-selected="false" tabindex="-1">
+        <span class="ct-ico" aria-hidden="true">💱</span>
+        <span class="ct-nm">환율 계산기</span>
+        <span class="ct-sub">100엔 = ?원</span>
+      </button>
+      <button class="calc-tab" type="button" role="tab" id="ctab-rent" data-ctab="rent" aria-controls="cpanel-rent" aria-selected="false" tabindex="-1">
+        <span class="ct-ico" aria-hidden="true">🏠</span>
+        <span class="ct-nm">월세·공과금 계산기</span>
+        <span class="ct-sub">고정비 + 초기 비용</span>
+      </button>
+      <button class="calc-tab" type="button" role="tab" id="ctab-cost" data-ctab="cost" aria-controls="cpanel-cost" aria-selected="true" tabindex="0">
+        <span class="ct-ico" aria-hidden="true">💴</span>
+        <span class="ct-nm">한 달 생활비 계산기</span>
+        <span class="ct-sub">도시 비교 · 슬라이더</span>
+      </button>
+      <button class="calc-tab" type="button" role="tab" id="ctab-job" data-ctab="job" aria-controls="cpanel-job" aria-selected="false" tabindex="-1">
+        <span class="ct-ico" aria-hidden="true">💼</span>
+        <span class="ct-nm">알바 급여 계산기</span>
+        <span class="ct-sub">다중 알바 · 주 28시간</span>
+      </button>
+      <button class="calc-tab" type="button" role="tab" id="ctab-tax" data-ctab="tax" aria-controls="cpanel-tax" aria-selected="false" tabindex="-1">
+        <span class="ct-ico" aria-hidden="true">🧮</span>
+        <span class="ct-nm">세금·공제 계산기</span>
+        <span class="ct-sub">所得税·住民税·年金</span>
+      </button>
+    </div>
 
-        <div class="b-rate">
+    <!-- ① 환율 계산기 -->
+    <div class="calc-panel" id="cpanel-fx" role="tabpanel" aria-labelledby="ctab-fx" hidden>
+      <div class="card calc-card">
+        <h2><span class="em">💱</span>환율 계산기</h2>
+        <p class="sub">100엔이 몇 원인지 넣고, 엔화(¥)나 원화(₩) 중 한쪽만 입력하면 반대쪽이 바로 바뀌어요.</p>
+        <div class="b-rate" style="margin-top:10px;padding-top:0;border-top:0">
           <div class="b-rate-head">
-            <label for="bRate">참고 환율</label>
+            <label for="bRate">기준 환율</label>
             <span>100엔 = <input type="number" id="bRate" inputmode="numeric" min="500" max="1500" step="1" aria-label="100엔당 원화 환율"> 원</span>
           </div>
-          <input type="range" class="bs-range" id="bRateRange" min="700" max="1200" step="1" aria-label="참고 환율 조절">
-          <p class="b-fine">기본값 821원은 2026-12-04 매매기준율(820.90원)이에요. 은행에서 바꿀 땐 수수료가 붙어 이보다 불리하고, 환율이 달라지면 직접 넣어주세요.</p>
+          <input type="range" class="bs-range" id="bRateRange" min="700" max="1200" step="1" aria-label="기준 환율 조절">
+          <p class="b-fine">참고 기준값 <b>100엔 = 827원</b> — 2026-12-24 한국수출입은행 고시 매매기준율(826.79원)을 반올림한 값이에요. 실시간 시세가 아니니 지금 환율과 다를 수 있고, 직접 바꿔서 넣어주세요. 은행에서 실제로 바꿀 땐 수수료·우대율이 붙어 이보다 불리해요.</p>
         </div>
-      </div>
-
-      <div class="b-main">
-        <div class="card" style="margin-top:0">
-          <h2><span class="em">🗾</span>지역 비교 · 도쿄 / 오사카 / 후쿠오카</h2>
-          <p class="sub">도시를 누르면 집세·공과금·식비·교통비와 최저시급이 그 도시 기준으로 맞춰져요.</p>
-          <div class="city-btns" id="bCityBtns"></div>
-          <div class="city-tbl-wrap">
-            <table class="city-tbl">
-              <thead><tr><th scope="col">도시</th><th scope="col">원룸 월세</th><th scope="col">최저시급</th><th scope="col">월 생활비</th></tr></thead>
-              <tbody id="bCityRows"></tbody>
-            </table>
-          </div>
-          <p class="city-note" id="bCityNote"></p>
-          <p class="b-fine">원룸 월세는 <b>총무성 令和5年 주택·토지통계조사</b>(2023-10, 20~29㎡ 평균, 관리비 별도)예요. 최저시급은 <b>厚生労働省 令和8年度 지역별 최저임금</b> — 도쿄·오사카 2026-10-01, 후쿠오카 2026-10-04 시행. 월 생활비는 이 앱 기준(집세+공과금+식비+간식+통신+교통+생활용품+기타) 합계고, 집세 외 항목은 3개 도시 통계가 따로 없어 이 앱에서 잡은 추정치예요. 2026년 포털 1K 모집가로는 도쿄 8만~9만 · 오사카 6만 · 후쿠오카 5.5만 수준이라 실제 계약은 더 높을 수 있어요.</p>
+        <div class="fx-grid">
+          <label class="fx-field" for="fxJpy"><span>엔화 (¥)</span><input type="number" id="fxJpy" inputmode="decimal" min="0" step="100" aria-label="엔화 금액"></label>
+          <button class="fx-swap" type="button" id="fxSwap" aria-label="엔화·원화 입력 방향 바꾸기">⇄</button>
+          <label class="fx-field" for="fxKrw"><span>원화 (₩)</span><input type="number" id="fxKrw" inputmode="decimal" min="0" step="1000" aria-label="원화 금액"></label>
         </div>
-
-        <div class="card">
-          <h2><span class="em">⚡</span>한 번에 맞춰보기</h2>
-          <p class="sub">도시 대신 생활 유형으로도 맞출 수 있어요. 아래 슬라이더로 내 숫자로 바꾸면 돼요.</p>
-          <div class="b-presets" id="bPresets"></div>
+        <p class="fx-eq" id="fxEq" aria-live="polite">¥10,000 = ₩82,700</p>
+        <div class="fx-quick" role="group" aria-label="엔화 금액 예시">
+          <button type="button" data-fx-jpy="1000">¥1,000</button>
+          <button type="button" data-fx-jpy="10000">¥10,000</button>
+          <button type="button" data-fx-jpy="50000">¥50,000</button>
+          <button type="button" data-fx-jpy="100000">¥100,000</button>
+          <button type="button" data-fx-jpy="300000">¥300,000</button>
         </div>
-
-        <div id="bSliders" aria-label="생활비 카테고리 슬라이더"></div>
-
-        <div class="card">
-          <h2><span class="em">💼</span>알바 수입과 비교</h2>
-          <p class="sub">유학생 알바는 여러 곳을 합쳐 주 28시간까지예요. 알바마다 이름·시급·근무 시간을 넣어보세요.</p>
-
-          <div class="b-jobs" id="bJobs" aria-label="알바 목록"></div>
-          <button class="b-job-add" type="button" id="bJobAdd">＋ 알바 추가</button>
-
-          <div class="b-jobs-sum" id="bJobsSum">
-            <div class="b-js-row" id="bHoursRow">
-              <span>주간 근무시간 합계</span>
-              <b><span id="bHoursSum">20</span>시간<small> / 28시간</small></b>
-            </div>
-            <div class="b-js-bar" id="bHoursBarWrap" aria-hidden="true"><i id="bHoursBar"></i></div>
-            <p class="b-jobs-warn" id="bJobsWarn" role="alert" hidden></p>
-            <div class="b-js-row b-js-inc">
-              <span>월 예상 수입 합계</span>
-              <b id="bIncome">¥111,000</b>
-            </div>
-          </div>
-
-          <div class="b-base">
-            <div class="b-slider-lbl"><span>비교 기준 금액</span><b>¥<span id="bBaseVal">111,000</span></b></div>
-            <input type="range" class="bs-range" id="bBaseRange" min="0" max="350000" step="5000" aria-label="비교 기준 금액 조절">
-            <div class="b-cmp">
-              <div class="b-cmp-row"><span>생활비</span><i class="cost" id="bCmpCost"></i><b id="bCmpCostV">¥150,000</b></div>
-              <div class="b-cmp-row"><span>기준 금액</span><i class="base" id="bCmpBase"></i><b id="bCmpBaseV">¥111,000</b></div>
-            </div>
-          </div>
-          <p class="b-diff plain" id="bDiff">알바 시급과 근무 시간을 넣으면 수입과 비교해 드려요.</p>
-          <p class="b-fine">알바별 시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 알바별 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>(1,000엔 단위)로 계산해 모두 더했어요. 유학생 자격외활동허가는 <b>여러 알바를 합쳐 주 28시간</b>이 상한이에요. 부모 지원까지 합친 금액으로 보고 싶으면 <b>비교 기준 금액</b>을 35만 엔까지 올려 비교해 보세요.</p>
-        </div>
-
-        <button class="b-reset" type="button" id="bReset">↺ 기본값으로 되돌리기</button>
-        <p class="b-fine">교통비에 通学定期(통학정기권)를 넣으면 생각보다 적게 나와요. 집세는 지역·기숙사·셰어하우스에 따라 크게 달라서 기본값을 낮게 잡았어요.</p>
-
-        <footer class="end">
-          <p class="credit">니혼메이트<br>생활비는 지역·주거 형태에 따라 크게 달라요. 참고용으로만 써주세요.</p>
-        </footer>
+        <p class="b-fine">환율은 영업일 하루 한 번 고시되는 기준 환율이라 주말·공휴일에는 직전 영업일 값 그대로예요. 여기서 바꾼 기준 환율은 <b>한 달 생활비 계산기</b>의 원화 환산에도 같이 쓰여요.</p>
       </div>
     </div>
+
+    <!-- ② 월세·공과금 계산기 -->
+    <div class="calc-panel" id="cpanel-rent" role="tabpanel" aria-labelledby="ctab-rent" hidden>
+      <div class="card calc-card">
+        <h2><span class="em">🏠</span>월세·공과금 계산기</h2>
+        <p class="sub">매달 나가는 집 고정비를 모아보고, 이사 들어갈 때 드는 초기 비용도 같이 계산해요. 도시를 누르면 집세 예시값이 바뀌어요.</p>
+        <div class="rent-city" role="group" aria-label="도시별 집세 예시">
+          <button type="button" data-rent-city="tokyo">도쿄<small>¥75,000</small></button>
+          <button type="button" data-rent-city="osaka">오사카<small>¥54,000</small></button>
+          <button type="button" data-rent-city="fukuoka">후쿠오카<small>¥47,000</small></button>
+        </div>
+        <div class="rent-fields">
+          <label class="rent-field" for="rnRent"><span>집세 (관리비 포함)</span><input type="number" id="rnRent" inputmode="numeric" min="0" max="500000" step="1000"><i>円</i></label>
+          <label class="rent-field" for="rnElec"><span>전기</span><input type="number" id="rnElec" inputmode="numeric" min="0" max="50000" step="500"><i>円</i></label>
+          <label class="rent-field" for="rnGas"><span>가스</span><input type="number" id="rnGas" inputmode="numeric" min="0" max="50000" step="500"><i>円</i></label>
+          <label class="rent-field" for="rnWater"><span>수도</span><input type="number" id="rnWater" inputmode="numeric" min="0" max="50000" step="500"><i>円</i></label>
+          <label class="rent-field" for="rnNet"><span>인터넷</span><input type="number" id="rnNet" inputmode="numeric" min="0" max="30000" step="500"><i>円</i></label>
+          <label class="rent-field" for="rnOther"><span>그 외 고정비</span><input type="number" id="rnOther" inputmode="numeric" min="0" max="100000" step="1000"><i>円</i></label>
+        </div>
+        <div class="rent-sum">
+          <div class="rs-row big"><span>한 달 고정비</span><b id="rnTotal">¥80,000</b></div>
+          <div class="rs-row"><span>원화로 약</span><b id="rnTotalKrw">₩661,600</b></div>
+          <div class="rs-row"><span>1년이면</span><b id="rnYear">¥960,000</b></div>
+          <div class="rs-bar" aria-hidden="true"><i id="rnBarRent"></i><i id="rnBarUtil"></i><i id="rnBarOther"></i></div>
+          <p class="rs-legend" id="rnLegend">집세 ¥65,000 · 공과금 ¥12,000 · 기타 ¥3,000</p>
+        </div>
+        <p class="b-fine">집세 기본값은 <b>총무성 令和5年 주택·토지통계조사</b>(2023-10, 20~29㎡ 평균, 관리비 별도)의 도시별 월세(도쿄23구 75,264 / 오사카시 53,842 / 후쿠오카시 46,656원)를 반올림한 값이고, 여기서는 관리비까지 포함한 금액으로 봐요. 전기·가스·수도·인터넷 기본값은 도시별 공식 통계가 없어 <b>이 앱에서 잡은 예시값</b>(2026-12 확인)이라 실제 계약서·청구서 금액으로 바꿔주세요.</p>
+      </div>
+
+      <div class="card calc-card">
+        <h2><span class="em">🧾</span>입주 초기 비용 계산</h2>
+        <p class="sub">계약할 때 한 번에 나가는 돈이에요. 아래 기본값은 관행·예시이고 계약서 조건에 맞게 바꿔주세요.</p>
+        <div class="rent-fields">
+          <label class="rent-field" for="rnDeposit"><span>敷金 (보증금)</span><input type="number" id="rnDeposit" inputmode="decimal" min="0" max="6" step="0.5"><i>개월</i></label>
+          <label class="rent-field" for="rnKeyMoney"><span>礼金</span><input type="number" id="rnKeyMoney" inputmode="decimal" min="0" max="6" step="0.5"><i>개월</i></label>
+          <label class="rent-field" for="rnAgency"><span>仲介手数料</span><input type="number" id="rnAgency" inputmode="decimal" min="0" max="1.1" step="0.05"><i>개월</i></label>
+          <label class="rent-field" for="rnGuarantee"><span>保証会社</span><input type="number" id="rnGuarantee" inputmode="decimal" min="0" max="2" step="0.1"><i>개월</i></label>
+          <label class="rent-field" for="rnFire"><span>火災保険</span><input type="number" id="rnFire" inputmode="numeric" min="0" max="100000" step="1000"><i>円</i></label>
+          <label class="rent-field" for="rnLock"><span>鍵交換</span><input type="number" id="rnLock" inputmode="numeric" min="0" max="100000" step="1000"><i>円</i></label>
+          <label class="rent-field" for="rnMove"><span>引越し 비용</span><input type="number" id="rnMove" inputmode="numeric" min="0" max="500000" step="5000"><i>円</i></label>
+        </div>
+        <div class="rent-sum">
+          <div class="rs-row big"><span>입주 초기 비용 합계</span><b id="rnInitTotal">¥263,250</b></div>
+          <div class="rs-row"><span>원화로 약</span><b id="rnInitKrw">₩2,177,078</b></div>
+          <p class="rs-note" id="rnInitNote">집세 몇 개월 치인지도 같이 보여드려요.</p>
+        </div>
+        <p class="b-fine"><b>仲介手数料</b>는 주거 임대차 중개에서 임차인 한쪽에 받을 수 있는 상한이 <b>賃料 0.55개월</b>(賃料 1개월 × 1.1배의 절반, 消費税 10% 포함)이에요 — 宅地建物取引業法 報酬告示(国土交通省告示, 令和6年6月21日改正). 敷金(보증금)은 나갈 때 原状回復 비용·미납 집세를 빼고 일부 또는 전액 돌려받을 수 있어요. 礼金·保証会社·火災保険·鍵交換은 관행에 따라 있고 없고가 달라요(전국 일률 아님).</p>
+      </div>
+    </div>
+
+    <!-- ③ 한 달 생활비 계산기 -->
+    <div class="calc-panel" id="cpanel-cost" role="tabpanel" aria-labelledby="ctab-cost">
+      <div class="b-layout">
+        <div class="b-hero">
+          <p class="bh-kicker">한 달 생활비 계산기 · 합계</p>
+          <div class="bh-total" id="bTotalJpy">¥150,000</div>
+          <p class="bh-sub">약 <b id="bTotalKrw">₩1,240,500</b> · <span id="bRateLabel">100엔 = 827원</span></p>
+
+          <div class="b-stack" id="bStack" aria-hidden="true"><i class="empty"></i></div>
+          <div class="b-legend" id="bLegend"></div>
+
+          <div class="b-rate">
+            <div class="b-rate-head">
+              <span>환율 적용</span>
+              <button class="b-rate-go" type="button" data-open-calc="fx">환율 바꾸기 →</button>
+            </div>
+            <p class="b-fine">참고 환율 기본값 827원은 2026-12-24 한국수출입은행 고시 매매기준율(826.79원)을 반올림한 값이에요. 환율이 달라지면 <b>환율 계산기</b>에서 직접 바꿀 수 있어요.</p>
+          </div>
+        </div>
+
+        <div class="b-main">
+          <div class="card" style="margin-top:0">
+            <h2><span class="em">🗾</span>지역 비교 · 도쿄 / 오사카 / 후쿠오카</h2>
+            <p class="sub">도시를 누르면 집세·공과금·식비·교통비와 최저시급이 그 도시 기준으로 맞춰져요.</p>
+            <div class="city-btns" id="bCityBtns"></div>
+            <div class="city-tbl-wrap">
+              <table class="city-tbl">
+                <thead><tr><th scope="col">도시</th><th scope="col">원룸 월세</th><th scope="col">최저시급</th><th scope="col">월 생활비</th></tr></thead>
+                <tbody id="bCityRows"></tbody>
+              </table>
+            </div>
+            <p class="city-note" id="bCityNote"></p>
+            <p class="b-fine">원룸 월세는 <b>총무성 令和5年 주택·토지통계조사</b>(2023-10, 20~29㎡ 평균, 관리비 별도)예요. 최저시급은 <b>厚生労働省 令和8年度 지역별 최저임금</b> — 도쿄·오사카 2026-10-01, 후쿠오카 2026-10-04 시행. 월 생활비는 이 앱 기준(집세+공과금+식비+간식+통신+교통+생활용품+기타) 합계고, 집세 외 항목은 3개 도시 통계가 따로 없어 이 앱에서 잡은 추정치예요. 2026년 포털 1K 모집가로는 도쿄 8만~9만 · 오사카 6만 · 후쿠오카 5.5만 수준이라 실제 계약은 더 높을 수 있어요.</p>
+          </div>
+
+          <div class="card">
+            <h2><span class="em">⚡</span>한 번에 맞춰보기</h2>
+            <p class="sub">도시 대신 생활 유형으로도 맞출 수 있어요. 아래 슬라이더로 내 숫자로 바꾸면 돼요.</p>
+            <div class="b-presets" id="bPresets"></div>
+          </div>
+
+          <div id="bSliders" aria-label="생활비 카테고리 슬라이더"></div>
+
+          <div class="calc-next">
+            <button class="calc-link-btn" type="button" data-open-calc="job">
+              <span class="clb-t"><b>알바 급여 계산기로 수입과 비교하기</b><small>알바 시급·시간을 넣고 얼마가 남는지 확인</small></span>
+              <span class="clb-go" aria-hidden="true">→</span>
+            </button>
+            <button class="calc-link-btn" type="button" data-open-calc="rent">
+              <span class="clb-t"><b>월세·공과금 계산기</b><small>집 고정비와 입주 초기 비용 따로 보기</small></span>
+              <span class="clb-go" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <button class="b-reset" type="button" id="bReset">↺ 기본값으로 되돌리기</button>
+          <p class="b-fine">교통비에 通学定期(통학정기권)를 넣으면 생각보다 적게 나와요. 집세는 지역·기숙사·셰어하우스에 따라 크게 달라서 기본값을 낮게 잡았어요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 알바 급여 계산기 -->
+    <div class="calc-panel" id="cpanel-job" role="tabpanel" aria-labelledby="ctab-job" hidden>
+      <div class="card calc-card">
+        <h2><span class="em">💼</span>알바 급여 계산기</h2>
+        <p class="sub">유학생 알바는 여러 곳을 합쳐 주 28시간까지예요. 알바마다 이름·시급·근무 시간을 넣으면 월 예상 수입과 28시간 초과 여부를 바로 보여드려요.</p>
+
+        <div class="b-jobs" id="bJobs" aria-label="알바 목록"></div>
+        <button class="b-job-add" type="button" id="bJobAdd">＋ 알바 추가</button>
+
+        <div class="b-jobs-sum" id="bJobsSum">
+          <div class="b-js-row" id="bHoursRow">
+            <span>주간 근무시간 합계</span>
+            <b><span id="bHoursSum">20</span>시간<small> / 28시간</small></b>
+          </div>
+          <div class="b-js-bar" id="bHoursBarWrap" aria-hidden="true"><i id="bHoursBar"></i></div>
+          <p class="b-jobs-warn" id="bJobsWarn" role="alert" hidden></p>
+          <div class="b-js-row b-js-inc">
+            <span>월 예상 수입 합계</span>
+            <b id="bIncome">¥111,000</b>
+          </div>
+        </div>
+
+        <p class="b-fine">알바별 시급 기본값 1,280엔은 <b>도쿄 최저임금</b>(2026-10-01 시행)이에요. 오사카 1,231엔(2026-10-01) · 후쿠오카 1,114엔(2026-10-04)이니 실제 시급으로 바꿔주세요. 알바별 월 수입은 <b>주 근무 × 52주 ÷ 12개월</b>(1,000엔 단위)로 계산해 모두 더했어요. 유학생 자격외활동허가는 <b>여러 알바를 합쳐 주 28시간</b>이 상한이에요.</p>
+
+        <div class="calc-next">
+          <button class="calc-link-btn" type="button" data-open-calc="tax">
+            <span class="clb-t"><b>세금·공제 계산기</b><small>연간 소득으로 소득세·住民税·국민연금을 간이 계산</small></span>
+            <span class="clb-go" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card calc-card">
+        <h2><span class="em">⚖️</span>알바 수입과 생활비 비교</h2>
+        <p class="sub">알바 수입과 한 달 생활비를 나란히 놓고 얼마가 남는지 봐요. 생활비는 <b>한 달 생활비 계산기</b>에서 입력한 금액이에요.</p>
+        <div class="b-base" style="margin-top:0;padding-top:0;border-top:0">
+          <div class="b-slider-lbl"><span>비교 기준 금액</span><b>¥<span id="bBaseVal">111,000</span></b></div>
+          <input type="range" class="bs-range" id="bBaseRange" min="0" max="350000" step="5000" aria-label="비교 기준 금액 조절">
+          <div class="b-cmp">
+            <div class="b-cmp-row"><span>생활비</span><i class="cost" id="bCmpCost"></i><b id="bCmpCostV">¥150,000</b></div>
+            <div class="b-cmp-row"><span>기준 금액</span><i class="base" id="bCmpBase"></i><b id="bCmpBaseV">¥111,000</b></div>
+          </div>
+        </div>
+        <p class="b-diff plain" id="bDiff">알바 시급과 근무 시간을 넣으면 수입과 비교해 드려요.</p>
+        <p class="b-fine">부모 지원까지 합친 금액으로 보고 싶으면 <b>비교 기준 금액</b>을 35만 엔까지 올려 비교해 보세요.</p>
+        <div class="calc-next">
+          <button class="calc-link-btn" type="button" data-open-calc="cost">
+            <span class="clb-t"><b>한 달 생활비 계산기</b><small>슬라이더로 생활비 조정하기</small></span>
+            <span class="clb-go" aria-hidden="true">→</span>
+          </button>
+          <button class="calc-link-btn" type="button" data-open-calc="fx">
+            <span class="clb-t"><b>환율 계산기</b><small>엔화 수입을 원화로 바꿔보기</small></span>
+            <span class="clb-go" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ 세금·공제 계산기 -->
+    <div class="calc-panel" id="cpanel-tax" role="tabpanel" aria-labelledby="ctab-tax" hidden>
+      <div class="card calc-card">
+        <h2><span class="em">🧮</span>세금·공제 계산기</h2>
+        <p class="sub">알바(급여) 수입만 있는 유학생 기준으로 <b>연간 소득세·住民税·국민연금</b>을 간이로 계산해요. <b>令和8年(2026年)分</b> 공식 기준이고, 결과는 <b>참고용 추정치</b>예요.</p>
+        <div class="tax-top">
+          <label class="tax-field" for="taxIncome"><span>연간 알바 수입 (세전, 給与収入)</span><input type="number" id="taxIncome" inputmode="numeric" min="0" max="10000000" step="10000"><i>円</i></label>
+          <button class="tax-load" type="button" id="taxFromJob">알바 급여 계산기 월 수입 × 12 불러오기</button>
+        </div>
+        <div class="tax-checks">
+          <label class="tax-chk"><input type="checkbox" id="taxStudent" checked><span>학생이에요 (勤労学生控除 27万円 적용 대상 확인)</span></label>
+          <label class="tax-chk"><input type="checkbox" id="taxAge20" checked><span>20세 이상이에요 (国民年金の対象)</span></label>
+          <label class="tax-chk"><input type="checkbox" id="taxPensionExempt" checked><span>国民年金の学生納付特例を申請했어요 (保険料の納付は猶予)</span></label>
+        </div>
+        <div class="tax-res" id="taxRes" aria-live="polite">
+          <div class="tr-row"><span>給与所得 (수입 − 給与所得控除)</span><b id="txSalary">¥0</b></div>
+          <div class="tr-row"><span>所得控除 合計 (基礎控除＋勤労学生控除)</span><b id="txDeduct">¥0</b></div>
+          <div class="tr-row"><span>課税所得 (所得税)</span><b id="txTaxable">¥0</b></div>
+          <div class="tr-row key"><span>所得税 ＋ 復興特別所得税</span><b id="txIncomeTax">¥0</b></div>
+          <div class="tr-row"><span>住民税 (均等割＋所得割 · 令和9年度分)</span><b id="txResident">¥0</b></div>
+          <div class="tr-row"><span>国民年金 (令和8年度)</span><b id="txPension">¥0</b></div>
+          <div class="tr-row total"><span>수령액 (세금·연금 공제 후, 국민건강보험료 제외)</span><b id="txNet">¥0</b></div>
+        </div>
+        <div class="tax-walls" id="taxWalls"></div>
+        <p class="b-fine"><b>근거·기준연도(令和8年 / 2026年):</b> 国税庁 No.1199 基礎控除(令和8年分: 合計所得 132万円以下 → 104万円) · 給与所得控除 最低保障額 74万円(令和8・9年分 · 国税庁 令和8年度税制改正) · No.1175 勤労学生控除 27万円(合計所得 89万円以下, 令和8年分) · No.2260 所得税の税率(5%〜) · 復興特別所得税 2.1% · No.1800. 総務省 令和8年度地方税制改正: 個人住民税 給与所得控除 74万円(令和9年度分) · 非課税限度額 119万円(単身・1級地, 令和9年度分) · 基礎控除 43万円 · 所得割 10% · 均等割 5,000円＋森林環境税 1,000円 · 勤労学生控除 26万円. 日本年金機構: 令和8年度 国民年金保険料 月17,920円(年215,040円) · 学生納付特例制度. 厚生労働省·日本年金機構: 19歳以上23歳未満の被保険者認定 年間収入要件 150万円未満(令和7年10月1日〜適用).</p>
+        <p class="b-fine"><b>한계:</b> 국민건강보험료(자치단체별로 달라 미포함)·生命保険料控除 등 각종 공제·勤務先の事情·扶養の事情은 넣지 않은 간이 계산이에요. 住民税는 전년 소득 기준(令和8年 수입 → 令和9年度課税)이라 실제 고지 시기·금액과 다를 수 있고, 均等割·非課税限度額은 자치단체·級地에 따라 달라요(예: 柏市 106.5万円). 所得税는 年末調整·確定申告で 정산돼요. 정확한 세액은 세무서·자치단체·학교에 확인하세요.</p>
+      </div>
+    </div>
+
+    <footer class="end">
+      <p class="credit">니혼메이트<br>생활비·세금은 지역·주거 형태·개인 상황에 따라 크게 달라요. 참고용으로만 써주세요.</p>
+    </footer>
   </section>
 
   <!-- ============ TAB 4 : 커뮤니티 ============ -->
-  <section class="panel" id="p4" aria-label="꿀팁 커뮤니티">
+  <section class="panel" id="p4" aria-label="유학생 커뮤니티">
     <p class="lede"><b>직접 겪은 걸 남겨주세요.</b> 여러분이 하나하나 작성해 주실수록 니혼메이트가 더 풍성해지고, 다음에 오는 분들에게 큰 도움이 돼요.</p>
 
     <button class="compose-toggle" id="composeToggle" type="button">＋ 꿀팁 쓰기</button>
@@ -3961,7 +4365,7 @@
       <div class="field" style="margin-bottom:9px">
         <label for="cCat">분류</label>
         <select id="cCat">
-          <option value="airport">✈️ 입국·알바</option>
+          <option value="airport">✈️ 일본 정착·알바</option>
           <option value="med">💊 약·병원</option>
           <option value="care">🧴 마트·세제</option>
           <option value="life">🍙 생활꿀팁</option>
@@ -3996,7 +4400,7 @@
 
     <div class="chips" role="group" aria-label="커뮤니티 분류">
       <button class="chip" data-c="all" aria-pressed="true">전체</button>
-      <button class="chip" data-c="airport" aria-pressed="false">✈️ 입국·알바</button>
+      <button class="chip" data-c="airport" aria-pressed="false">✈️ 일본 정착·알바</button>
       <button class="chip" data-c="med" aria-pressed="false">💊 약·병원</button>
       <button class="chip" data-c="care" aria-pressed="false">🧴 마트·세제</button>
       <button class="chip" data-c="life" aria-pressed="false">🍙 생활꿀팁</button>
@@ -4083,16 +4487,16 @@
   <!-- ============ 세제 상세 페이지 ============ -->
   <section id="careDetail" aria-label="세제 상세 정보">
     <div class="detail-bar">
-      <button class="back-btn" type="button" id="careBack">← 세제 구별표</button>
+      <button class="back-btn" type="button" id="careBack">← 세제·생활용품</button>
       <span class="detail-bar-name" id="careBarName"></span>
     </div>
     <div id="careBody"></div>
   </section>
 
   <!-- ============ ✈️ 입국 상세 (출국 전 할 일 · 일본 3대장) ============ -->
-  <section id="p1Detail" aria-label="입국 가이드 상세">
+  <section id="p1Detail" aria-label="일본 정착 가이드 상세">
     <div class="detail-bar">
-      <button class="back-btn" type="button" id="p1Back">← 입국 가이드</button>
+      <button class="back-btn" type="button" id="p1Back">← 일본 정착 가이드</button>
       <span class="detail-bar-name" id="p1BarName"></span>
     </div>
 
@@ -4289,6 +4693,14 @@
             </div>
           </div>
           <p class="pat-foot">두 패턴 모두 <b>일본 은행 통장</b>이 필요해요 — 집세·공과금 이체용.</p>
+        </div>
+
+        <div class="calc-ctx" role="note">
+          <span class="cc-lbl">송금·생활비 계산</span>
+          <div class="cc-btns">
+            <button class="cc-btn" type="button" data-open-calc="fx">환율 계산기 <span aria-hidden="true">→</span></button>
+            <button class="cc-btn" type="button" data-open-calc="cost">한 달 생활비 계산기 <span aria-hidden="true">→</span></button>
+          </div>
         </div>
 
         <div class="note"><b>한 줄 결론.</b> 도착 직후는 트래블월렛·트래블로그, 계좌를 만든 뒤엔 MOIN·Wise로 필요한 만큼만.</div>
@@ -4988,15 +5400,15 @@
     <p class="bug-lbl">어느 화면인가요?</p>
     <select class="bug-sel" id="bugPage" aria-label="화면 선택">
       <option value="홈">홈</option>
-      <option value="입국·3대장">입국·3대장</option>
-      <option value="약">약</option>
-      <option value="생활·세제·가게">생활·세제·가게</option>
-      <option value="생활비">생활비</option>
-      <option value="꿀팁">꿀팁</option>
+      <option value="일본 정착">일본 정착</option>
+      <option value="일본 약 가이드">일본 약 가이드</option>
+      <option value="생활 문제 해결·세제·생활용품·쇼핑·절약">생활 문제 해결·세제·생활용품·쇼핑·절약</option>
+      <option value="생활비 계산">생활비 계산</option>
+      <option value="유학생 커뮤니티">유학생 커뮤니티</option>
     </select>
 
     <p class="bug-lbl">자세히 적어주세요</p>
-    <textarea id="bugText" placeholder="예) ゆうちょ 계좌는 6개월이 아니라 3개월 조건이에요. / 입국 탭 3번 카드가 안 눌려요."></textarea>
+    <textarea id="bugText" placeholder="예) ゆうちょ 계좌는 6개월이 아니라 3개월 조건이에요. / 일본 정착 탭 3번 카드가 안 눌려요."></textarea>
 
     <div class="bug-actions">
       <button class="bug-send" type="button" id="bugSend">제보 보내기</button>
@@ -5428,6 +5840,163 @@
       return;
     }
     if(commPop && !commPop.hidden && !t.closest('#commPop') && !t.closest('#commBtn')){ closeCommPop(); }
+  });
+
+  /* ---------- 생활비 계산 허브 탭 전환 · 관련 페이지에서 바로 열기 (2026-12-28) ---------- */
+  var CALC_TAB_KEYS = ['fx', 'rent', 'cost', 'job', 'tax'];
+  var curCalcTab = 'cost';
+  function showCalcTab(key, focusTab){
+    if(CALC_TAB_KEYS.indexOf(key) < 0) key = 'cost';
+    curCalcTab = key;
+    var tabs = document.querySelectorAll('#p5 .calc-tab');
+    Array.prototype.forEach.call(tabs, function(b){
+      var on = b.getAttribute('data-ctab') === key;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+      if(on && focusTab){ try{ b.focus({ preventScroll: true }); }catch(e){} }
+    });
+    var pans = document.querySelectorAll('#p5 .calc-panel');
+    Array.prototype.forEach.call(pans, function(p){
+      if(p.id === 'cpanel-' + key){ p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+    });
+  }
+  function openCalc(key){
+    resetTopViews();
+    closeCommPop();
+    closeNavDrawer(false);
+    showTab('p5');
+    showCalcTab(key || 'cost');
+    syncTopNav();
+    window.scrollTo(0, 0);
+  }
+  (function initCalcTabs(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('#p5 .calc-tab'));
+    if(!tabs.length) return;
+    tabs.forEach(function(b, idx){
+      b.addEventListener('click', function(){ showCalcTab(b.getAttribute('data-ctab'), false); });
+      b.addEventListener('keydown', function(e){
+        if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        var nx = idx;
+        if(e.key === 'ArrowRight') nx = (idx + 1) % tabs.length;
+        else if(e.key === 'ArrowLeft') nx = (idx + tabs.length - 1) % tabs.length;
+        else if(e.key === 'Home') nx = 0;
+        else nx = tabs.length - 1;
+        showCalcTab(tabs[nx].getAttribute('data-ctab'), true);
+      });
+    });
+    showCalcTab(curCalcTab, false);
+  })();
+
+  /* ---------- 전체 메뉴 드로어 하위 항목 이동 (2026-12-28) ---------- */
+  function scrollToSel(sel, block){
+    setTimeout(function(){
+      var el = (typeof sel === 'string') ? document.querySelector(sel) : sel;
+      if(el && el.scrollIntoView){ try{ el.scrollIntoView({ behavior: 'smooth', block: block || 'start' }); }catch(e){ el.scrollIntoView(); } }
+    }, 140);
+  }
+  function goLifeFilter(cat, cardId){
+    resetTopViews();
+    showTab('p3');
+    showSub('fix');
+    if(lifeQ && lifeQ.value){ lifeQ.value = ''; }
+    lifeQuery = '';
+    if(lifeClear){ lifeClear.hidden = true; }
+    var chip = document.querySelector('#lifeChips .chip[data-l="' + cat + '"]');
+    if(chip){ chip.click(); } else { renderLife(); }
+    if(cardId){
+      scrollToSel('.fix-card[data-id="' + cardId + '"]', 'center');
+    }
+  }
+  function goSubPanel(sub, scrollSel){
+    resetTopViews();
+    showTab('p3');
+    showSub(sub);
+    if(scrollSel){ scrollToSel(scrollSel, 'start'); }
+  }
+  function drawerGo(key){
+    closeCommPop();
+    closeNavDrawer(false);
+    resetTopViews();
+    if(key === 'home'){ goHome(); syncTopNav(); return; }
+    if(key === 'search'){ openSearchWithFocus(); return; }
+    if(key === 'mypage'){ openMyPage(); syncTopNav(); return; }
+    if(key === 'favorites'){
+      openMyPage(); syncTopNav();
+      scrollToSel('#myBody .mp-stats', 'start');
+      return;
+    }
+    if(key === 'calc'){ openCalc('cost'); return; }
+    if(key === 'comm-tips'){ openTips(); syncTopNav(); return; }
+    if(key === 'comm-qna'){ openQna(); syncTopNav(); return; }
+    if(key === 'comm-reviews'){
+      communityFilter = 'care';
+      var chips = document.querySelectorAll('#p4 .chip');
+      for(var i = 0; i < chips.length; i++){ chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-c') === 'care' ? 'true' : 'false'); }
+      openTips();
+      if(typeof renderPosts === 'function'){ renderPosts(); }
+      if(typeof renderTipReviews === 'function'){ renderTipReviews(); }
+      scrollToSel('#tipRevCards', 'start');
+      return;
+    }
+    if(key.indexOf('p1-') === 0){
+      if(key === 'p1-address'){ goP1View('address', '3'); syncTopNav(); return; }
+      if(key === 'p1-pass'){ goP1View('commuterPass', '3'); syncTopNav(); return; }
+      resetTopViews();
+      showTab('p1');
+      if(key === 'p1-pre'){ setStage('1', true); window.scrollTo(0, 0); }
+      else if(key === 'p1-airport'){ setStage('2', true); window.scrollTo(0, 0); }
+      else if(key === 'p1-card'){
+        setStage('2', true);
+        var h = document.querySelector('#stPanel2 [aria-controls="airCardBody"]');
+        if(h){ var c = h.closest('.prep-card'); if(c && !c.classList.contains('open')){ h.click(); } }
+        scrollToSel('#stPanel2 [aria-controls="airCardBody"]', 'center');
+      }
+      else if(key === 'p1-triple'){ setStage('3', true); window.scrollTo(0, 0); }
+      else if(key === 'p1-job'){
+        setStage('1', true);
+        setPrepJob(true);
+        scrollToSel('#prepJob', 'center');
+      }
+      syncTopNav();
+      return;
+    }
+    if(key.indexOf('life-') === 0){
+      if(key === 'life-trash'){ goLifeFilter('trash', null); }
+      else if(key === 'life-home'){ goLifeFilter('home', null); }
+      else if(key === 'life-mail'){ goLifeFilter('all', 'mail-terms'); }
+      else if(key === 'life-care'){ goSubPanel('care', null); }
+      else if(key === 'life-movein'){ goSubPanel('movein', null); }
+      syncTopNav();
+      return;
+    }
+    if(key.indexOf('shop-') === 0){
+      if(key === 'shop-goods'){ goSubPanel('care', '#carelist'); syncTopNav(); return; }
+      resetTopViews();
+      showTab('p3');
+      showSub('shop');
+      if(key === 'shop-point'){ scrollToSel('#pointGuide', 'start'); }
+      else if(key === 'shop-online'){ scrollToSel('#onlineShop', 'start'); }
+      syncTopNav();
+      return;
+    }
+    if(key.indexOf('med-') === 0){
+      resetTopViews();
+      showTab('p2');
+      if(key === 'med-search'){ scrollToSel('#medChips', 'start'); }
+      else if(key === 'med-grade'){ scrollToSel('#medGrade', 'start'); }
+      else if(key === 'med-kr'){ openKrBanner(); }
+      syncTopNav();
+      return;
+    }
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest) return;
+    var dn = t.closest('[data-dnav]');
+    if(dn){ e.preventDefault(); drawerGo(dn.getAttribute('data-dnav')); return; }
+    var oc = t.closest('[data-open-calc]');
+    if(oc){ e.preventDefault(); openCalc(oc.getAttribute('data-open-calc')); return; }
   });
 
   /* 폭이 모자라면(글꼴 차이 등) 한 줄 메뉴를 숨기고 햄버거로 바꿉니다 */
@@ -6990,7 +7559,7 @@
           '<ul class="rev-list" id="cRevList"><li class="rev-empty">후기를 불러오는 중…</li></ul>'+
         '</div>'+
       '</div>'+
-      '<button class="d-back-big" type="button" id="cBack2">← 세제 구별표로 돌아가기</button>';
+      '<button class="d-back-big" type="button" id="cBack2">← 세제·생활용품으로 돌아가기</button>';
   }
 
   function openCareDetail(mk, from){
@@ -6998,7 +7567,7 @@
     if(!it || !careDetail || !careBody) return;
     careFrom = (from === 'mypage') ? 'mypage' : (from === 'tips' ? 'tips' : 'list');
     if(careFrom === 'mypage'){ document.body.classList.remove('mypage-open'); }
-    if(careBack){ careBack.textContent = careFrom === 'mypage' ? '← 마이페이지로' : (careFrom === 'tips' ? '← 꿀팁으로' : '← 세제 구별표'); }
+    if(careBack){ careBack.textContent = careFrom === 'mypage' ? '← 마이페이지로' : (careFrom === 'tips' ? '← 꿀팁으로' : '← 세제·생활용품'); }
     if(!document.body.classList.contains('care-open')){
       careScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
     }
@@ -7020,13 +7589,13 @@
     document.body.classList.remove('care-open');
     if(careFrom === 'mypage'){
       careFrom = 'list';
-      if(careBack){ careBack.textContent = '← 세제 구별표'; }
+      if(careBack){ careBack.textContent = '← 세제·생활용품'; }
       openMyPage(true);
       return;
     }
     if(careFrom === 'tips'){
       careFrom = 'list';
-      if(careBack){ careBack.textContent = '← 세제 구별표'; }
+      if(careBack){ careBack.textContent = '← 세제·생활용품'; }
       showTab('p4', true);
       try { if(typeof renderTipReviews === 'function'){ renderTipReviews(); } } catch(e){}
       if(!skipRestore){ window.scrollTo(0, careScroll); }
@@ -8417,7 +8986,7 @@
 
   /* ---------- community ---------- */
   var CATS = {
-    airport:{ label:'✈️ 입국·알바', cls:'c-airport' },
+    airport:{ label:'✈️ 일본 정착·알바', cls:'c-airport' },
     med:{ label:'💊 약·병원', cls:'c-med' },
     care:{ label:'🧴 마트·세제', cls:'c-care' },
     life:{ label:'🍙 생활꿀팁', cls:'c-life' }
@@ -10324,7 +10893,7 @@
       { id:'snack', label:'간식',           color:'#E4796F' },
       { id:'etc',   label:'통신·교통·기타', color:'#8A7BD8' }
     ];
-    var B_DEF = { rate:821, wage:1280, hours:20 };
+    var B_DEF = { rate:827, wage:1280, hours:20 };
     var B_RATE_MIN = 500, B_RATE_MAX = 1500;
     var B_BASE_MAX = 350000, B_BASE_STEP = 5000;
     var B_PRESETS = [
@@ -10678,6 +11247,7 @@
         diffEl.className = 'b-diff ng';
         diffEl.innerHTML = '기준 금액 <b>¥'+fmt(val.base)+'</b> → <b>¥'+fmt(-diff)+'</b> 모자라요';
       }
+      if(typeof paintCalcLinked === 'function'){ paintCalcLinked(); }
       paintHome();
     }
 
@@ -10901,6 +11471,292 @@
         showToast('기본값으로 되돌렸어요');
       });
     }
+
+    /* ---------- ① 환율 계산기 · ② 월세·공과금 계산기 · ⑤ 세금·공제 계산기 (2026-12-28) ---------- */
+    var fxJpyEl = document.getElementById('fxJpy');
+    var fxKrwEl = document.getElementById('fxKrw');
+    var fxEqEl = document.getElementById('fxEq');
+    var fxDir = 'jpy';
+    function fxLoadJpy(){
+      var raw = LS.get('calc.fx.jpy');
+      var v = parseFloat(raw);
+      return (raw === null || raw === '' || isNaN(v)) ? 10000 : Math.max(0, v);
+    }
+    function paintFxEq(jpy, krwVal){
+      if(!fxEqEl) return;
+      fxEqEl.innerHTML = '¥' + fmt(jpy) + ' = <b>₩' + fmt(krwVal) + '</b> · 1엔 = ' + (val.rate / 100).toFixed(2) + '원';
+    }
+    function setFxFromJpy(jpy, skipSave){
+      if(!fxJpyEl || !fxKrwEl) return;
+      fxDir = 'jpy';
+      jpy = Math.max(0, jpy);
+      if(document.activeElement !== fxJpyEl){ fxJpyEl.value = Math.round(jpy); }
+      var k = Math.round(jpy * val.rate / 100);
+      if(document.activeElement !== fxKrwEl){ fxKrwEl.value = k; }
+      if(!skipSave){ LS.set('calc.fx.jpy', String(Math.round(jpy))); }
+      paintFxEq(jpy, k);
+    }
+    function setFxFromKrw(krwVal){
+      if(!fxJpyEl || !fxKrwEl) return;
+      fxDir = 'krw';
+      krwVal = Math.max(0, krwVal);
+      var j = krwVal * 100 / val.rate;
+      if(document.activeElement !== fxJpyEl){ fxJpyEl.value = Math.round(j); }
+      paintFxEq(j, krwVal);
+    }
+    function paintFx(){
+      if(!fxJpyEl || !fxKrwEl) return;
+      if(fxDir === 'krw' && fxKrwEl.value !== ''){
+        var k = parseFloat(fxKrwEl.value) || 0;
+        var j = Math.round(k * 100 / val.rate);
+        if(document.activeElement !== fxJpyEl){ fxJpyEl.value = j; }
+        paintFxEq(j, k);
+      } else {
+        var jv = fxJpyEl.value === '' ? 0 : (parseFloat(fxJpyEl.value) || 0);
+        var kv = Math.round(jv * val.rate / 100);
+        if(document.activeElement !== fxKrwEl){ fxKrwEl.value = kv; }
+        paintFxEq(jv, kv);
+      }
+    }
+    if(fxJpyEl && fxKrwEl){
+      fxJpyEl.addEventListener('input', function(){
+        if(fxJpyEl.value === '') return;
+        setFxFromJpy(parseFloat(fxJpyEl.value) || 0);
+      });
+      fxKrwEl.addEventListener('input', function(){
+        if(fxKrwEl.value === '') return;
+        fxDir = 'krw';
+        var k = parseFloat(fxKrwEl.value) || 0;
+        var j = k * 100 / val.rate;
+        if(document.activeElement !== fxJpyEl){ fxJpyEl.value = Math.round(j); }
+        paintFxEq(j, k);
+      });
+      var fxSwapEl = document.getElementById('fxSwap');
+      if(fxSwapEl){
+        fxSwapEl.addEventListener('click', function(){
+          if(fxDir === 'jpy'){ setFxFromKrw(parseFloat(fxKrwEl.value) || 0); try{ fxKrwEl.focus(); }catch(e){} }
+          else { var j = parseFloat(fxJpyEl.value) || 0; setFxFromJpy(j); try{ fxJpyEl.focus(); }catch(e){} }
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('[data-fx-jpy]'), function(b){
+        b.addEventListener('click', function(){
+          var j = parseFloat(b.getAttribute('data-fx-jpy')) || 0;
+          fxJpyEl.value = j;
+          setFxFromJpy(j);
+        });
+      });
+      setFxFromJpy(fxLoadJpy(), true);
+    }
+
+    /* ② 월세·공과금 계산기 */
+    var RENT_DEF = { rent:65000, elec:5000, gas:4000, water:3000, net:3000, other:0,
+                     deposit:1, keymoney:1, agency:0.55, guarantee:0.5, fire:20000, lock:15000, move:30000 };
+    var RENT_IDS = {
+      rent:'rnRent', elec:'rnElec', gas:'rnGas', water:'rnWater', net:'rnNet', other:'rnOther',
+      deposit:'rnDeposit', keymoney:'rnKeyMoney', agency:'rnAgency', guarantee:'rnGuarantee',
+      fire:'rnFire', lock:'rnLock', move:'rnMove'
+    };
+    var rentEls = {};
+    Object.keys(RENT_IDS).forEach(function(k){
+      var el = document.getElementById(RENT_IDS[k]);
+      rentEls[k] = el;
+      var raw = LS.get('calc.rent.' + k);
+      var v = parseFloat(raw);
+      var cur = (raw === null || raw === '' || isNaN(v)) ? RENT_DEF[k] : Math.max(0, v);
+      if(el){ el.value = cur; }
+    });
+    function rentNum(k){
+      var el = rentEls[k];
+      var v = el ? parseFloat(el.value) : RENT_DEF[k];
+      if(isNaN(v)) v = 0;
+      return Math.max(0, v);
+    }
+    function paintRent(){
+      if(!rentEls.rent) return;
+      var rent = rentNum('rent'), elec = rentNum('elec'), gas = rentNum('gas'), water = rentNum('water'), net = rentNum('net'), other = rentNum('other');
+      var util = elec + gas + water;
+      var total = rent + util + net + other;
+      var rnTotal = document.getElementById('rnTotal');
+      var rnKrw = document.getElementById('rnTotalKrw');
+      var rnYear = document.getElementById('rnYear');
+      var rnLegend = document.getElementById('rnLegend');
+      if(rnTotal) rnTotal.textContent = '¥' + fmt(total);
+      if(rnKrw) rnKrw.textContent = '₩' + fmt(krw(total));
+      if(rnYear) rnYear.textContent = '¥' + fmt(total * 12);
+      var bars = [document.getElementById('rnBarRent'), document.getElementById('rnBarUtil'), document.getElementById('rnBarOther')];
+      var pcts = total > 0 ? [rent / total * 100, util / total * 100, (net + other) / total * 100] : [0, 0, 0];
+      bars.forEach(function(b, i){ if(b) b.style.width = pcts[i].toFixed(2) + '%'; });
+      if(rnLegend){ rnLegend.textContent = '집세 ¥' + fmt(rent) + ' · 공과금 ¥' + fmt(util) + ' · 통신·기타 ¥' + fmt(net + other); }
+      var dep = rentNum('deposit'), key = rentNum('keymoney'), ag = rentNum('agency'), gua = rentNum('guarantee');
+      var fire = rentNum('fire'), lock = rentNum('lock'), move = rentNum('move');
+      var months = dep + key + ag + gua;
+      var init = rent * months + fire + lock + move;
+      var initEl = document.getElementById('rnInitTotal');
+      var initKrwEl = document.getElementById('rnInitKrw');
+      var initNote = document.getElementById('rnInitNote');
+      if(initEl) initEl.textContent = '¥' + fmt(init);
+      if(initKrwEl) initKrwEl.textContent = '₩' + fmt(krw(init));
+      if(initNote){
+        initNote.textContent = rent > 0
+          ? ('집세 ' + String(Math.round(months * 100) / 100) + '개월 치 (敷金 ' + dep + ' · 礼金 ' + key + ' · 仲介 ' + ag + ' · 保証 ' + gua + '개월) + 火災保険·鍵交換·引越し ¥' + fmt(fire + lock + move))
+          : '집세를 먼저 입력해 주세요.';
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.rent-city button'), function(b){
+        var id = b.getAttribute('data-rent-city');
+        var c = null;
+        for(var i = 0; i < B_CITIES.length; i++){ if(B_CITIES[i].id === id) c = B_CITIES[i]; }
+        b.classList.toggle('on', !!c && Math.round(c.rent) === Math.round(rent));
+      });
+    }
+    Object.keys(RENT_IDS).forEach(function(k){
+      var el = rentEls[k];
+      if(!el) return;
+      el.addEventListener('input', function(){
+        if(el.value === '') return;
+        LS.set('calc.rent.' + k, String(Math.max(0, parseFloat(el.value) || 0)));
+        paintRent();
+      });
+      el.addEventListener('change', function(){
+        if(el.value === ''){ el.value = RENT_DEF[k]; LS.set('calc.rent.' + k, String(RENT_DEF[k])); paintRent(); }
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.rent-city button'), function(b){
+      b.addEventListener('click', function(){
+        var id = b.getAttribute('data-rent-city');
+        var c = null;
+        for(var i = 0; i < B_CITIES.length; i++){ if(B_CITIES[i].id === id) c = B_CITIES[i]; }
+        if(!c || !rentEls.rent) return;
+        rentEls.rent.value = c.rent;
+        LS.set('calc.rent.rent', String(c.rent));
+        paintRent();
+        showToast(c.name + ' 집세 예시 ¥' + fmt(c.rent) + '(관리비 포함)로 맞췄어요');
+      });
+    });
+
+    /* ⑤ 세금·공제 계산기 (令和8年分 기준 간이 추정) */
+    var TAX_PENSION_YEAR = 17920 * 12; /* 令和8年度 国民年金 月17,920円 → 年215,040円 */
+    var taxIncomeEl = document.getElementById('taxIncome');
+    var taxStudentEl = document.getElementById('taxStudent');
+    var taxAge20El = document.getElementById('taxAge20');
+    var taxPensionEl = document.getElementById('taxPensionExempt');
+    function taxSalaryIncome(inc){
+      if(inc <= 740000) return 0;
+      if(inc <= 2200000) return Math.floor(inc - 740000);
+      var ded;
+      if(inc <= 3300000) ded = inc * 0.30 + 80000;
+      else if(inc <= 6600000) ded = inc * 0.20 + 440000;
+      else if(inc <= 8500000) ded = inc * 0.10 + 1100000;
+      else ded = 1950000;
+      return Math.max(0, Math.floor(inc - ded));
+    }
+    function taxBasicDeduction(gi){
+      if(gi <= 4890000) return 1040000;
+      if(gi <= 6550000) return 670000;
+      if(gi <= 23500000) return 620000;
+      if(gi <= 24000000) return 480000;
+      if(gi <= 24500000) return 320000;
+      if(gi <= 25000000) return 160000;
+      return 0;
+    }
+    function taxIncomeTax(taxable){
+      var raw;
+      if(taxable <= 1949000) raw = taxable * 0.05;
+      else if(taxable <= 3299000) raw = taxable * 0.10 - 97500;
+      else if(taxable <= 6949000) raw = taxable * 0.20 - 427500;
+      else if(taxable <= 8999000) raw = taxable * 0.23 - 636000;
+      else if(taxable <= 17999000) raw = taxable * 0.33 - 1536000;
+      else if(taxable <= 39999000) raw = taxable * 0.40 - 2796000;
+      else raw = taxable * 0.45 - 4796000;
+      return Math.floor(Math.max(0, raw) / 100) * 100;
+    }
+    function paintTax(){
+      if(!taxIncomeEl) return;
+      var inc = Math.max(0, parseFloat(taxIncomeEl.value) || 0);
+      var student = !!(taxStudentEl && taxStudentEl.checked);
+      var age20 = !!(taxAge20El && taxAge20El.checked);
+      var exempt = !!(taxPensionEl && taxPensionEl.checked);
+      var gi = taxSalaryIncome(inc);
+      var basic = taxBasicDeduction(gi);
+      var wsIn = (student && gi <= 890000) ? 270000 : 0;
+      var taxableIn = Math.max(0, Math.floor((gi - basic - wsIn) / 1000) * 1000);
+      var it = taxIncomeTax(taxableIn);
+      var fukko = Math.floor(it * 0.021);
+      var itTotal = it + fukko;
+      var resBasic = 430000;
+      var wsRes = (student && gi <= 850000) ? 260000 : 0;
+      var resTaxable = Math.max(0, Math.floor((gi - resBasic - wsRes) / 1000) * 1000);
+      var resIncome = Math.floor(resTaxable * 0.10 / 100) * 100;
+      var resExempt = inc <= 1190000;
+      var resident = resExempt ? 0 : (6000 + resIncome);
+      var pension = (age20 && !exempt) ? TAX_PENSION_YEAR : 0;
+      var net = inc - itTotal - resident - pension;
+      function setT(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt; }
+      setT('txSalary', '¥' + fmt(gi));
+      setT('txDeduct', '¥' + fmt(basic + wsIn));
+      setT('txTaxable', '¥' + fmt(taxableIn));
+      setT('txIncomeTax', itTotal ? ('¥' + fmt(itTotal) + ' (所得税 ¥' + fmt(it) + ' + 復興 ¥' + fmt(fukko) + ')') : '¥0');
+      setT('txResident', resident ? ('¥' + fmt(resident) + ' (均等割 ¥6,000 + 所得割 ¥' + fmt(resIncome) + ')') : '¥0 (비과세)');
+      setT('txPension', pension ? ('¥' + fmt(pension)) : '¥0 (学生納付特例)');
+      setT('txNet', '¥' + fmt(net));
+      var walls = [
+        { n:'所得税がかからない目安 (給与所得控除74万＋基礎控除104万)', l:1780000 },
+        { n:'住民税 非課税限度額 (単身・1級地, 令和9年度分)', l:1190000 },
+        { n:'親の扶養控除の所得要件 (合計所得62万円以下 → 給与収入136万円)', l:1360000 },
+        { n:'親の健康保険 被扶養者 (19歳以上23歳未満, 2025-10-01〜)', l:1500000 }
+      ];
+      var box = document.getElementById('taxWalls');
+      if(box){
+        box.innerHTML = walls.map(function(w){
+          var over = inc > w.l;
+          return '<div class="tax-wall' + (over ? ' over' : '') + '">' +
+            '<span class="tw-n">' + w.n + '</span>' +
+            '<span class="tw-l">' + fmt(w.l) + '円</span>' +
+            '<span class="tw-s">' + (over ? ('× 초과 (+' + fmt(inc - w.l) + '円)') : ('✓ ' + fmt(w.l) + '円 이하')) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+    }
+    if(taxIncomeEl){
+      var tiRaw = LS.get('calc.tax.income');
+      var tiVal = parseFloat(tiRaw);
+      taxIncomeEl.value = (tiRaw === null || tiRaw === '' || isNaN(tiVal)) ? 1200000 : Math.max(0, tiVal);
+      var stRaw = LS.get('calc.tax.student');
+      if(taxStudentEl) taxStudentEl.checked = (stRaw === null) ? true : (stRaw === '1');
+      var a20Raw = LS.get('calc.tax.age20');
+      if(taxAge20El) taxAge20El.checked = (a20Raw === null) ? true : (a20Raw === '1');
+      var peRaw = LS.get('calc.tax.pensionExempt');
+      if(taxPensionEl) taxPensionEl.checked = (peRaw === null) ? true : (peRaw === '1');
+      taxIncomeEl.addEventListener('input', function(){
+        if(taxIncomeEl.value === '') return;
+        LS.set('calc.tax.income', String(Math.max(0, parseFloat(taxIncomeEl.value) || 0)));
+        paintTax();
+      });
+      taxIncomeEl.addEventListener('change', function(){
+        if(taxIncomeEl.value === ''){ taxIncomeEl.value = 0; paintTax(); }
+      });
+      if(taxStudentEl) taxStudentEl.addEventListener('change', function(){ LS.set('calc.tax.student', taxStudentEl.checked ? '1' : '0'); paintTax(); });
+      if(taxAge20El) taxAge20El.addEventListener('change', function(){ LS.set('calc.tax.age20', taxAge20El.checked ? '1' : '0'); paintTax(); });
+      if(taxPensionEl) taxPensionEl.addEventListener('change', function(){ LS.set('calc.tax.pensionExempt', taxPensionEl.checked ? '1' : '0'); paintTax(); });
+      var taxFromJob = document.getElementById('taxFromJob');
+      if(taxFromJob){
+        taxFromJob.addEventListener('click', function(){
+          var monthly = 0;
+          jobs.forEach(function(j){ monthly += jobMonthly(j); });
+          var year = monthly * 12;
+          taxIncomeEl.value = year;
+          LS.set('calc.tax.income', String(year));
+          paintTax();
+          showToast('알바 급여 계산기 월 수입 ¥' + fmt(monthly) + ' × 12 = ¥' + fmt(year) + ' 불러왔어요');
+        });
+      }
+    }
+    function paintCalcLinked(){
+      paintFx();
+      paintRent();
+    }
+    paintTax();
+    paintFx();
+    paintRent();
 
     renderJobs();
     update();
@@ -11521,7 +12377,7 @@
 
   function budgetSummary(){
     var rateRaw = parseInt(LS.get('budget.v1.rate'), 10);
-    var rate = isNaN(rateRaw) ? 821 : rateRaw;
+    var rate = isNaN(rateRaw) ? 827 : rateRaw;
     var total = 0, anySet = false;
     Object.keys(BUD_DEF).forEach(function(k){
       var raw = LS.get('budget.v1.' + k);
@@ -11630,7 +12486,7 @@
       '<div class="mp-stats">' +
         '<span class="mp-stat"><b>' + meds.length + '</b>찜한 약</span>' +
         '<span class="mp-stat"><b>' + care.length + '</b>찜한 세제</span>' +
-        '<span class="mp-stat"><b>' + cs.done + '/' + cs.total + '</b>입국 체크</span>' +
+        '<span class="mp-stat"><b>' + cs.done + '/' + cs.total + '</b>일본 정착 체크</span>' +
       '</div>' +
       (totalStars ? '<button class="mp-clear" type="button" id="mpClear">찜 목록 비우기</button>' : '') +
     '</div>';
@@ -11639,25 +12495,25 @@
       h += '<div class="mp-empty">' +
         '<b>아직 찜한 게 없어요</b><br>약이나 세제 카드에서 별을 누르면<br>장보기 전에 여기서 한눈에 볼 수 있어요.' +
         '<div class="mp-btns">' +
-          '<button type="button" data-jump="p2">💊 약 탭 열기</button>' +
-          '<button type="button" data-goto-care="wash">🧴 세제 구별표</button>' +
+          '<button type="button" data-jump="p2">💊 일본 약 가이드 열기</button>' +
+          '<button type="button" data-goto-care="wash">🧴 세제·생활용품</button>' +
         '</div>' +
       '</div>';
     } else {
       h += '<div class="mp-grid">';
       h += '<div class="mp-sec">' +
         '<div class="mp-sec-head"><span class="em" aria-hidden="true">💊</span><h2>찜한 약</h2><span class="mp-count">' + meds.length + '</span></div>' +
-        (meds.length ? meds.map(medItemHTML).join('') : '<p class="mp-none">찜한 약이 없어요.<br>약 탭에서 카드의 별을 눌러보세요.</p>') +
+        (meds.length ? meds.map(medItemHTML).join('') : '<p class="mp-none">찜한 약이 없어요.<br>일본 약 가이드에서 카드의 별을 눌러보세요.</p>') +
       '</div>';
       h += '<div class="mp-sec">' +
         '<div class="mp-sec-head"><span class="em pink" aria-hidden="true">🧴</span><h2>찜한 세제·생활용품</h2><span class="mp-count">' + care.length + '</span></div>' +
-        (care.length ? care.map(careItemHTML).join('') : '<p class="mp-none">찜한 세제가 없어요.<br>생활 탭 → 세제 구별표에서 별을 눌러보세요.</p>') +
+        (care.length ? care.map(careItemHTML).join('') : '<p class="mp-none">찜한 세제가 없어요.<br>세제·생활용품에서 별을 눌러보세요.</p>') +
       '</div>';
       h += '</div>';
     }
 
     h += '<div class="mp-sec">' +
-      '<div class="mp-sec-head"><span class="em mint" aria-hidden="true">✅</span><h2>입국 체크리스트</h2><span class="mp-count">' + pct + '%</span></div>' +
+      '<div class="mp-sec-head"><span class="em mint" aria-hidden="true">✅</span><h2>일본 정착 체크리스트</h2><span class="mp-count">' + pct + '%</span></div>' +
       '<div class="mp-row"><span>✈️ 지금까지 마친 일</span><span class="mp-val">' + cs.done + ' / ' + cs.total + '</span></div>' +
       '<div class="mp-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="mp-bud">' +
@@ -11665,11 +12521,11 @@
         '<div><span>환율 기준</span><b>100엔</b><small>' + bs.rate + '원</small></div>' +
       '</div>' +
       '<p class="mp-fine">' + (bs.anySet
-        ? '생활비 탭에서 저장한 금액으로 계산했어요.'
-        : '아직 저장한 금액이 없어 기본값이에요. 생활비 탭에서 내 숫자로 바꿔보세요.') + '</p>' +
+        ? '생활비 계산에서 저장한 금액으로 계산했어요.'
+        : '아직 저장한 금액이 없어 기본값이에요. 생활비 계산에서 내 숫자로 바꿔보세요.') + '</p>' +
       '<div class="mp-jumps">' +
-        '<button class="mp-jump" type="button" data-jump="p1">✈️ 입국 탭</button>' +
-        '<button class="mp-jump" type="button" data-jump="p5">💴 생활비 탭</button>' +
+        '<button class="mp-jump" type="button" data-jump="p1">✈️ 일본 정착</button>' +
+        '<button class="mp-jump" type="button" data-jump="p5">💴 생활비 계산</button>' +
       '</div>' +
     '</div>';
 
@@ -11791,7 +12647,7 @@
       var gc = t.closest('[data-goto-care]');
       if(gc){ closeMyPage(); showTab('p3'); goToCareCard(gc.getAttribute('data-goto-care')); return; }
       var jp = t.closest('[data-jump]');
-      if(jp){ var tab = jp.getAttribute('data-jump'); closeMyPage(); showTab(tab); tabStack.push('mypage'); jumpToTab(tab); return; }
+      if(jp){ var tab = jp.getAttribute('data-jump'); closeMyPage(); if(tab === 'p5' && typeof showCalcTab === 'function'){ showCalcTab('cost'); } showTab(tab); tabStack.push('mypage'); jumpToTab(tab); return; }
       var clr = t.closest('#mpClear');
       if(clr){ clearAllStars(clr); return; }
     });
@@ -11829,7 +12685,7 @@
       v.hidden = (v !== view);
     });
     if(p1BarName){ p1BarName.textContent = P1_TITLES[key] || ''; }
-    if(p1BackBtn){ p1BackBtn.textContent = p1Stack.length > 1 ? '← 이전' : '← 입국 가이드'; }
+    if(p1BackBtn){ p1BackBtn.textContent = p1Stack.length > 1 ? '← 이전' : '← 일본 정착 가이드'; }
     return true;
   }
   function openP1View(key){
@@ -11972,7 +12828,7 @@
 
   (function buildSearchIndex(){
     function qCat(ico, name, sub, keys, f){
-      qAdd(ico, '약', name, sub, keys, function(){
+      qAdd(ico, '일본 약 가이드', name, sub, keys, function(){
         showTab('p2');
         var c = document.querySelector('#p2 .chip[data-f="' + f + '"]');
         if(c){ c.click(); }
@@ -11999,24 +12855,24 @@
     qCat('💪', '구내염 · 피로 · 영양', '입안 염증 · 피로 · 비타민 보급',
       '구내염 피로 영양 비타민 입안 허는 口内炎 チョコラBB 쵸코라 アリナミン 아리나민 トラフル', 'care');
     MEDS.forEach(function(m){
-      qAdd('💊', '약', m.name + ' · ' + m.ko, m.when + ' · ' + m.clsTxt,
+      qAdd('💊', '일본 약 가이드', m.name + ' · ' + m.ko, m.when + ' · ' + m.clsTxt,
         [m.form, m.ing, m.mednote, m.caution, (m.tags || []).join(' ')].join(' '),
         function(){ showTab('p2'); openDetail(m.id, 'list'); });
     });
     CARE.forEach(function(c){
       var names = c.prods.map(function(pr){ return pr.name + ' ' + pr.ko; }).join(' · ');
       var kwstr = (c.kws || []).map(function(k){ return k.ja + ' ' + k.ko; }).join(' ');
-      qAdd(c.ico, '세제', c.ko + ' · ' + c.ja, names,
+      qAdd(c.ico, '세제·생활용품', c.ko + ' · ' + c.ja, names,
         ['세제', '생활용품', c.ja, c.ko, kwstr, (c.dims || []).join(' '), c.tip].join(' '),
         function(){ showTab('p3'); goToCareCard(c.key); });
       c.prods.forEach(function(pr){
-        qAdd(c.ico, '세제', pr.name + ' · ' + pr.ko, pr.note,
+        qAdd(c.ico, '세제·생활용품', pr.name + ' · ' + pr.ko, pr.note,
           ['세제', '생활용품', c.ja, c.ko, pr.name, pr.ko, pr.note, pr.who, (pr.forms || []).join(' '), (pr.lineup || []).join(' '), pr.lineupNote || '', kwstr].join(' '),
           function(){ showTab('p3'); showSub('care'); openCareDetail(c.key + '.' + pr.id); });
       });
     });
     MV.forEach(function(v){
-      qAdd(v.em || '🏡', '입주템', v.ko + ' · ' + v.ja, v.kr + ' · ' + v.where.join(', '),
+      qAdd(v.em || '🏡', '입주 준비', v.ko + ' · ' + v.ja, v.kr + ' · ' + v.where.join(', '),
         ['입주템', '이사', '입주', '새집', v.ko, v.ja, v.kr, v.why, v.where.join(' '), v.when].join(' '),
         function(){
           showTab('p3'); showSub('movein');
@@ -12025,7 +12881,7 @@
         });
     });
     LIFE.forEach(function(l){
-      qAdd(l.ico, '생활', qPlain(l.title), qPlain(l.sub || ''),
+      qAdd(l.ico, '생활 문제 해결', qPlain(l.title), qPlain(l.sub || ''),
         [l.keys, l.ja, l.ko, l.tip].join(' '),
         function(){
           showTab('p3');
@@ -12036,76 +12892,88 @@
     });
 
     /* 입국 · 3대장 */
-    qAdd('📵', '입국', '현재 전화번호 처리', '알뜰폰 최저 요금제 · 통신사 장기정지',
+    qAdd('📵', '일본 정착', '현재 전화번호 처리', '알뜰폰 최저 요금제 · 통신사 장기정지',
       '한국 번호 알뜰폰 일시정지 정지 로밍 문자 인증번호 OTP SKT KT LG유플러스 eSIM 유심 번호유지',
       function(){ goP1View('phone', '1'); });
-    qAdd('💸', '입국', '한국 → 일본 송금', 'MOIN · Wise · 트래블월렛 비교',
+    qAdd('💸', '일본 정착', '한국 → 일본 송금', 'MOIN · Wise · 트래블월렛 비교',
       '송금 모인 MOIN Wise 트래블월렛 트래블로그 환전 수수료 SWIFT 해외송금 생활비',
       function(){ goP1View('remit', '1'); });
-    qAdd('🔁', '입국', '유학생 생활비 운용 2가지 패턴', '트래블카드 실결제형 · 한 달치 인출형',
+    qAdd('🔁', '일본 정착', '유학생 생활비 운용 2가지 패턴', '트래블카드 실결제형 · 한 달치 인출형',
       '생활비 패턴 트래블카드 트래블월렛 트래블로그 ATM 인출 일본 통장 데빗 신용카드 고정비 집세 수도 전기 통신비',
       function(){ goP1View('remit', '1'); });
-    qAdd('💼', '입국', '자격외활동허가 (알바 28시간)', '공항 입국심사에서 신청서 내고 바로 받기',
+    qAdd('💼', '일본 정착', '자격외활동허가 (알바 28시간)', '공항 입국심사에서 신청서 내고 바로 받기',
       '자격외활동 資格外活動 알바 아르바이트 28시간 주28시간 신청서 공항 입국심사 재류카드 뒷면',
       function(){ showTab('p1'); setStage('1', true); });
-    qAdd('🪪', '입국', '재류카드 공항 즉시 발급', '주요 10곳 즉시 발급 · 못 받으면 전입신고 후 우편',
+    qAdd('🪪', '일본 정착', '재류카드 공항 즉시 발급', '주요 10곳 즉시 발급 · 못 받으면 전입신고 후 우편',
       '재류카드 在留カード 공항 즉시 발급 나리타 成田 하네다 羽田 간사이 関西 고베 神戸 주부 中部 히로시마 広島 후쿠오카 福岡 신치토세 新千歳 센다이 仙台 나하 那覇 나리타공항 하네다공항 간사이공항 주소 등록 우편 後日交付 후일교부 簡易書留 전입신고',
       function(){ showTab('p1'); setStage('2', true); });
-    qAdd('📶', '입국', '공항 유심·eSIM · 첫날 교통·현금', '도착층 통신 카운터 · 교통카드 · ATM',
+    qAdd('📶', '일본 정착', '공항 유심·eSIM · 첫날 교통·현금', '도착층 통신 카운터 · 교통카드 · ATM',
       '유심 eSIM 공항 개통 데이터 교통카드 스이카 Suica ICOCA 현금 ATM 듀얼SIM',
       function(){ showTab('p1'); setStage('2', true); });
-    qAdd('📱', '입국', '통신사 한눈에 (4분류 · 인기 10곳)', '폰 번호 만들기 · 요금 비교',
+    qAdd('📱', '일본 정착', '통신사 한눈에 (4분류 · 인기 10곳)', '폰 번호 만들기 · 요금 비교',
       '통신사 폰 번호 휴대폰 요금제 개통 4분류 대형 통신사 MNO 도코모 ドコモ NTT au KDDI 소프트뱅크 ソフトバンク SoftBank 라쿠텐모바일 楽天モバイル 라쿠텐 ahamo 아하모 povo 포보 LINEMO 라인모 사쿠라모바일 GTN',
       function(){ goP1View('carriers', '3'); });
-    qAdd('📶', '입국', '저가 SIM·계열 브랜드 (IIJmio·日本通信SIM·UQ)', '알뜰폰 요금 비교 · 유학생 추천',
+    qAdd('📶', '일본 정착', '저가 SIM·계열 브랜드 (IIJmio·日本通信SIM·UQ)', '알뜰폰 요금 비교 · 유학생 추천',
       '알뜰폰 저가 SIM MVNO IIJmio 아이아이제이미오 日本通信SIM 니혼츠신 니혼통신심 UQ mobile 유큐 UQ모바일 Y!mobile 와이모바일 mineo 미네오 NURO모바일 이온모바일 요금제',
       function(){ goP1View('carriers', '3'); });
-    qAdd('🧾', '입국', '통신사 개통 과정', '준비물 · 개통 순서',
+    qAdd('🧾', '일본 정착', '통신사 개통 과정', '준비물 · 개통 순서',
       '개통 과정 휴대폰 신청 준비물 주소 등록 재류카드 신용카드 유심',
       function(){ goP1View('carriers-step', '3'); });
-    qAdd('🏛️', '입국', '주소 등록 · 전입신고', '14일 이내 · 시청·구청 5단계',
+    qAdd('🏛️', '일본 정착', '주소 등록 · 전입신고', '14일 이내 · 시청·구청 5단계',
       '주소 등록 전입신고 転入届 시청 구청 14일 과태료 재류카드 뒷면 마이넘버 건강보험',
       function(){ goP1View('address', '3'); });
-    qAdd('🚆', '입국', '통학정기권 발급 (通学定期券)', '통학증명서 · 역 창구/모바일 Suica · 1·3·6개월',
+    qAdd('🚆', '일본 정착', '통학정기권 발급 (通学定期券)', '통학증명서 · 역 창구/모바일 Suica · 1·3·6개월',
       '통학정기권 通学定期券 定期券 通学証明書 통학증명서 학생증 교통카드 Suica PASMO モバイルSuica みどりの窓口 定期券うりば 通勤定期券 1ヶ月 3ヶ月 6ヶ月 개찰구',
       function(){ goP1View('commuterPass', '4'); });
-    qAdd('🏦', '입국', '은행 한눈에 (유초·미쓰비시UFJ·미즈호)', '통장 개설 조건 비교',
+    qAdd('🏦', '일본 정착', '은행 한눈에 (유초·미쓰비시UFJ·미즈호)', '통장 개설 조건 비교',
       '은행 통장 계좌 유초 ゆうちょ 유초은행 유초은행계좌 미쓰비시UFJ 미즈호 재류기간 6개월 학생증 개설',
       function(){ goP1View('banks', '3'); });
-    qAdd('💳', '입국', '계좌 만드는 과정', '준비물 · 5단계',
+    qAdd('💳', '일본 정착', '계좌 만드는 과정', '준비물 · 5단계',
       '계좌 개설 과정 통장 만들기 준비물 도장 인감 재적증명서',
       function(){ goP1View('banks-step', '3'); });
 
     /* 약 · 반입금지 */
-    qAdd('🚫', '약', '한국 반입금지 약', '이브A · 파브론 골드A 성분 확인',
+    qAdd('🚫', '일본 약 가이드', '한국 반입금지 약', '이브A · 파브론 골드A 성분 확인',
       '반입금지 금지 반입 이브A 파브론 디히드로코데인 코데인 성분 한국 세관',
       function(){ showTab('p2'); openKrBanner(); });
 
     /* 가게 · 포인트 */
-    qAdd('🛒', '가게', '다이소 · 100엔샵', '생활용품 · 주방 · 문구',
+    qAdd('🛒', '쇼핑·절약', '다이소 · 100엔샵', '생활용품 · 주방 · 문구',
       '다이소 ダイソー 100엔샵 세리아 캔두 주방 수납 문구', goShopTop);
-    qAdd('🛏️', '가게', '니토리 · 무인양품 · 돈키호테', '가구 · 침구 · 수납',
+    qAdd('🛏️', '쇼핑·절약', '니토리 · 무인양품 · 돈키호테', '가구 · 침구 · 수납',
       '니토리 ニトリ 무인양품 無印良品 돈키호테 ドンキ호테 이불 침구 가구 수납', goShopTop);
-    qAdd('🔌', '가게', '빅카메라 · 요도바시 · 야마다', '가전 · 생활가전 10% 포인트',
+    qAdd('🔌', '쇼핑·절약', '빅카메라 · 요도바시 · 야마다', '가전 · 생활가전 10% 포인트',
       '빅카메라 ビックカメラ 요도바시 ヨドバシ 야마다 ヤマダ 가전 충전기 밥솥 전자레인지 포인트', goShopTop);
-    qAdd('🥬', '가게', '교무슈퍼 · OK스토어 · 이온', '식료품 마트 가성비',
+    qAdd('🥬', '쇼핑·절약', '교무슈퍼 · OK스토어 · 이온', '식료품 마트 가성비',
       '교무슈퍼 業務スーパー OKストア 오케이스토어 이온 イオン 마이바스켓 라이프 세이유 마트 장보기', goShopTop);
-    qAdd('💳', '가게', '마트·드럭스토어 포인트 조합', '현금 3% · 感謝デー 5%OFF',
+    qAdd('💳', '쇼핑·절약', '마트·드럭스토어 포인트 조합', '현금 3% · 感謝デー 5%OFF',
       '포인트 WAON Ponta 디포인트 d포인트 라쿠텐 포인트카드 오케이클럽 할인 이온', goShopTop);
-    qAdd('💊', '가게', '마츠키요 · 웰시아 · 스기약국', '드럭스토어 약 · 세제 · 화장품',
+    qAdd('💊', '쇼핑·절약', '마츠키요 · 웰시아 · 스기약국', '드럭스토어 약 · 세제 · 화장품',
       '드럭스토어 마츠모토키요시 マツモトキヨシ 웰시아 ウエルシア 스기약국 スギ薬局 선드럭', goShopTop);
-    qAdd('🌐', '가게', '아마존 · 라쿠텐이치바 (인터넷 쇼핑)', 'Prime Student 6개월 무료 · 라쿠텐포인트 1%',
+    qAdd('🌐', '쇼핑·절약', '아마존 · 라쿠텐이치바 (인터넷 쇼핑)', 'Prime Student 6개월 무료 · 라쿠텐포인트 1%',
       '아마존 Amazon アマゾン Amazon.co.jp 아마존재팬 인터넷쇼핑 인터넷 쇼핑 온라인쇼핑 쇼핑 프라임 아마존프라임 아마존 프라임 아마존프리미엄 Amazon Prime 프라임스튜던트 Prime Student 라쿠텐이치바 楽天市場 라쿠텐시장 라쿠텐 라쿠텐포인트 楽天포인트 SPU スーパーDEAL 슈퍼딜 포인트백', goOnlineShop);
-    qAdd('🛍️', '가게', '메루카리 (メルカリ · 중고거래)', '일본 최대 중고·플리마켓 앱 · 판매 수수료 10%',
+    qAdd('🛍️', '쇼핑·절약', '메루카리 (メルカリ · 중고거래)', '일본 최대 중고·플리마켓 앱 · 판매 수수료 10%',
       '메루카리 메르카리 メルカリ Mercari mercari 중고 중고거래 중고시장 플리마켓 프리마켓 벼룩시장 フリマ フリマアプリ 당근마켓 팔기 판매 구매 익명배송 らくらくメルカリ便 ゆうゆうメルカリ便 라쿠라쿠메루카리빈 手数料 수수료 판매수수료 10% 振込 출금 송금 정산 売上金 本人確認 본인확인 在留カード 재류카드 銀行 계좌 은행 SMS 휴대폰인증', goMercari);
 
     /* 생활비 · 꿀팁 */
-    qAdd('💴', '생활비', '한 달 생활비 계산기', '도쿄 · 오사카 · 후쿠오카 비교',
+    qAdd('💴', '생활비 계산', '한 달 생활비 계산기', '도쿄 · 오사카 · 후쿠오카 비교',
       '생활비 계산기 도쿄 오사카 후쿠오카 집세 월세 환율 예산 저축',
-      function(){ showTab('p5'); });
-    qAdd('💬', '꿀팁', '유학생 꿀팁 커뮤니티', '선배 유학생 경험담 · 글 남기기',
-      '꿀팁 커뮤니티 후기 경험담 글쓰기 선배',
-      function(){ showTab('p4'); });
+      function(){ openCalc('cost'); });
+    qAdd('💱', '생활비 계산', '환율 계산기', '100엔 = 몇 원 · 엔화 ↔ 원화',
+      '환율 계산기 엔화 원화 환전 100엔 매매기준율 환산',
+      function(){ openCalc('fx'); });
+    qAdd('🏠', '생활비 계산', '월세·공과금 계산기', '집세·전기·가스·수도·인터넷 + 입주 초기 비용',
+      '월세 공과금 집세 관리비 전기 가스 수도 인터넷 초기비용 敷金 礼金 仲介手数料',
+      function(){ openCalc('rent'); });
+    qAdd('💼', '생활비 계산', '알바 급여 계산기', '여러 알바 합산 · 주 28시간 초과 경고',
+      '알바 급여 계산기 아르바이트 시급 월급 주휴 28시간 수입',
+      function(){ openCalc('job'); });
+    qAdd('🧮', '생활비 계산', '세금·공제 계산기', '所得税·住民税·国民年金 간이 계산 (令和8年 기준)',
+      '세금 공제 계산기 소득세 주민세 住民税 所得税 国民年金 学生納付特例 勤労学生控除 103万 130万 150万 178万',
+      function(){ openCalc('tax'); });
+    qAdd('💬', '유학생 커뮤니티', '유학생 커뮤니티', '꿀팁 게시판 · 질문하기 · 후기·경험담',
+      '꿀팁 커뮤니티 후기 경험담 글쓰기 선배 질문하기',
+      function(){ openTips(); });
   })();
 
   function qIdByKey(kw){
